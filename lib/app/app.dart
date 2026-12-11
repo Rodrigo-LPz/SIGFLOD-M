@@ -25,6 +25,7 @@ import '../features/templates/presentation/pages/templates_page.dart';
 import '../features/templates/presentation/pages/wizards/common/general_config_page.dart';
 import '../features/templates/presentation/pages/wizards/custom/custom_content_page.dart';
 import '../features/templates/presentation/pages/wizards/custom/custom_item_editor_page.dart';
+import '../features/templates/presentation/pages/wizards/custom/custom_settings_page.dart';
 import '../l10n/app_localizations.dart';
 
 class SigflodApp extends StatefulWidget {
@@ -160,6 +161,9 @@ class _SigflodAppState extends State<SigflodApp> {
 
                 AppRoutes.wizardCustomItemEditor: (context) =>
                     const CustomItemEditorPage(),
+
+                AppRoutes.wizardCustomSettings: (context) =>
+                    const CustomSettingsPage(),
 
                 AppRoutes.createActivity: (context) =>
                     const CreateActivityPage(),

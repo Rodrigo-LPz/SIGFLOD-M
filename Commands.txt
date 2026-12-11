@@ -40,7 +40,7 @@
 
 
 // =================================================================
-// GENERACIÓN DE CÓDIGO (NUEVO - ¡Esencial para proyectos medianos/grandes!)
+// GENERACIÓN DE CÓDIGO
 // =================================================================
   dart run build_runner build                               // Ejecuta una sola vez la generación de código (para Freezed, Riverpod, Injectable, etc.).
   dart run build_runner watch                               // Se queda escuchando cambios y regenera el código automáticamente al guardar archivos.
