@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../config/theme/app_spacing.dart';
+import '../../../../shared/widgets/language_selector.dart';
+
 // TODO: MIGRACION_PLANTILLAS — Reconstruir esta pantalla en el punto 5 del plan.
 //
 // La pantalla original gestionaba la configuración básica común a todas las
@@ -19,6 +22,12 @@ class TemplateConfigPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Configuración de plantilla (en migración)'),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: AppSpacing.md),
+            child: Center(child: LanguageSelector()),
+          ),
+        ],
       ),
       body: const Center(
         child: Padding(

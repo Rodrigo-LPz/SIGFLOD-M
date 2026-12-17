@@ -7,6 +7,7 @@ import '../../../../core/services/session_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/app_button.dart';
 import '../../../../shared/widgets/app_card.dart';
+import '../../../../shared/widgets/language_selector.dart';
 import '../../../../shared/widgets/patient_avatar.dart';
 import '../../../activities/data/repositories/activity_firestore_repository.dart';
 import '../../../activities/domain/models/activity_model.dart';
@@ -52,13 +53,33 @@ class DashboardPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(t.appSubtitle),
         centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: t.logoutTooltip,
-            onPressed: () async {
-              await AuthService.instance.signOut();
-            },
+        // El dashboard es la pantalla raiz tras iniciar sesion y no tiene
+        // una pantalla anterior a la que volver con la flecha de atras: la
+        // unica accion coherente desde aqui es cerrar sesion. Se coloca el
+        // boton en el hueco izquierdo (donde estaria la flecha de atras) en
+        // lugar de en las acciones de la derecha, para no dejar un vacio
+        // visual en ese extremo de la barra.
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          // Se usa el icono de "logout" volteado horizontalmente para que la
+          // flecha apunte a la izquierda, coherente con su posicion en el
+          // extremo izquierdo de la barra de la aplicacion. El icono estandar
+          // de Material apunta a la derecha porque esta pensado para colocarse
+          // como accion al final de la barra; aqui, al ocupar el hueco de
+          // "atras", la flecha debe orientarse hacia ese mismo lado.
+          icon: Transform.flip(flipX: true, child: const Icon(Icons.logout)),
+          tooltip: t.logoutTooltip,
+          onPressed: () async {
+            await AuthService.instance.signOut();
+          },
+        ),
+        // Selector compacto de idioma en el extremo derecho de la barra para
+        // que el usuario pueda cambiar el idioma desde cualquier pantalla
+        // interna sin tener que cerrar sesion.
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: AppSpacing.md),
+            child: Center(child: LanguageSelector()),
           ),
         ],
       ),

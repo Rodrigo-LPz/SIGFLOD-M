@@ -6,6 +6,7 @@ import '../../../../core/services/session_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/app_button.dart';
 import '../../../../shared/widgets/app_card.dart';
+import '../../../../shared/widgets/language_selector.dart';
 import '../../data/repositories/template_firestore_repository.dart';
 import '../../domain/models/template_model.dart';
 
@@ -75,6 +76,12 @@ class _TemplatesPageState extends State<TemplatesPage> {
           widget.selectionMode ? t.templateSelectorTitle : t.templatesTitle,
         ),
         centerTitle: true,
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: AppSpacing.md),
+            child: Center(child: LanguageSelector()),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),

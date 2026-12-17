@@ -7,11 +7,12 @@ import '../../../../core/services/auth_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/app_button.dart';
 import '../../../../shared/widgets/app_text_field.dart';
+import '../../../../shared/widgets/language_selector.dart';
 import '../../domain/models/app_user_model.dart';
 import '../bloc/login_cubit.dart';
 
 class LoginPage extends StatelessWidget {
-  // Rol seleccionado en la pantalla anterior de selección de perfil.
+  // Rol seleccionado en la pantalla anterior de seleccion de perfil.
   final UserRole role;
 
   const LoginPage({super.key, this.role = UserRole.logopeda});
@@ -20,15 +21,17 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => LoginCubit(initialRole: role),
-      child: const _LoginView(),
+      child: _LoginView(role: role),
     );
   }
 }
 
 class _LoginView extends StatelessWidget {
-  const _LoginView();
+  final UserRole role;
 
-  // Muestra un diálogo modal que indica al usuario que debe verificar su correo.
+  const _LoginView({required this.role});
+
+  // Muestra un dialogo modal que indica al usuario que debe verificar su correo.
   Future<void> _showEmailVerificationDialog(BuildContext context) async {
     final t = AppLocalizations.of(context)!;
 
@@ -44,7 +47,7 @@ class _LoginView extends StatelessWidget {
                 try {
                   await AuthService.instance.sendEmailVerification();
                 } catch (_) {
-                  // Ignora silenciosamente si el reenvío falla por límite de Firebase.
+                  // Ignora silenciosamente si el reenvio falla por limite.
                 }
                 if (!dialogContext.mounted) return;
                 ScaffoldMessenger.of(
@@ -65,6 +68,18 @@ class _LoginView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
+    // Texto y color identificativos del rol con el que se esta entrando. Se
+    // muestran como un chip bajo el titulo del portal para que el usuario
+    // sepa de un vistazo si esta en el login de Logopeda o de Familiar.
+    final roleBadgeLabel = role == UserRole.logopeda
+        ? t.loginAsLogopedaBadge
+        : t.loginAsFamiliarBadge;
+    final roleBadgeColor = role == UserRole.logopeda
+        ? const Color(0xFF2196F3)
+        : const Color(0xFF8E24AA);
+
     return BlocConsumer<LoginCubit, LoginState>(
       listenWhen: (previous, current) =>
           previous.error != current.error ||
@@ -77,13 +92,14 @@ class _LoginView extends StatelessWidget {
           return;
         }
 
-        // Detecta el marcador interno y muestra el diálogo de verificación pendiente.
+        // Detecta el marcador interno del flujo de verificacion pendiente.
         if (state.error == '__EMAIL_NOT_VERIFIED__') {
           _showEmailVerificationDialog(context);
           return;
         }
 
-        // Muestra el error en un SnackBar si existe.
+        // Muestra el error general en un SnackBar solo cuando el fallo no
+        // es asignable a un campo concreto.
         if (state.error != null && state.error!.isNotEmpty) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
@@ -93,16 +109,29 @@ class _LoginView extends StatelessWidget {
 
       builder: (context, state) {
         final cubit = context.read<LoginCubit>();
-        final t = AppLocalizations.of(context)!;
+        final hasTermsError = state.termsError != null;
 
         return Scaffold(
+          // AppBar transparente con la flecha de atras y el selector de
+          // idioma a la derecha, para que el usuario pueda cambiar de idioma
+          // o volver a la pantalla de seleccion de rol en cualquier momento.
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            actions: const [
+              Padding(
+                padding: EdgeInsets.only(right: AppSpacing.md),
+                child: Center(child: LanguageSelector()),
+              ),
+            ],
+          ),
           body: SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.md),
 
                   // Muestra el logo principal de la pantalla de acceso.
                   Image.asset(
@@ -115,51 +144,126 @@ class _LoginView extends StatelessWidget {
 
                   Text(t.portalTitle, style: AppTextStyles.headline),
 
-                  const SizedBox(height: AppSpacing.xxl),
+                  const SizedBox(height: AppSpacing.sm),
 
-                  // Captura el correo electrónico del usuario.
+                  // Chip identificador del rol con el que se va a autenticar.
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: AppSpacing.xs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: roleBadgeColor.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: roleBadgeColor.withValues(alpha: 0.4),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          role == UserRole.logopeda
+                              ? Icons.medical_services_outlined
+                              : Icons.family_restroom,
+                          size: 18,
+                          color: roleBadgeColor,
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        Text(
+                          roleBadgeLabel,
+                          style: AppTextStyles.label.copyWith(
+                            color: roleBadgeColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: AppSpacing.xl),
+
+                  // Captura el correo electronico del usuario.
                   AppTextField(
                     label: t.emailLabel,
                     hint: t.emailHint,
                     keyboardType: TextInputType.emailAddress,
                     onChanged: cubit.emailChanged,
+                    errorText: state.emailError,
                   ),
 
                   const SizedBox(height: AppSpacing.md),
 
-                  // Captura la contraseña del usuario.
+                  // Captura la contrasena del usuario.
                   AppTextField(
                     label: t.passwordLabel,
                     hint: t.passwordHint,
                     obscureText: true,
                     onChanged: cubit.passwordChanged,
+                    errorText: state.passwordError,
                   ),
 
                   const SizedBox(height: AppSpacing.md),
 
-                  // Registra la aceptación de términos y política de privacidad.
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                  // Registra la aceptacion de terminos y politica de privacidad.
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Checkbox(
-                        value: state.acceptedTerms,
-                        onChanged: (value) {
-                          cubit.toggleTerms(value ?? false);
-                        },
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Checkbox(
+                            value: state.acceptedTerms,
+                            onChanged: (value) {
+                              cubit.toggleTerms(value ?? false);
+                            },
+                            side: hasTermsError
+                                ? BorderSide(
+                                    color: Theme.of(context).colorScheme.error,
+                                    width: 2,
+                                  )
+                                : null,
+                          ),
+                          Expanded(
+                            child: Text(
+                              t.acceptTerms,
+                              style: hasTermsError
+                                  ? AppTextStyles.label.copyWith(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.error,
+                                    )
+                                  : AppTextStyles.label,
+                            ),
+                          ),
+                        ],
                       ),
-                      Expanded(
-                        child: Text(t.acceptTerms, style: AppTextStyles.label),
-                      ),
+                      if (hasTermsError)
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            left: AppSpacing.md,
+                            top: 2,
+                          ),
+                          child: Text(
+                            state.termsError!,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.error,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
 
                   const SizedBox(height: AppSpacing.lg),
 
-                  // Envía el formulario y desencadena el proceso de autenticación.
+                  // Envia el formulario y desencadena el proceso de autenticacion.
                   AppButton(
                     label: t.accessButton,
                     isLoading: state.isSubmitting,
-                    onPressed: state.isSubmitting ? null : cubit.submit,
+                    onPressed: state.isSubmitting
+                        ? null
+                        : () => cubit.submit(context),
                   ),
 
                   const Spacer(),

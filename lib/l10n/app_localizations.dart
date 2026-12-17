@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// No description provided for @accessAs.
   ///
   /// In es, this message translates to:
-  /// **'Acceder como:'**
+  /// **'Acceder Como:'**
   String get accessAs;
 
   /// No description provided for @roleLogopeda.
@@ -143,7 +143,7 @@ abstract class AppLocalizations {
   /// No description provided for @createAccount.
   ///
   /// In es, this message translates to:
-  /// **'Crear cuenta'**
+  /// **'Crear Cuenta'**
   String get createAccount;
 
   /// No description provided for @createAccountFutureNotice.
@@ -179,7 +179,7 @@ abstract class AppLocalizations {
   /// No description provided for @acceptTerms.
   ///
   /// In es, this message translates to:
-  /// **'Acepto los Términos de Servicio y Política de Privacidad.'**
+  /// **'Acepto los términos de servicio y política de privacidad.'**
   String get acceptTerms;
 
   /// No description provided for @accessButton.
@@ -191,8 +191,20 @@ abstract class AppLocalizations {
   /// No description provided for @noAccountQuestion.
   ///
   /// In es, this message translates to:
-  /// **'¿No tienes una cuenta? Registro.'**
+  /// **'¿No tienes cuenta? Regístrate aquí.'**
   String get noAccountQuestion;
+
+  /// No description provided for @errorEmailRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'El correo electrónico es obligatorio.'**
+  String get errorEmailRequired;
+
+  /// No description provided for @errorPasswordRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'La contraseña es obligatoria.'**
+  String get errorPasswordRequired;
 
   /// No description provided for @errorInvalidEmail.
   ///
@@ -287,7 +299,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickAccess.
   ///
   /// In es, this message translates to:
-  /// **'Accesos rápidos'**
+  /// **'Accesos Rápidos'**
   String get quickAccess;
 
   /// No description provided for @myPatients.
@@ -383,13 +395,13 @@ abstract class AppLocalizations {
   /// No description provided for @birthDateLabel.
   ///
   /// In es, this message translates to:
-  /// **'Fecha de Nacimiento'**
+  /// **'Fecha de nacimiento'**
   String get birthDateLabel;
 
   /// No description provided for @initialDiagnosisLabel.
   ///
   /// In es, this message translates to:
-  /// **'Diagnóstico inicial'**
+  /// **'Diagnóstico Inicial'**
   String get initialDiagnosisLabel;
 
   /// No description provided for @noInitialDiagnosis.
@@ -485,7 +497,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectPatient.
   ///
   /// In es, this message translates to:
-  /// **'Seleccionar paciente'**
+  /// **'Seleccionar Paciente'**
   String get selectPatient;
 
   /// No description provided for @noneSelectedPatient.
@@ -503,7 +515,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectTemplate.
   ///
   /// In es, this message translates to:
-  /// **'Seleccionar plantilla'**
+  /// **'Seleccionar Plantilla'**
   String get selectTemplate;
 
   /// No description provided for @noneSelectedTemplate.
@@ -731,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @templateNameLabel.
   ///
   /// In es, this message translates to:
-  /// **'Nombre de la plantilla'**
+  /// **'Nombre de la Plantilla'**
   String get templateNameLabel;
 
   /// No description provided for @objectiveLabel.
@@ -743,7 +755,7 @@ abstract class AppLocalizations {
   /// No description provided for @recommendedAgeLabel.
   ///
   /// In es, this message translates to:
-  /// **'Edad recomendada'**
+  /// **'Edad Recomendada'**
   String get recommendedAgeLabel;
 
   /// No description provided for @levelLabel.
@@ -983,7 +995,7 @@ abstract class AppLocalizations {
   /// No description provided for @appointmentDateLabel.
   ///
   /// In es, this message translates to:
-  /// **'Fecha de la cita'**
+  /// **'Fecha de la Cita'**
   String get appointmentDateLabel;
 
   /// No description provided for @appointmentDateHint.
@@ -1067,19 +1079,19 @@ abstract class AppLocalizations {
   /// No description provided for @exportFullReport.
   ///
   /// In es, this message translates to:
-  /// **'Exportar informe completo'**
+  /// **'Exportar Informe Completo'**
   String get exportFullReport;
 
   /// No description provided for @exportRangeReport.
   ///
   /// In es, this message translates to:
-  /// **'Exportar informe por fechas'**
+  /// **'Exportar Informe por Fechas'**
   String get exportRangeReport;
 
   /// No description provided for @rangeReportTitle.
   ///
   /// In es, this message translates to:
-  /// **'Informe por fechas'**
+  /// **'Informe por Fechas'**
   String get rangeReportTitle;
 
   /// No description provided for @rangeStartLabel.
@@ -1103,7 +1115,7 @@ abstract class AppLocalizations {
   /// No description provided for @generateReport.
   ///
   /// In es, this message translates to:
-  /// **'Generar informe'**
+  /// **'Generar Informe'**
   String get generateReport;
 
   /// No description provided for @errorMissingRangeStart.
@@ -1154,10 +1166,16 @@ abstract class AppLocalizations {
   /// **'Solo se admiten números y guiones para indicar el rango.'**
   String get errorInvalidAgeChar;
 
+  /// No description provided for @errorInvalidAgeFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'Introduce una edad (p. ej. 5) o un rango (p. ej. 5-8).'**
+  String get errorInvalidAgeFormat;
+
   /// No description provided for @recommendedAgeHint.
   ///
   /// In es, this message translates to:
-  /// **'Ej.: 5 - 8'**
+  /// **'Ej.: 5-8'**
   String get recommendedAgeHint;
 
   /// No description provided for @deletePatient.
@@ -1235,7 +1253,7 @@ abstract class AppLocalizations {
   /// No description provided for @createAccountTitle.
   ///
   /// In es, this message translates to:
-  /// **'Crear cuenta'**
+  /// **'Crear Cuenta'**
   String get createAccountTitle;
 
   /// No description provided for @createAccountSubtitle.
@@ -1250,11 +1268,23 @@ abstract class AppLocalizations {
   /// **'Nombre'**
   String get firstNameRegisterLabel;
 
+  /// No description provided for @firstNameRegisterHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese su nombre...'**
+  String get firstNameRegisterHint;
+
   /// No description provided for @firstSurnameLabel.
   ///
   /// In es, this message translates to:
   /// **'Primer apellido'**
   String get firstSurnameLabel;
+
+  /// No description provided for @firstSurnameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese su primer apellido...'**
+  String get firstSurnameHint;
 
   /// No description provided for @secondSurnameLabel.
   ///
@@ -1262,11 +1292,23 @@ abstract class AppLocalizations {
   /// **'Segundo apellido'**
   String get secondSurnameLabel;
 
+  /// No description provided for @secondSurnameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese su segundo apellido...'**
+  String get secondSurnameHint;
+
   /// No description provided for @confirmPasswordLabel.
   ///
   /// In es, this message translates to:
   /// **'Confirmar contraseña'**
   String get confirmPasswordLabel;
+
+  /// No description provided for @confirmPasswordHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese nuevamente su contraseña...'**
+  String get confirmPasswordHint;
 
   /// No description provided for @invitationCodeLabel.
   ///
@@ -1322,6 +1364,12 @@ abstract class AppLocalizations {
   /// **'El código de invitación no es válido o ya fue utilizado.'**
   String get errorInvitationNotFound;
 
+  /// No description provided for @errorInvitationFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'El código debe tener el formato AAAA-AAAA (letras y números).'**
+  String get errorInvitationFormat;
+
   /// No description provided for @errorPatientNotFound.
   ///
   /// In es, this message translates to:
@@ -1361,7 +1409,7 @@ abstract class AppLocalizations {
   /// No description provided for @resendVerification.
   ///
   /// In es, this message translates to:
-  /// **'Reenviar correo de verificación'**
+  /// **'Reenviar Correo de Verificación'**
   String get resendVerification;
 
   /// No description provided for @verificationSent.
@@ -1373,19 +1421,19 @@ abstract class AppLocalizations {
   /// No description provided for @checkAgainButton.
   ///
   /// In es, this message translates to:
-  /// **'Ya he verificado'**
+  /// **'Ya he Verificado'**
   String get checkAgainButton;
 
   /// No description provided for @generateInvitationCode.
   ///
   /// In es, this message translates to:
-  /// **'Generar código de invitación'**
+  /// **'Generar Código de Invitación'**
   String get generateInvitationCode;
 
   /// No description provided for @invitationCodeGeneratedTitle.
   ///
   /// In es, this message translates to:
-  /// **'Código generado'**
+  /// **'Código Generado'**
   String get invitationCodeGeneratedTitle;
 
   /// No description provided for @invitationCodeGeneratedMessage.
@@ -1397,7 +1445,7 @@ abstract class AppLocalizations {
   /// No description provided for @copyCodeAction.
   ///
   /// In es, this message translates to:
-  /// **'Copiar código'**
+  /// **'Copiar Código'**
   String get copyCodeAction;
 
   /// No description provided for @codeCopiedSnack.
@@ -1415,25 +1463,25 @@ abstract class AppLocalizations {
   /// No description provided for @photoFromGallery.
   ///
   /// In es, this message translates to:
-  /// **'Elegir de la galería'**
+  /// **'Elegir de la Galería'**
   String get photoFromGallery;
 
   /// No description provided for @photoFromCamera.
   ///
   /// In es, this message translates to:
-  /// **'Hacer una foto'**
+  /// **'Hacer una Foto'**
   String get photoFromCamera;
 
   /// No description provided for @removePhoto.
   ///
   /// In es, this message translates to:
-  /// **'Quitar foto'**
+  /// **'Quitar Foto'**
   String get removePhoto;
 
   /// No description provided for @changePhoto.
   ///
   /// In es, this message translates to:
-  /// **'Cambiar foto'**
+  /// **'Cambiar Foto'**
   String get changePhoto;
 
   /// No description provided for @confirmRemovePhotoTitle.
@@ -1577,13 +1625,13 @@ abstract class AppLocalizations {
   /// No description provided for @customItemEditorTitleNew.
   ///
   /// In es, this message translates to:
-  /// **'Nuevo elemento'**
+  /// **'Nuevo Elemento'**
   String get customItemEditorTitleNew;
 
   /// No description provided for @customItemEditorTitleEdit.
   ///
   /// In es, this message translates to:
-  /// **'Editar elemento'**
+  /// **'Editar Elemento'**
   String get customItemEditorTitleEdit;
 
   /// No description provided for @customItemTextLabel.
@@ -1673,7 +1721,7 @@ abstract class AppLocalizations {
   /// No description provided for @customItemSaveButton.
   ///
   /// In es, this message translates to:
-  /// **'Guardar elemento'**
+  /// **'Guardar Elemento'**
   String get customItemSaveButton;
 
   /// No description provided for @customItemImagePreview.
@@ -1739,7 +1787,7 @@ abstract class AppLocalizations {
   /// No description provided for @customContentTitle.
   ///
   /// In es, this message translates to:
-  /// **'Contenido de la plantilla'**
+  /// **'Contenido de la Plantilla'**
   String get customContentTitle;
 
   /// No description provided for @customContentEmpty.
@@ -1757,7 +1805,7 @@ abstract class AppLocalizations {
   /// No description provided for @customContentAddItem.
   ///
   /// In es, this message translates to:
-  /// **'Añadir elemento'**
+  /// **'Añadir Elemento'**
   String get customContentAddItem;
 
   /// No description provided for @customContentItemsCount.
@@ -1885,6 +1933,426 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{speed}x'**
   String mediaViewerSpeedCurrent(String speed);
+
+  /// No description provided for @genderLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Género'**
+  String get genderLabel;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In es, this message translates to:
+  /// **'Masculino'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In es, this message translates to:
+  /// **'Femenino'**
+  String get genderFemale;
+
+  /// No description provided for @errorGenderRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes seleccionar un género.'**
+  String get errorGenderRequired;
+
+  /// No description provided for @phoneSectionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono(s) de Contacto'**
+  String get phoneSectionTitle;
+
+  /// No description provided for @phoneNumberLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Número de teléfono'**
+  String get phoneNumberLabel;
+
+  /// No description provided for @phoneNumberHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: 600 123 456'**
+  String get phoneNumberHint;
+
+  /// No description provided for @phoneOwnerLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿A quién pertenece el teléfono?'**
+  String get phoneOwnerLabel;
+
+  /// No description provided for @phoneOwnerPatient.
+  ///
+  /// In es, this message translates to:
+  /// **'Paciente'**
+  String get phoneOwnerPatient;
+
+  /// No description provided for @phoneOwnerMother.
+  ///
+  /// In es, this message translates to:
+  /// **'Madre'**
+  String get phoneOwnerMother;
+
+  /// No description provided for @phoneOwnerFather.
+  ///
+  /// In es, this message translates to:
+  /// **'Padre'**
+  String get phoneOwnerFather;
+
+  /// No description provided for @phoneOwnerGuardian.
+  ///
+  /// In es, this message translates to:
+  /// **'Tutor/a'**
+  String get phoneOwnerGuardian;
+
+  /// No description provided for @phoneOwnerSibling.
+  ///
+  /// In es, this message translates to:
+  /// **'Hermano/a'**
+  String get phoneOwnerSibling;
+
+  /// No description provided for @phoneOwnerGrandparent.
+  ///
+  /// In es, this message translates to:
+  /// **'Abuelo/a'**
+  String get phoneOwnerGrandparent;
+
+  /// No description provided for @phoneOwnerOtherRelative.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro familiar'**
+  String get phoneOwnerOtherRelative;
+
+  /// No description provided for @phoneOwnerOtherRelativeSpecifyLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Especifica la relación paciente — contacto (\"Otro familiar\")'**
+  String get phoneOwnerOtherRelativeSpecifyLabel;
+
+  /// No description provided for @phoneOwnerOtherRelativeSpecifyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: Tía, Vecina'**
+  String get phoneOwnerOtherRelativeSpecifyHint;
+
+  /// No description provided for @addPhoneButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir teléfono'**
+  String get addPhoneButton;
+
+  /// No description provided for @removePhoneTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar este teléfono'**
+  String get removePhoneTooltip;
+
+  /// No description provided for @errorPhoneRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes indicar el número de teléfono.'**
+  String get errorPhoneRequired;
+
+  /// No description provided for @errorPhoneOwnerRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes indicar a quién pertenece el teléfono.'**
+  String get errorPhoneOwnerRequired;
+
+  /// No description provided for @errorPhoneOwnerDetailRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes especificar la relación familiar.'**
+  String get errorPhoneOwnerDetailRequired;
+
+  /// No description provided for @errorAtLeastOnePhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes registrar al menos un teléfono de contacto.'**
+  String get errorAtLeastOnePhone;
+
+  /// No description provided for @errorMaxPhonesReached.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes registrar hasta 5 teléfonos de contacto.'**
+  String get errorMaxPhonesReached;
+
+  /// No description provided for @errorDuplicatePhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay números de teléfono repetidos en la lista.'**
+  String get errorDuplicatePhone;
+
+  /// No description provided for @errorReviewHighlightedFields.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa los campos marcados en rojo.'**
+  String get errorReviewHighlightedFields;
+
+  /// No description provided for @errorGenericFieldRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Este campo es obligatorio.'**
+  String get errorGenericFieldRequired;
+
+  /// No description provided for @schoolLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro escolar'**
+  String get schoolLabel;
+
+  /// No description provided for @schoolHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del centro'**
+  String get schoolHint;
+
+  /// No description provided for @schoolTypeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de centro'**
+  String get schoolTypeLabel;
+
+  /// No description provided for @schoolTypeCEIP.
+  ///
+  /// In es, this message translates to:
+  /// **'CEIP'**
+  String get schoolTypeCEIP;
+
+  /// No description provided for @schoolTypeCEIPSO.
+  ///
+  /// In es, this message translates to:
+  /// **'CEIPSO'**
+  String get schoolTypeCEIPSO;
+
+  /// No description provided for @schoolTypeCEE.
+  ///
+  /// In es, this message translates to:
+  /// **'CEE'**
+  String get schoolTypeCEE;
+
+  /// No description provided for @schoolTypeCPEE.
+  ///
+  /// In es, this message translates to:
+  /// **'CPEE'**
+  String get schoolTypeCPEE;
+
+  /// No description provided for @schoolTypeIES.
+  ///
+  /// In es, this message translates to:
+  /// **'IES'**
+  String get schoolTypeIES;
+
+  /// No description provided for @schoolTypeCIFP.
+  ///
+  /// In es, this message translates to:
+  /// **'CIFP'**
+  String get schoolTypeCIFP;
+
+  /// No description provided for @schoolTypeCPR.
+  ///
+  /// In es, this message translates to:
+  /// **'CPR'**
+  String get schoolTypeCPR;
+
+  /// No description provided for @schoolTypeNursery.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardería'**
+  String get schoolTypeNursery;
+
+  /// No description provided for @schoolTypeOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro'**
+  String get schoolTypeOther;
+
+  /// No description provided for @schoolTypeOtherSpecifyLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Especifica el tipo de centro'**
+  String get schoolTypeOtherSpecifyLabel;
+
+  /// No description provided for @schoolTypeOtherSpecifyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: Colegio privado'**
+  String get schoolTypeOtherSpecifyHint;
+
+  /// No description provided for @professionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Profesión'**
+  String get professionLabel;
+
+  /// No description provided for @professionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: Enfermero, Estudiante de Medicina'**
+  String get professionHint;
+
+  /// No description provided for @errorDiagnosisRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'El diagnóstico inicial es obligatorio.'**
+  String get errorDiagnosisRequired;
+
+  /// No description provided for @errorNameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'El nombre es obligatorio.'**
+  String get errorNameRequired;
+
+  /// No description provided for @errorSurnameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Los apellidos son obligatorios.'**
+  String get errorSurnameRequired;
+
+  /// No description provided for @errorBirthDateRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha de nacimiento es obligatoria.'**
+  String get errorBirthDateRequired;
+
+  /// No description provided for @errorPhoneInvalidLength.
+  ///
+  /// In es, this message translates to:
+  /// **'El número debe tener 9 dígitos.'**
+  String get errorPhoneInvalidLength;
+
+  /// No description provided for @errorPhoneInvalidPrefix.
+  ///
+  /// In es, this message translates to:
+  /// **'El número debe empezar por 6 o 7 (móvil).'**
+  String get errorPhoneInvalidPrefix;
+
+  /// No description provided for @errorPhoneMaxLengthReached.
+  ///
+  /// In es, this message translates to:
+  /// **'El número no puede tener más de 9 dígitos.'**
+  String get errorPhoneMaxLengthReached;
+
+  /// No description provided for @errorFieldTooLong.
+  ///
+  /// In es, this message translates to:
+  /// **'Este campo supera la longitud máxima permitida.'**
+  String get errorFieldTooLong;
+
+  /// No description provided for @errorInvalidPhoneChar.
+  ///
+  /// In es, this message translates to:
+  /// **'El teléfono solo admite dígitos.'**
+  String get errorInvalidPhoneChar;
+
+  /// No description provided for @errorInvalidFreeTextChar.
+  ///
+  /// In es, this message translates to:
+  /// **'Carácter no permitido en este campo.'**
+  String get errorInvalidFreeTextChar;
+
+  /// No description provided for @errorSchoolCustomTypeRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes especificar el tipo de centro.'**
+  String get errorSchoolCustomTypeRequired;
+
+  /// No description provided for @errorFieldMustStartWithLetterOrDigit.
+  ///
+  /// In es, this message translates to:
+  /// **'El campo debe empezar por una letra o un número.'**
+  String get errorFieldMustStartWithLetterOrDigit;
+
+  /// No description provided for @examineButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Examinar'**
+  String get examineButton;
+
+  /// No description provided for @examineComingSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'El examen diagnóstico estará disponible próximamente.'**
+  String get examineComingSoon;
+
+  /// No description provided for @importDiagnosisButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Adjuntar informe evaluativo'**
+  String get importDiagnosisButton;
+
+  /// No description provided for @importObservationsButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Adjuntar informe de seguimiento'**
+  String get importObservationsButton;
+
+  /// No description provided for @importFeatureComingSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'La importación de documentos estará disponible próximamente.'**
+  String get importFeatureComingSoon;
+
+  /// No description provided for @errorFieldMaxLengthReached.
+  ///
+  /// In es, this message translates to:
+  /// **'Has alcanzado el límite de caracteres de este campo.'**
+  String get errorFieldMaxLengthReached;
+
+  /// No description provided for @loginAsLogopedaBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'Accediendo como Logopeda'**
+  String get loginAsLogopedaBadge;
+
+  /// No description provided for @loginAsFamiliarBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'Accediendo como Familiar'**
+  String get loginAsFamiliarBadge;
+
+  /// No description provided for @errorPickStartDateFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona primero la fecha de inicio.'**
+  String get errorPickStartDateFirst;
+
+  /// No description provided for @errorPickStartTimeFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona primero la hora de inicio.'**
+  String get errorPickStartTimeFirst;
+
+  /// No description provided for @errorEndTimeMustBeAfter.
+  ///
+  /// In es, this message translates to:
+  /// **'La hora de fin debe ser posterior a las {startTime}.'**
+  String errorEndTimeMustBeAfter(String startTime);
+
+  /// No description provided for @patientAgeYears.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 año} other{{count} años}}'**
+  String patientAgeYears(int count);
+
+  /// No description provided for @patientAgeMonths.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 mes} other{{count} meses}}'**
+  String patientAgeMonths(int count);
+
+  /// No description provided for @genderHintSelect.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un género'**
+  String get genderHintSelect;
+
+  /// No description provided for @genderSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona el género'**
+  String get genderSheetTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:country_flags/country_flags.dart';
 
 import '../../../../config/theme/app_spacing.dart';
 import '../../../../config/theme/app_text_styles.dart';
-import '../../../../core/services/locale_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/app_button.dart';
 import '../../../../shared/widgets/app_card.dart';
+import '../../../../shared/widgets/language_selector.dart';
 import '../../domain/models/app_user_model.dart';
 import 'login_page.dart';
 import 'register_page.dart';
@@ -14,7 +13,7 @@ import 'register_page.dart';
 class RoleSelectionPage extends StatelessWidget {
   const RoleSelectionPage({super.key});
 
-  // Navega a la pantalla de acceso pasándole el rol seleccionado.
+  // Navega a la pantalla de acceso pasandole el rol seleccionado.
   void _openLogin(BuildContext context, UserRole role) {
     Navigator.push(
       context,
@@ -36,7 +35,7 @@ class RoleSelectionPage extends StatelessWidget {
               // Muestra el selector de idioma en la esquina superior derecha.
               const Align(
                 alignment: Alignment.topRight,
-                child: _LanguageSelector(),
+                child: LanguageSelector(),
               ),
 
               const SizedBox(height: AppSpacing.md),
@@ -123,58 +122,6 @@ class RoleSelectionPage extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-// Selector visual del idioma activo con dos banderas pulsables.
-class _LanguageSelector extends StatelessWidget {
-  const _LanguageSelector();
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<Locale>(
-      valueListenable: LocaleService.instance.currentLocale,
-      builder: (context, locale, _) {
-        final isSpanish = locale.languageCode == 'es';
-
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Bandera de España: activa el idioma castellano.
-            GestureDetector(
-              onTap: () => LocaleService.instance.setSpanish(),
-              child: Opacity(
-                opacity: isSpanish ? 1.0 : 0.4,
-                child: CountryFlag.fromCountryCode(
-                  'ES',
-                  theme: const ImageTheme(
-                    width: 40,
-                    height: 28,
-                    shape: RoundedRectangle(6),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            // Bandera del Reino Unido: activa el idioma inglés.
-            GestureDetector(
-              onTap: () => LocaleService.instance.setEnglish(),
-              child: Opacity(
-                opacity: isSpanish ? 0.4 : 1.0,
-                child: CountryFlag.fromCountryCode(
-                  'GB',
-                  theme: const ImageTheme(
-                    width: 40,
-                    height: 28,
-                    shape: RoundedRectangle(6),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
     );
   }
 }

@@ -56,8 +56,26 @@ class AppTheme {
       ),
 
       // Estilo global de interruptores Switch para toda la aplicación.
-      // Material 3 aplica por defecto un overlay sobre el circulo interior (thumb) al hacer hover con el raton, y ese overlay se pinta con el mismo color primario del interruptor cuando esta activado, provocando que el circulo blanco se vuelva invisible en ese momento. Se fuerza un overlay neutro basado en negro translucido, que se comporta igual sobre el fondo blanco del interruptor apagado y sobre el fondo azul del interruptor encendido, manteniendo siempre la bola visible.
+      // Material 3 aplica por defecto un tinte al circulo interior (thumb) en el estado hover cuando el interruptor esta encendido, y ese tinte lo pinta con el mismo color primario del fondo, provocando que el circulo blanco se vuelva invisible en ese momento. Se fija el color del thumb y del fondo (track) de forma explicita para cada estado del Switch, dejando el circulo siempre blanco cuando esta activado y siempre oscuro cuando esta desactivado, con independencia del hover. Ademas se neutraliza el overlay para que no genere destellos de color encima.
       switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
+            return Colors.white;
+          }
+          return AppColors.primary;
+        }),
+        trackColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
+            return AppColors.primary;
+          }
+          return Colors.white;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
+            return AppColors.primary;
+          }
+          return AppColors.primary;
+        }),
         overlayColor: WidgetStateProperty.resolveWith<Color>((states) {
           if (states.contains(WidgetState.pressed)) {
             return Colors.black.withValues(alpha: 0.14);

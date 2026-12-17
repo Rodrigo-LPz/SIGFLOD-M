@@ -7,10 +7,15 @@ import '../../../../../../l10n/app_localizations.dart';
 import '../../../../../../shared/widgets/app_button.dart';
 import '../../../../../../shared/widgets/app_card.dart';
 import '../../../../../../shared/widgets/app_text_field.dart';
+import '../../../../../../shared/widgets/language_selector.dart';
 import '../../../../../../shared/widgets/media_previews/audio_player_page.dart';
 import '../../../../../../shared/widgets/media_previews/image_viewer_page.dart';
 import '../../../../../../shared/widgets/media_previews/video_player_page.dart';
 import '../../../../domain/models/items/custom_item_draft.dart';
+
+// Limite de longitud aplicado al campo de texto del item, siguiendo el mismo
+// patron que el formulario de alta de pacientes y los demas campos del wizard.
+const int _kCustomItemTextMaxLength = 300;
 
 // Pantalla aparte donde el logopeda edita un item de plantilla Personalizada, gestionando su texto y sus archivos multimedia opcionales (imagen, audio y vídeo). Los archivos seleccionados permanecen en memoria como bytes y solo se subirán al bucket de Storage cuando se finalice el wizard completo.
 class CustomItemEditorPage extends StatefulWidget {
@@ -23,6 +28,11 @@ class CustomItemEditorPage extends StatefulWidget {
 class _CustomItemEditorPageState extends State<CustomItemEditorPage> {
   // Controlador del campo de texto del item.
   late final TextEditingController _textController;
+
+  // Error inline del campo de texto del item. Se muestra en rojo bajo el campo
+  // cuando el logopeda intenta guardar sin haber escrito nada, y se limpia
+  // automaticamente en cuanto empieza a teclear para retroalimentacion inmediata.
+  String? _textError;
 
   // Borrador actualmente editado en pantalla.
   late CustomItemDraft _draft;
@@ -37,6 +47,15 @@ class _CustomItemEditorPageState extends State<CustomItemEditorPage> {
   void initState() {
     super.initState();
     _textController = TextEditingController();
+
+    // Al teclear en el campo de texto, se limpia el error inline para que el
+    // logopeda reciba retroalimentacion inmediata de que la correccion fue
+    // registrada, sin esperar a pulsar el boton de guardar de nuevo.
+    _textController.addListener(() {
+      if (_textError != null) {
+        setState(() => _textError = null);
+      }
+    });
     // Inicializa un borrador vacío como fallback hasta procesar los argumentos.
     _draft = CustomItemDraft(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
@@ -263,14 +282,21 @@ class _CustomItemEditorPageState extends State<CustomItemEditorPage> {
   }
 
   // Valida los campos y devuelve el borrador completo a la pantalla anterior.
+  // El error del texto vacio se marca inline bajo el propio campo, en rojo, y
+  // se complementa con un SnackBar generico que invita a revisar los campos
+  // marcados en rojo, siguiendo el patron de validacion del resto del
+  // formulario de la aplicacion.
   void _saveItem() {
     final t = AppLocalizations.of(context)!;
     final text = _textController.text.trim();
 
     if (text.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(t.customItemErrorEmptyText)));
+      setState(() {
+        _textError = t.customItemErrorEmptyText;
+      });
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(t.errorReviewHighlightedFields)));
       return;
     }
 
@@ -288,6 +314,12 @@ class _CustomItemEditorPageState extends State<CustomItemEditorPage> {
           _isEditing ? t.customItemEditorTitleEdit : t.customItemEditorTitleNew,
         ),
         centerTitle: true,
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: AppSpacing.md),
+            child: Center(child: LanguageSelector()),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -300,6 +332,8 @@ class _CustomItemEditorPageState extends State<CustomItemEditorPage> {
               hint: t.customItemTextHint,
               controller: _textController,
               maxLines: 3,
+              maxLength: _kCustomItemTextMaxLength,
+              errorText: _textError,
             ),
 
             const SizedBox(height: AppSpacing.xl),

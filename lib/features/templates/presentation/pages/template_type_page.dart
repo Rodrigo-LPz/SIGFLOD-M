@@ -4,6 +4,7 @@ import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/app_card.dart';
+import '../../../../shared/widgets/language_selector.dart';
 import '../../domain/models/template_enums.dart';
 
 class TemplateTypePage extends StatelessWidget {
@@ -14,7 +15,16 @@ class TemplateTypePage extends StatelessWidget {
     final t = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.templateTypeTitle), centerTitle: true),
+      appBar: AppBar(
+        title: Text(t.templateTypeTitle),
+        centerTitle: true,
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: AppSpacing.md),
+            child: Center(child: LanguageSelector()),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: ListView(

@@ -7,6 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/app_button.dart';
 import '../../../../shared/widgets/app_card.dart';
 import '../../../../shared/widgets/app_text_field.dart';
+import '../../../../shared/widgets/language_selector.dart';
 import '../../../../shared/widgets/patient_avatar.dart';
 import '../../data/repositories/patient_firestore_repository.dart';
 import '../../domain/models/patient_model.dart';
@@ -209,6 +210,12 @@ class _PatientsListPageState extends State<PatientsListPage> {
           widget.selectionMode ? t.patientSelectorTitle : t.patientsListTitle,
         ),
         centerTitle: true,
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: AppSpacing.md),
+            child: Center(child: LanguageSelector()),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),

@@ -6,6 +6,7 @@ import '../../../../../../core/routes/app_routes.dart';
 import '../../../../../../l10n/app_localizations.dart';
 import '../../../../../../shared/widgets/app_button.dart';
 import '../../../../../../shared/widgets/app_card.dart';
+import '../../../../../../shared/widgets/language_selector.dart';
 
 // Pantalla del wizard donde el logopeda configura los ajustes funcionales de una plantilla Personalizada. Como este tipo actúa como comodín flexible del sistema, expone la totalidad de los ajustes disponibles para que el logopeda decida libremente qué mecánicas activa en cada plantilla. Recibe el mapa de datos acumulado por el wizard hasta este momento y lo enriquece con los ajustes seleccionados antes de avanzar a la pantalla de previsualización final donde se persistirá la plantilla completa.
 class CustomSettingsPage extends StatefulWidget {
@@ -78,7 +79,16 @@ class _CustomSettingsPageState extends State<CustomSettingsPage> {
     final t = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.finalSettingsTitle), centerTitle: true),
+      appBar: AppBar(
+        title: Text(t.finalSettingsTitle),
+        centerTitle: true,
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: AppSpacing.md),
+            child: Center(child: LanguageSelector()),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: ListView(

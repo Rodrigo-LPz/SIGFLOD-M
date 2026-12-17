@@ -21,7 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portalTitle => 'Management Portal';
 
   @override
-  String get accessAs => 'Sign in as:';
+  String get accessAs => 'Sign In As:';
 
   @override
   String get roleLogopeda => 'Speech Therapist';
@@ -30,7 +30,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleFamiliar => 'Family Member';
 
   @override
-  String get createAccount => 'Create account';
+  String get createAccount => 'Create Account';
 
   @override
   String get createAccountFutureNotice =>
@@ -49,13 +49,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordHint => 'Enter your password...';
 
   @override
-  String get acceptTerms => 'I accept the Terms of Service and Privacy Policy.';
+  String get acceptTerms => 'I accept the terms of service and privacy policy.';
 
   @override
   String get accessButton => 'Sign in';
 
   @override
-  String get noAccountQuestion => 'Don\'t have an account? Sign up.';
+  String get noAccountQuestion => 'Don\'t have an account? Sign up here.';
+
+  @override
+  String get errorEmailRequired => 'Email address is required.';
+
+  @override
+  String get errorPasswordRequired => 'Password is required.';
 
   @override
   String get errorInvalidEmail => 'Enter a valid email address.';
@@ -110,7 +116,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcome => 'Welcome';
 
   @override
-  String get quickAccess => 'Quick access';
+  String get quickAccess => 'Quick Access';
 
   @override
   String get myPatients => 'My Patients';
@@ -158,10 +164,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get patientFileTitle => 'Patient File';
 
   @override
-  String get birthDateLabel => 'Date of Birth';
+  String get birthDateLabel => 'Date of birth';
 
   @override
-  String get initialDiagnosisLabel => 'Initial diagnosis';
+  String get initialDiagnosisLabel => 'Initial Diagnosis';
 
   @override
   String get noInitialDiagnosis => 'No initial diagnosis';
@@ -211,7 +217,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get patientSection => 'Patient';
 
   @override
-  String get selectPatient => 'Select patient';
+  String get selectPatient => 'Select Patient';
 
   @override
   String get noneSelectedPatient => 'None selected';
@@ -220,7 +226,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get templateSection => 'Template';
 
   @override
-  String get selectTemplate => 'Select template';
+  String get selectTemplate => 'Select Template';
 
   @override
   String get noneSelectedTemplate => 'None selected';
@@ -340,13 +346,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get basicConfigSection => 'Basic Configuration';
 
   @override
-  String get templateNameLabel => 'Template name';
+  String get templateNameLabel => 'Template Name';
 
   @override
   String get objectiveLabel => 'Objective';
 
   @override
-  String get recommendedAgeLabel => 'Recommended age';
+  String get recommendedAgeLabel => 'Recommended Age';
 
   @override
   String get levelLabel => 'Level';
@@ -471,7 +477,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get absentToggle => 'Absent';
 
   @override
-  String get appointmentDateLabel => 'Appointment date';
+  String get appointmentDateLabel => 'Appointment Date';
 
   @override
   String get appointmentDateHint => 'Select a date';
@@ -516,13 +522,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendedBadge => 'Attendance';
 
   @override
-  String get exportFullReport => 'Export full report';
+  String get exportFullReport => 'Export Full Report';
 
   @override
-  String get exportRangeReport => 'Export report by date';
+  String get exportRangeReport => 'Export Report by Date';
 
   @override
-  String get rangeReportTitle => 'Report by date';
+  String get rangeReportTitle => 'Report by Date';
 
   @override
   String get rangeStartLabel => 'From';
@@ -534,7 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rangePickHint => 'Select a date';
 
   @override
-  String get generateReport => 'Generate report';
+  String get generateReport => 'Generate Report';
 
   @override
   String get errorMissingRangeStart => 'Select the start date.';
@@ -566,7 +572,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Only numbers and hyphens are allowed to indicate the range.';
 
   @override
-  String get recommendedAgeHint => 'E.g.: 5 - 8';
+  String get errorInvalidAgeFormat =>
+      'Enter an age (e.g. 5) or a range (e.g. 5-8).';
+
+  @override
+  String get recommendedAgeHint => 'E.g.: 5-8';
 
   @override
   String get deletePatient => 'Delete Patient';
@@ -607,7 +617,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editTemplate => 'Edit Template';
 
   @override
-  String get createAccountTitle => 'Create account';
+  String get createAccountTitle => 'Create Account';
 
   @override
   String get createAccountSubtitle => 'Access for family members';
@@ -616,13 +626,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstNameRegisterLabel => 'First name';
 
   @override
+  String get firstNameRegisterHint => 'Enter your first name...';
+
+  @override
   String get firstSurnameLabel => 'First surname';
+
+  @override
+  String get firstSurnameHint => 'Enter your first surname...';
 
   @override
   String get secondSurnameLabel => 'Second surname';
 
   @override
+  String get secondSurnameHint => 'Enter your second surname...';
+
+  @override
   String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get confirmPasswordHint => 'Enter your password again...';
 
   @override
   String get invitationCodeLabel => 'Patient invitation code';
@@ -654,6 +676,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The invitation code is invalid or has already been used.';
 
   @override
+  String get errorInvitationFormat =>
+      'The code must follow the format AAAA-AAAA (letters and digits).';
+
+  @override
   String get errorPatientNotFound =>
       'The patient linked to the invitation does not exist.';
 
@@ -675,26 +701,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Before continuing, please open the link we sent to your email and try again.';
 
   @override
-  String get resendVerification => 'Resend verification email';
+  String get resendVerification => 'Resend Verification Email';
 
   @override
   String get verificationSent => 'Verification email resent.';
 
   @override
-  String get checkAgainButton => 'I have verified';
+  String get checkAgainButton => 'I Have Verified';
 
   @override
-  String get generateInvitationCode => 'Generate invitation code';
+  String get generateInvitationCode => 'Generate Invitation Code';
 
   @override
-  String get invitationCodeGeneratedTitle => 'Code generated';
+  String get invitationCodeGeneratedTitle => 'Code Generated';
 
   @override
   String get invitationCodeGeneratedMessage =>
       'Hand this code to the family member so they can register. It can only be used once.';
 
   @override
-  String get copyCodeAction => 'Copy code';
+  String get copyCodeAction => 'Copy Code';
 
   @override
   String get codeCopiedSnack => 'Code copied to clipboard.';
@@ -703,16 +729,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get choosePhotoSource => 'How do you want to add the photo?';
 
   @override
-  String get photoFromGallery => 'Choose from gallery';
+  String get photoFromGallery => 'Choose from Gallery';
 
   @override
-  String get photoFromCamera => 'Take a photo';
+  String get photoFromCamera => 'Take a Photo';
 
   @override
-  String get removePhoto => 'Remove photo';
+  String get removePhoto => 'Remove Photo';
 
   @override
-  String get changePhoto => 'Change photo';
+  String get changePhoto => 'Change Photo';
 
   @override
   String get confirmRemovePhotoTitle => 'Remove photo?';
@@ -786,10 +812,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vocabularyModeCategorization => 'Categorization';
 
   @override
-  String get customItemEditorTitleNew => 'New item';
+  String get customItemEditorTitleNew => 'New Item';
 
   @override
-  String get customItemEditorTitleEdit => 'Edit item';
+  String get customItemEditorTitleEdit => 'Edit Item';
 
   @override
   String get customItemTextLabel => 'Item text';
@@ -834,7 +860,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customItemRemoveVideo => 'Remove video';
 
   @override
-  String get customItemSaveButton => 'Save item';
+  String get customItemSaveButton => 'Save Item';
 
   @override
   String get customItemImagePreview => 'Selected image';
@@ -870,7 +896,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Are you sure you want to remove the video from this item?';
 
   @override
-  String get customContentTitle => 'Template content';
+  String get customContentTitle => 'Template Content';
 
   @override
   String get customContentEmpty => 'You haven\'t added any items yet.';
@@ -880,7 +906,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap the button to create the first one.';
 
   @override
-  String get customContentAddItem => 'Add item';
+  String get customContentAddItem => 'Add Item';
 
   @override
   String customContentItemsCount(int count) {
@@ -959,4 +985,247 @@ class AppLocalizationsEn extends AppLocalizations {
   String mediaViewerSpeedCurrent(String speed) {
     return '${speed}x';
   }
+
+  @override
+  String get genderLabel => 'Gender';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get errorGenderRequired => 'You must select a gender.';
+
+  @override
+  String get phoneSectionTitle => 'Contact Phone(s)';
+
+  @override
+  String get phoneNumberLabel => 'Phone number';
+
+  @override
+  String get phoneNumberHint => 'E.g.: 600 123 456';
+
+  @override
+  String get phoneOwnerLabel => 'Who does the phone belong to?';
+
+  @override
+  String get phoneOwnerPatient => 'Patient';
+
+  @override
+  String get phoneOwnerMother => 'Mother';
+
+  @override
+  String get phoneOwnerFather => 'Father';
+
+  @override
+  String get phoneOwnerGuardian => 'Guardian';
+
+  @override
+  String get phoneOwnerSibling => 'Sibling';
+
+  @override
+  String get phoneOwnerGrandparent => 'Grandparent';
+
+  @override
+  String get phoneOwnerOtherRelative => 'Other relative';
+
+  @override
+  String get phoneOwnerOtherRelativeSpecifyLabel =>
+      'Specify the patient — contact relationship (\"Other relative\")';
+
+  @override
+  String get phoneOwnerOtherRelativeSpecifyHint => 'E.g.: Aunt, Neighbour';
+
+  @override
+  String get addPhoneButton => 'Add phone';
+
+  @override
+  String get removePhoneTooltip => 'Remove this phone';
+
+  @override
+  String get errorPhoneRequired => 'You must enter the phone number.';
+
+  @override
+  String get errorPhoneOwnerRequired =>
+      'You must indicate who the phone belongs to.';
+
+  @override
+  String get errorPhoneOwnerDetailRequired =>
+      'You must specify the family relationship.';
+
+  @override
+  String get errorAtLeastOnePhone =>
+      'You must register at least one contact phone.';
+
+  @override
+  String get errorMaxPhonesReached =>
+      'You can register up to 5 contact phones.';
+
+  @override
+  String get errorDuplicatePhone =>
+      'There are duplicated phone numbers in the list.';
+
+  @override
+  String get errorReviewHighlightedFields =>
+      'Please review the fields highlighted in red.';
+
+  @override
+  String get errorGenericFieldRequired => 'This field is required.';
+
+  @override
+  String get schoolLabel => 'School';
+
+  @override
+  String get schoolHint => 'School name';
+
+  @override
+  String get schoolTypeLabel => 'School type';
+
+  @override
+  String get schoolTypeCEIP => 'CEIP';
+
+  @override
+  String get schoolTypeCEIPSO => 'CEIPSO';
+
+  @override
+  String get schoolTypeCEE => 'CEE';
+
+  @override
+  String get schoolTypeCPEE => 'CPEE';
+
+  @override
+  String get schoolTypeIES => 'IES';
+
+  @override
+  String get schoolTypeCIFP => 'CIFP';
+
+  @override
+  String get schoolTypeCPR => 'CPR';
+
+  @override
+  String get schoolTypeNursery => 'Nursery';
+
+  @override
+  String get schoolTypeOther => 'Other';
+
+  @override
+  String get schoolTypeOtherSpecifyLabel => 'Specify the school type';
+
+  @override
+  String get schoolTypeOtherSpecifyHint => 'E.g.: Private school';
+
+  @override
+  String get professionLabel => 'Profession';
+
+  @override
+  String get professionHint => 'E.g.: Nurse, Medical student';
+
+  @override
+  String get errorDiagnosisRequired => 'The initial diagnosis is required.';
+
+  @override
+  String get errorNameRequired => 'First name is required.';
+
+  @override
+  String get errorSurnameRequired => 'Surname is required.';
+
+  @override
+  String get errorBirthDateRequired => 'Birth date is required.';
+
+  @override
+  String get errorPhoneInvalidLength => 'The phone number must have 9 digits.';
+
+  @override
+  String get errorPhoneInvalidPrefix =>
+      'The number must start with 6 or 7 (mobile).';
+
+  @override
+  String get errorPhoneMaxLengthReached =>
+      'The number can\'t be longer than 9 digits.';
+
+  @override
+  String get errorFieldTooLong =>
+      'This field exceeds the maximum length allowed.';
+
+  @override
+  String get errorInvalidPhoneChar => 'The phone field only accepts digits.';
+
+  @override
+  String get errorInvalidFreeTextChar => 'Character not allowed in this field.';
+
+  @override
+  String get errorSchoolCustomTypeRequired =>
+      'You must specify the school type.';
+
+  @override
+  String get errorFieldMustStartWithLetterOrDigit =>
+      'The field must start with a letter or a digit.';
+
+  @override
+  String get examineButton => 'Examine';
+
+  @override
+  String get examineComingSoon =>
+      'The diagnostic examination will be available soon.';
+
+  @override
+  String get importDiagnosisButton => 'Attach evaluation report';
+
+  @override
+  String get importObservationsButton => 'Attach follow-up report';
+
+  @override
+  String get importFeatureComingSoon =>
+      'Document import will be available soon.';
+
+  @override
+  String get errorFieldMaxLengthReached =>
+      'You have reached this field\'s character limit.';
+
+  @override
+  String get loginAsLogopedaBadge => 'Signing in as Speech Therapist';
+
+  @override
+  String get loginAsFamiliarBadge => 'Signing in as Family Member';
+
+  @override
+  String get errorPickStartDateFirst => 'Select the start date first.';
+
+  @override
+  String get errorPickStartTimeFirst => 'Select the start time first.';
+
+  @override
+  String errorEndTimeMustBeAfter(String startTime) {
+    return 'The end time must be after $startTime.';
+  }
+
+  @override
+  String patientAgeYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years old',
+      one: '1 year old',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patientAgeMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months old',
+      one: '1 month old',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get genderHintSelect => 'Select a gender';
+
+  @override
+  String get genderSheetTitle => 'Select the gender';
 }

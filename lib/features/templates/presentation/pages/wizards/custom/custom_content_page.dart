@@ -6,6 +6,7 @@ import '../../../../../../core/routes/app_routes.dart';
 import '../../../../../../l10n/app_localizations.dart';
 import '../../../../../../shared/widgets/app_button.dart';
 import '../../../../../../shared/widgets/app_card.dart';
+import '../../../../../../shared/widgets/language_selector.dart';
 import '../../../../domain/models/items/custom_item_draft.dart';
 
 // Pantalla del wizard donde el logopeda gestiona la lista de items que
@@ -28,6 +29,13 @@ class _CustomContentPageState extends State<CustomContentPage> {
 
   // Lista editable de items actualmente añadidos a la plantilla.
   List<CustomItemDraft> _items = [];
+
+  // Indica si el logopeda intento avanzar al siguiente paso del wizard con la
+  // lista de items vacia. Al estar activo, el recuadro del estado vacio se
+  // pinta en rojo para destacar que hay un error que corregir. Se desactiva
+  // automaticamente en cuanto se anade el primer item, para que la vista
+  // vuelva al aspecto normal una vez resuelto el problema.
+  bool _emptyListError = false;
 
   // Evita procesar los argumentos más de una vez por instancia.
   bool _isInitialized = false;
@@ -63,6 +71,10 @@ class _CustomContentPageState extends State<CustomContentPage> {
     if (result is CustomItemDraft) {
       setState(() {
         _items.add(result);
+        // Al anadir el primer item, la lista deja de estar vacia y por tanto
+        // el error que pudiera estar activo se limpia automaticamente, para
+        // que el recuadro vuelva a verse en gris cuando la vista reaparezca.
+        _emptyListError = false;
       });
     }
   }
@@ -124,13 +136,22 @@ class _CustomContentPageState extends State<CustomContentPage> {
   }
 
   // Valida la lista y avanza a la pantalla de ajustes funcionales del wizard.
+  // Cuando la lista esta vacia se activa el flag de error visual (que pinta en
+  // rojo el recuadro de estado vacio) y se muestra un SnackBar con el mensaje
+  // concreto que explica al logopeda que debe anadir al menos un item antes
+  // de continuar, en lugar del generico "Revisa los campos marcados en rojo",
+  // porque en esta pantalla no hay varios campos que corregir sino una unica
+  // accion muy concreta a realizar.
   void _continueToSettings() {
     final t = AppLocalizations.of(context)!;
 
     if (_items.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(t.customContentErrorEmpty)));
+      setState(() {
+        _emptyListError = true;
+      });
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(t.customContentErrorEmpty)));
       return;
     }
 
@@ -150,7 +171,16 @@ class _CustomContentPageState extends State<CustomContentPage> {
     final t = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.customContentTitle), centerTitle: true),
+      appBar: AppBar(
+        title: Text(t.customContentTitle),
+        centerTitle: true,
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: AppSpacing.md),
+            child: Center(child: LanguageSelector()),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
@@ -195,22 +225,36 @@ class _CustomContentPageState extends State<CustomContentPage> {
   }
 
   // Construye la vista de estado vacio cuando no hay ningun item añadido.
+  // Cuando _emptyListError esta activo (el logopeda intento continuar con la
+  // lista vacia), los textos y el icono se pintan en rojo para destacar que
+  // hay un error que corregir, siguiendo el patron visual de validacion
+  // inline del resto de pantallas de la aplicacion.
   Widget _buildEmptyState(AppLocalizations t) {
+    final hasError = _emptyListError;
+    final errorColor = Theme.of(context).colorScheme.error;
+    final iconColor = hasError ? errorColor : Colors.grey.shade400;
+    final mainTextStyle = hasError
+        ? AppTextStyles.body.copyWith(color: errorColor)
+        : AppTextStyles.body;
+    final hintTextStyle = hasError
+        ? AppTextStyles.bodySecondary.copyWith(color: errorColor)
+        : AppTextStyles.bodySecondary;
+
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.inbox_outlined, size: 64, color: Colors.grey.shade400),
+          Icon(Icons.inbox_outlined, size: 64, color: iconColor),
           const SizedBox(height: AppSpacing.md),
           Text(
             t.customContentEmpty,
-            style: AppTextStyles.body,
+            style: mainTextStyle,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             t.customContentEmptyHint,
-            style: AppTextStyles.bodySecondary,
+            style: hintTextStyle,
             textAlign: TextAlign.center,
           ),
         ],
