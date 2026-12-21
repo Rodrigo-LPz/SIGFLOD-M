@@ -3,22 +3,16 @@ description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-# The following defines the version and build number for your application.
-# A version number is three numbers separated by dots, like 1.2.43 followed by an optional build number separated by a +.
-# Both the version and the builder number may be overridden in flutter build by specifying --build-name and --build-number, respectively.
-# In Android, build-name is used as versionName while build-number used as versionCode.
-# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
-# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
-# Read more about iOS versioning at
-# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# The following defines the version and build number for your application. A version number is three numbers separated by dots, like 1.2.43 followed by an optional build number separated by a +. Both the version and the builder number may be overridden in flutter build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode. Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion. Read more about iOS versioning at https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts of the product and file versions while build-number is used as the build suffix.
 version: 1.0.0+1
 
 environment:
   sdk: ^3.11.0
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions consider running `flutter pub upgrade --major-versions`. Alternatively, dependencies can be manually updated by changing the version numbers below to the latest version available on pub.dev. To see which dependencies have newer versions available, run `flutter pub outdated`.
+# Dependencies specify other packages that your package needs in order to work. To automatically upgrade your package dependencies to the latest versions consider running `flutter pub upgrade --major-versions`. Alternatively, dependencies can be manually updated by changing the version numbers below to the latest version available on pub.dev. To see which dependencies have newer versions available, run `flutter pub outdated`.
 dependencies:
   flutter:
     sdk: flutter  # The Flutter SDK is required for building Flutter applications. It provides the core framework and tools needed to develop and run Flutter apps.
@@ -42,8 +36,7 @@ dependencies:
   get_it: ^9.2.1  # Service Locator (Dependency injection)
   dartz: ^0.10.1  # Functional programming (for handling errors elegantly)
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
+  # The following adds the Cupertino Icons font to your application. Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8 # Provides a set of iOS-style icons that can be used in Flutter applications, useful for creating a consistent look and feel on iOS devices.
 
   # --- COUNTRY FLAGS ---
@@ -51,13 +44,19 @@ dependencies:
 
   # --- IMAGE HANDLING ---
   image_picker: ^1.1.2  # Plugin that allows the user to select an image from the device gallery or take a photo with the camera, used for capturing patient profile pictures.
-  file_picker: ^11.0.2   # Plugin that allows the user to pick files from the device's file system, used for selecting images or other files to be uploaded to Firebase Storage.
+  file_picker: ^11.0.2  # Plugin that allows the user to pick files from the device's file system, used for selecting images or other files to be uploaded to Firebase Storage.
   image: ^4.5.2         # Pure Dart library for image processing, used for resizing and compressing pictures before uploading them to Firebase Storage.
 
   # --- MEDIA PLAYBACK ---
   media_kit: ^1.1.11            # Cross-platform media engine that unifies audio and video playback across Android, iOS, macOS, Windows, Linux and web with a single API.
   media_kit_video: ^2.0.1       # Official Flutter widget that renders the media_kit video output natively on every supported platform.
   media_kit_libs_video: ^1.0.5  # Bundles libmpv and codecs inside the application binary so end users do not need to install any system-level multimedia libraries.
+
+  # --- EXTERNAL LINKS ---
+  url_launcher: ^6.3.1 # Official Flutter plugin that opens URLs in the user's default browser or app, used in the heavy-file dialog to link to external compression tools (HandBrake, Audacity, TinyPNG, etc.) so the logopeda can open them with a single tap.
+
+  # --- CONNECTIVITY ---
+  connectivity_plus: ^6.1.0 # Official Flutter plugin that reports and watches the device network connectivity status, used before and during template uploads to detect offline situations early and avoid long upload timeouts when there is no network at all.
 
   # --- LOCALIZATION ---
   flutter_localizations:
@@ -87,11 +86,8 @@ flutter:
     - assets/images/
     - assets/fonts/Crimson_Text/
 
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/to/resolution-aware-images
-
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/to/asset-from-package
+  # An image asset can refer to one or more resolution-specific "variants", see https://flutter.dev/to/resolution-aware-images
+  # For details regarding adding assets from package dependencies, see https://flutter.dev/to/asset-from-package
 
   # To add custom fonts to your application, add a fonts section here, in this "flutter" section. Each entry in this list should have a "family" key with the font family name, and a "fonts" key with a list giving the asset and other descriptors for the font. For example:
   # fonts:

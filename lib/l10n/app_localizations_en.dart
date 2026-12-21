@@ -573,7 +573,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorInvalidAgeFormat =>
-      'Enter an age (e.g. 5) or a range (e.g. 5-8).';
+      'Enter a valid age (between 0 and 99 years) or an allowed range (e.g. 5-8). No more than 2 digits are allowed per number before and after the hyphen.';
 
   @override
   String get recommendedAgeHint => 'E.g.: 5-8';
@@ -1228,4 +1228,310 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get genderSheetTitle => 'Select the gender';
+
+  @override
+  String get customPreviewTitle => 'Template Preview';
+
+  @override
+  String get customPreviewGeneralSection => 'General Data';
+
+  @override
+  String get customPreviewContentSection => 'Content';
+
+  @override
+  String get customPreviewSettingsSection => 'Final Settings';
+
+  @override
+  String customPreviewItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customPreviewFieldName => 'Name';
+
+  @override
+  String get customPreviewFieldObjective => 'Objective';
+
+  @override
+  String get customPreviewFieldAge => 'Age';
+
+  @override
+  String get customPreviewFieldLevel => 'Level';
+
+  @override
+  String get customPreviewFieldObservations => 'Observations';
+
+  @override
+  String get customPreviewFieldRepetitions => 'Repetitions';
+
+  @override
+  String get customPreviewFieldTimeLimit => 'Time limit';
+
+  @override
+  String get customPreviewFieldGuidedMode => 'Guided mode';
+
+  @override
+  String get customPreviewFieldSounds => 'Sounds';
+
+  @override
+  String get customPreviewFieldFeedback => 'Feedback';
+
+  @override
+  String get customPreviewFieldPositiveReinforcement =>
+      'Positive reinforcement';
+
+  @override
+  String customPreviewMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customPreviewYes => 'Yes';
+
+  @override
+  String get customPreviewNo => 'No';
+
+  @override
+  String customPreviewItemNumber(int number) {
+    return 'Item $number';
+  }
+
+  @override
+  String get customPreviewItemNoMedia => 'No media';
+
+  @override
+  String get customPreviewObservationsEmpty => 'No observations';
+
+  @override
+  String get customPreviewSaveButton => 'Save Template';
+
+  @override
+  String get customPreviewSaving => 'Saving template…';
+
+  @override
+  String customPreviewSavingUploading(int current, int total) {
+    return 'Uploading files ($current of $total)…';
+  }
+
+  @override
+  String get customPreviewSavingFinalizing => 'Finalizing save…';
+
+  @override
+  String get customPreviewSuccess => 'Template saved successfully.';
+
+  @override
+  String get customPreviewErrorTitle => 'Save error';
+
+  @override
+  String get customPreviewErrorUploadMessage =>
+      'One of the template files could not be uploaded. Check your connection and try again.';
+
+  @override
+  String get customPreviewErrorFirestoreMessage =>
+      'The template could not be saved to the database. Check your connection and try again.';
+
+  @override
+  String get customPreviewErrorRetry => 'Retry';
+
+  @override
+  String get customPreviewErrorCancel => 'Cancel';
+
+  @override
+  String customPreviewUploadingLabel(int current, int total) {
+    return 'Uploading files ($current of $total)';
+  }
+
+  @override
+  String customPreviewUploadingFileLine(
+    String typeLabel,
+    String sizeLabel,
+    int percent,
+  ) {
+    return '$typeLabel ($sizeLabel) — $percent%';
+  }
+
+  @override
+  String customPreviewTimeBothLine(String remaining, String elapsed) {
+    return 'Remaining: $remaining · Elapsed: $elapsed';
+  }
+
+  @override
+  String customPreviewTimeElapsedOnlyLine(String elapsed) {
+    return 'Elapsed: $elapsed';
+  }
+
+  @override
+  String get customPreviewMediaImage => 'Image';
+
+  @override
+  String get customPreviewMediaAudio => 'Audio';
+
+  @override
+  String get customPreviewMediaVideo => 'Video';
+
+  @override
+  String durationSecondsShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sec',
+      one: '1 sec',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationMinutesSecondsShort(int minutes, int seconds) {
+    return '$minutes min $seconds sec';
+  }
+
+  @override
+  String durationHoursMinutesShort(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String fileSizeBytes(int count) {
+    return '$count B';
+  }
+
+  @override
+  String fileSizeKilobytes(int count) {
+    return '$count KB';
+  }
+
+  @override
+  String fileSizeMegabytes(int count) {
+    return '$count MB';
+  }
+
+  @override
+  String fileSizeGigabytes(String count) {
+    return '$count GB';
+  }
+
+  @override
+  String get heavyFileDialogTitle => 'Large file detected';
+
+  @override
+  String heavyFileDialogBodyImage(String sizeLabel) {
+    return 'The image you selected weighs $sizeLabel. This will make the upload slower and make it harder for the patient to open the template. You can use it as-is, but keep in mind that the upload and later download will be slower.';
+  }
+
+  @override
+  String heavyFileDialogBodyAudio(String sizeLabel) {
+    return 'The audio you selected weighs $sizeLabel. This will make the upload slower and make it harder for the patient to open the template. You can use it as-is, but keep in mind that the upload and later download will be slower.';
+  }
+
+  @override
+  String heavyFileDialogBodyVideo(String sizeLabel) {
+    return 'The video you selected weighs $sizeLabel. This will make the upload slower and make it harder for the patient to open the template. You can use it as-is, but keep in mind that the upload and later download will be slower.';
+  }
+
+  @override
+  String get heavyFileDialogRecommendationIntro =>
+      'If maximum quality is not essential for this resource, and if you consider it appropriate, you can compress it (reduce its weight) with free, high-quality and reliable tools such as:';
+
+  @override
+  String heavyFileDialogRecommendationImageTools(String tool1, String tool2) {
+    return 'For images: $tool1 or $tool2.';
+  }
+
+  @override
+  String heavyFileDialogRecommendationAudioTools(String tool1, String tool2) {
+    return 'For audio: $tool1 or $tool2.';
+  }
+
+  @override
+  String heavyFileDialogRecommendationVideoTools(String tool1, String tool2) {
+    return 'For video: $tool1 or $tool2.';
+  }
+
+  @override
+  String get heavyFileDialogChangeFile => 'Change file';
+
+  @override
+  String get heavyFileDialogUseAnyway => 'Use anyway';
+
+  @override
+  String linkOpenFailed(String url) {
+    return 'Could not open link: $url';
+  }
+
+  @override
+  String get customPreviewOfflineTitle => 'No internet connection';
+
+  @override
+  String get customPreviewOfflineMessage =>
+      'No internet connection detected. To save the template the device needs to be connected. Please check your WiFi or mobile data and try again.';
+
+  @override
+  String get customPreviewStallWarning =>
+      'No progress detected (upload stalled). The network may be down. Please check your device\'s connection.';
+
+  @override
+  String get customPreviewPauseButton => 'Pause';
+
+  @override
+  String get customPreviewResumeButton => 'Resume';
+
+  @override
+  String get customPreviewCancelButton => 'Cancel';
+
+  @override
+  String get customPreviewPausedLabel => 'Upload paused';
+
+  @override
+  String get customPreviewCancelConfirmTitle => 'Cancel upload?';
+
+  @override
+  String get customPreviewCancelConfirmMessage =>
+      'If you cancel now, the already-uploaded files will be lost and the template will not be saved. Do you want to continue?';
+
+  @override
+  String get customPreviewCancelConfirmKeep => 'Keep uploading';
+
+  @override
+  String get customPreviewCancelConfirmCancel => 'Yes, cancel';
+
+  @override
+  String get customPreviewCancelledToast => 'Upload cancelled.';
+
+  @override
+  String get customItemAddImageSubLabel => 'jpg, png, webp · max. 20 MB';
+
+  @override
+  String get customItemAddAudioSubLabel =>
+      'mp3, wav, m4a, aac, ogg · max. 30 MB';
+
+  @override
+  String get customItemAddVideoSubLabel => 'mp4, mov, webm, avi · max. 3 GB';
+
+  @override
+  String errorUnsupportedImageFormat(String formats) {
+    return 'Image format not allowed. Accepted formats: $formats.';
+  }
+
+  @override
+  String errorUnsupportedAudioFormat(String formats) {
+    return 'Audio format not allowed. Accepted formats: $formats.';
+  }
+
+  @override
+  String errorUnsupportedVideoFormat(String formats) {
+    return 'Video format not allowed. Accepted formats: $formats.';
+  }
 }

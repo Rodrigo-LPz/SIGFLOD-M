@@ -12,6 +12,14 @@ class AppButton extends StatelessWidget {
   // Texto que se muestra dentro del botón.
   final String label;
 
+  // Texto secundario opcional, renderizado en una segunda linea mas pequena
+  // y con menos peso debajo del label principal. Pensado para casos en los
+  // que el boton necesita aclarar informacion al usuario sin salir del
+  // propio boton (p. ej. "Añadir imagen" con un subtexto que indica los
+  // formatos aceptados y el tamano maximo). Cuando es null, el boton
+  // mantiene su aspecto historico de una sola linea sin cambios visuales.
+  final String? subLabel;
+
   // Callback que se ejecuta al pulsar el botón.
   final VoidCallback? onPressed;
 
@@ -32,6 +40,7 @@ class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
     required this.label,
+    this.subLabel,
     this.onPressed,
     this.isLoading = false,
     this.isExpanded = true,
@@ -42,23 +51,52 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLarge = size == AppButtonSize.large;
+    final hasSubLabel = subLabel != null && subLabel!.isNotEmpty;
 
     // Determina el estilo del botón según su naturaleza y tamano. El padding
     // adicional y el tamano minimo solo se aplican a la variante large; en
     // regular el boton conserva su aspecto habitual para no alterar el resto
-    // de pantallas que ya lo usan.
+    // de pantallas que ya lo usan. Cuando hay subLabel se reduce ligeramente
+    // el padding vertical para absorber la segunda linea sin exagerar la
+    // altura total del boton.
     final style = ElevatedButton.styleFrom(
       backgroundColor: isDestructive ? Colors.red : null,
       foregroundColor: isDestructive ? Colors.white : null,
       padding: isLarge
           ? const EdgeInsets.symmetric(vertical: 20, horizontal: 24)
-          : null,
+          : (hasSubLabel
+                ? const EdgeInsets.symmetric(vertical: 16, horizontal: 16)
+                : null),
       minimumSize: isLarge ? const Size.fromHeight(56) : null,
     );
 
     final textStyle = isLarge
         ? AppTextStyles.body.copyWith(fontSize: 17, fontWeight: FontWeight.w600)
         : AppTextStyles.body;
+
+    // Construye el contenido principal: con subLabel es una columna de dos
+    // lineas (label arriba, subLabel debajo en gris claro sobre el color de
+    // texto del boton), sin subLabel es el label plano habitual.
+    final Widget content;
+    if (hasSubLabel) {
+      content = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(label, style: textStyle, textAlign: TextAlign.center),
+          const SizedBox(height: 2),
+          Text(
+            subLabel!,
+            style: AppTextStyles.bodySecondary.copyWith(
+              color: Colors.white.withValues(alpha: 0.85),
+              fontSize: 12,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      );
+    } else {
+      content = Text(label, style: textStyle, textAlign: TextAlign.center);
+    }
 
     final button = ElevatedButton(
       onPressed: isLoading ? null : onPressed,
@@ -72,7 +110,7 @@ class AppButton extends StatelessWidget {
                 color: Colors.white,
               ),
             )
-          : Text(label, style: textStyle, textAlign: TextAlign.center),
+          : content,
     );
 
     // Devuelve el botón expandido a todo el ancho o con tamaño natural.

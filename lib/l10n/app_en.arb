@@ -178,7 +178,7 @@
   "errorInvalidNameChar": "Only letters, spaces, hyphens, and apostrophes are allowed.",
   "errorInvalidTemplateNameChar": "Only letters, numbers, spaces, hyphens, and underscores are allowed.",
   "errorInvalidAgeChar": "Only numbers and hyphens are allowed to indicate the range.",
-  "errorInvalidAgeFormat": "Enter an age (e.g. 5) or a range (e.g. 5-8).",
+  "errorInvalidAgeFormat": "Enter a valid age (between 0 and 99 years) or an allowed range (e.g. 5-8). No more than 2 digits are allowed per number before and after the hyphen.",
   "recommendedAgeHint": "E.g.: 5-8",
   "deletePatient": "Delete Patient",
   "deleteTemplate": "Delete Template",
@@ -413,6 +413,236 @@
         "type": "String",
         "example": "17:30"
       }
+    }
+  },
+
+  "customPreviewTitle": "Template Preview",
+  "customPreviewGeneralSection": "General Data",
+  "customPreviewContentSection": "Content",
+  "customPreviewSettingsSection": "Final Settings",
+  "customPreviewItemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@customPreviewItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customPreviewFieldName": "Name",
+  "customPreviewFieldObjective": "Objective",
+  "customPreviewFieldAge": "Age",
+  "customPreviewFieldLevel": "Level",
+  "customPreviewFieldObservations": "Observations",
+  "customPreviewFieldRepetitions": "Repetitions",
+  "customPreviewFieldTimeLimit": "Time limit",
+  "customPreviewFieldGuidedMode": "Guided mode",
+  "customPreviewFieldSounds": "Sounds",
+  "customPreviewFieldFeedback": "Feedback",
+  "customPreviewFieldPositiveReinforcement": "Positive reinforcement",
+  "customPreviewMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@customPreviewMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customPreviewYes": "Yes",
+  "customPreviewNo": "No",
+  "customPreviewItemNumber": "Item {number}",
+  "@customPreviewItemNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "customPreviewItemNoMedia": "No media",
+  "customPreviewObservationsEmpty": "No observations",
+  "customPreviewSaveButton": "Save Template",
+  "customPreviewSaving": "Saving template…",
+  "customPreviewSavingUploading": "Uploading files ({current} of {total})…",
+  "@customPreviewSavingUploading": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "customPreviewSavingFinalizing": "Finalizing save…",
+  "customPreviewSuccess": "Template saved successfully.",
+  "customPreviewErrorTitle": "Save error",
+  "customPreviewErrorUploadMessage": "One of the template files could not be uploaded. Check your connection and try again.",
+  "customPreviewErrorFirestoreMessage": "The template could not be saved to the database. Check your connection and try again.",
+  "customPreviewErrorRetry": "Retry",
+  "customPreviewErrorCancel": "Cancel",
+
+  "customPreviewUploadingLabel": "Uploading files ({current} of {total})",
+  "@customPreviewUploadingLabel": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "customPreviewUploadingFileLine": "{typeLabel} ({sizeLabel}) — {percent}%",
+  "@customPreviewUploadingFileLine": {
+    "placeholders": {
+      "typeLabel": { "type": "String", "example": "Video" },
+      "sizeLabel": { "type": "String", "example": "142 MB" },
+      "percent": { "type": "int" }
+    }
+  },
+  "customPreviewTimeBothLine": "Remaining: {remaining} · Elapsed: {elapsed}",
+  "@customPreviewTimeBothLine": {
+    "placeholders": {
+      "remaining": { "type": "String", "example": "2 min 10 sec" },
+      "elapsed": { "type": "String", "example": "1 min 45 sec" }
+    }
+  },
+  "customPreviewTimeElapsedOnlyLine": "Elapsed: {elapsed}",
+  "@customPreviewTimeElapsedOnlyLine": {
+    "placeholders": {
+      "elapsed": { "type": "String", "example": "15 sec" }
+    }
+  },
+  "customPreviewMediaImage": "Image",
+  "customPreviewMediaAudio": "Audio",
+  "customPreviewMediaVideo": "Video",
+
+  "durationSecondsShort": "{count, plural, =1{1 sec} other{{count} sec}}",
+  "@durationSecondsShort": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "durationMinutesSecondsShort": "{minutes} min {seconds} sec",
+  "@durationMinutesSecondsShort": {
+    "placeholders": {
+      "minutes": { "type": "int" },
+      "seconds": { "type": "int" }
+    }
+  },
+  "durationHoursMinutesShort": "{hours} h {minutes} min",
+  "@durationHoursMinutesShort": {
+    "placeholders": {
+      "hours": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+
+  "fileSizeBytes": "{count} B",
+  "@fileSizeBytes": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "fileSizeKilobytes": "{count} KB",
+  "@fileSizeKilobytes": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "fileSizeMegabytes": "{count} MB",
+  "@fileSizeMegabytes": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "fileSizeGigabytes": "{count} GB",
+  "@fileSizeGigabytes": {
+    "placeholders": {
+      "count": { "type": "String", "example": "1.5" }
+    }
+  },
+
+  "heavyFileDialogTitle": "Large file detected",
+  "heavyFileDialogBodyImage": "The image you selected weighs {sizeLabel}. This will make the upload slower and make it harder for the patient to open the template. You can use it as-is, but keep in mind that the upload and later download will be slower.",
+  "@heavyFileDialogBodyImage": {
+    "placeholders": {
+      "sizeLabel": { "type": "String", "example": "12 MB" }
+    }
+  },
+  "heavyFileDialogBodyAudio": "The audio you selected weighs {sizeLabel}. This will make the upload slower and make it harder for the patient to open the template. You can use it as-is, but keep in mind that the upload and later download will be slower.",
+  "@heavyFileDialogBodyAudio": {
+    "placeholders": {
+      "sizeLabel": { "type": "String", "example": "18 MB" }
+    }
+  },
+  "heavyFileDialogBodyVideo": "The video you selected weighs {sizeLabel}. This will make the upload slower and make it harder for the patient to open the template. You can use it as-is, but keep in mind that the upload and later download will be slower.",
+  "@heavyFileDialogBodyVideo": {
+    "placeholders": {
+      "sizeLabel": { "type": "String", "example": "180 MB" }
+    }
+  },
+  "heavyFileDialogRecommendationIntro": "If maximum quality is not essential for this resource, and if you consider it appropriate, you can compress it (reduce its weight) with free, high-quality and reliable tools such as:",
+  "heavyFileDialogRecommendationImageTools": "For images: {tool1} or {tool2}.",
+  "@heavyFileDialogRecommendationImageTools": {
+    "placeholders": {
+      "tool1": { "type": "String" },
+      "tool2": { "type": "String" }
+    }
+  },
+  "heavyFileDialogRecommendationAudioTools": "For audio: {tool1} or {tool2}.",
+  "@heavyFileDialogRecommendationAudioTools": {
+    "placeholders": {
+      "tool1": { "type": "String" },
+      "tool2": { "type": "String" }
+    }
+  },
+  "heavyFileDialogRecommendationVideoTools": "For video: {tool1} or {tool2}.",
+  "@heavyFileDialogRecommendationVideoTools": {
+    "placeholders": {
+      "tool1": { "type": "String" },
+      "tool2": { "type": "String" }
+    }
+  },
+  "heavyFileDialogChangeFile": "Change file",
+  "heavyFileDialogUseAnyway": "Use anyway",
+
+  "linkOpenFailed": "Could not open link: {url}",
+  "@linkOpenFailed": {
+    "placeholders": {
+      "url": { "type": "String" }
+    }
+  },
+
+  "customPreviewOfflineTitle": "No internet connection",
+  "customPreviewOfflineMessage": "No internet connection detected. To save the template the device needs to be connected. Please check your WiFi or mobile data and try again.",
+  "customPreviewStallWarning": "No progress detected (upload stalled). The network may be down. Please check your device's connection.",
+
+  "customPreviewPauseButton": "Pause",
+  "customPreviewResumeButton": "Resume",
+  "customPreviewCancelButton": "Cancel",
+  "customPreviewPausedLabel": "Upload paused",
+  "customPreviewCancelConfirmTitle": "Cancel upload?",
+  "customPreviewCancelConfirmMessage": "If you cancel now, the already-uploaded files will be lost and the template will not be saved. Do you want to continue?",
+  "customPreviewCancelConfirmKeep": "Keep uploading",
+  "customPreviewCancelConfirmCancel": "Yes, cancel",
+  "customPreviewCancelledToast": "Upload cancelled.",
+
+  "customItemAddImageSubLabel": "jpg, png, webp · max. 20 MB",
+  "customItemAddAudioSubLabel": "mp3, wav, m4a, aac, ogg · max. 30 MB",
+  "customItemAddVideoSubLabel": "mp4, mov, webm, avi · max. 3 GB",
+
+  "errorUnsupportedImageFormat": "Image format not allowed. Accepted formats: {formats}.",
+  "@errorUnsupportedImageFormat": {
+    "placeholders": {
+      "formats": { "type": "String", "example": "jpg, png, webp" }
+    }
+  },
+  "errorUnsupportedAudioFormat": "Audio format not allowed. Accepted formats: {formats}.",
+  "@errorUnsupportedAudioFormat": {
+    "placeholders": {
+      "formats": { "type": "String", "example": "mp3, wav, m4a, aac, ogg" }
+    }
+  },
+  "errorUnsupportedVideoFormat": "Video format not allowed. Accepted formats: {formats}.",
+  "@errorUnsupportedVideoFormat": {
+    "placeholders": {
+      "formats": { "type": "String", "example": "mp4, mov, webm, avi" }
     }
   }
 }

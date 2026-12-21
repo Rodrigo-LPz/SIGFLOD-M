@@ -47,10 +47,40 @@ class ImageService {
     return _processToBytes(picked);
   }
 
-  // Abre el selector de archivos para escoger un audio del dispositivo.
+  // Extensiones de audio aceptadas por las reglas de Storage y por tanto
+  // ofrecidas al usuario en el selector de archivos. Centralizadas aqui para
+  // que la UI del editor de item pueda tomar la misma lista y mostrarla como
+  // subtexto informativo en el boton "Anadir audio", garantizando que lo que
+  // se promete al usuario coincide exactamente con lo que el selector filtra.
+  static const List<String> acceptedAudioExtensions = [
+    'mp3',
+    'wav',
+    'm4a',
+    'aac',
+    'ogg',
+  ];
+
+  // Extensiones de video aceptadas por las reglas de Storage y por tanto
+  // ofrecidas al usuario en el selector de archivos. Misma logica que la
+  // lista de audio.
+  static const List<String> acceptedVideoExtensions = [
+    'mp4',
+    'mov',
+    'webm',
+    'avi',
+  ];
+
+  // Abre el selector de archivos para escoger un audio del dispositivo,
+  // limitando la lista a los formatos aceptados por las reglas de Firebase
+  // Storage para no permitir que el usuario seleccione formatos que luego
+  // Firebase rechazaria. Como defensa en profundidad, incluso cuando el
+  // selector del sistema no filtra correctamente (bug conocido en algunos
+  // navegadores web), se revalida la extension post-seleccion y se devuelve
+  // un error tipado si el usuario fuerza un formato no soportado.
   Future<PickedMediaFile?> pickAudio() async {
     final result = await FilePicker.pickFiles(
-      type: FileType.audio,
+      type: FileType.custom,
+      allowedExtensions: acceptedAudioExtensions,
       withData: true,
     );
 
@@ -60,17 +90,32 @@ class ImageService {
     final bytes = file.bytes;
     if (bytes == null) return null;
 
+    final extension = (file.extension ?? '').toLowerCase();
+    if (!acceptedAudioExtensions.contains(extension)) {
+      throw UnsupportedMediaFormatException(
+        kind: MediaKind.audio,
+        actualExtension: extension,
+        acceptedExtensions: acceptedAudioExtensions,
+      );
+    }
+
     return PickedMediaFile(
       bytes: bytes,
       fileName: file.name,
-      contentType: _resolveAudioContentType(file.extension),
+      contentType: _resolveAudioContentType(extension),
     );
   }
 
-  // Abre el selector de archivos para escoger un vídeo del dispositivo.
+  // Abre el selector de archivos para escoger un video del dispositivo,
+  // limitando la lista a los formatos aceptados por las reglas de Firebase
+  // Storage para no permitir que el usuario seleccione formatos que luego
+  // Firebase rechazaria. Incluye la misma defensa en profundidad que
+  // pickAudio frente a selectores laxos (bug conocido en algunos navegadores
+  // web que permiten seleccionar tipos fuera de allowedExtensions).
   Future<PickedMediaFile?> pickVideo() async {
     final result = await FilePicker.pickFiles(
-      type: FileType.video,
+      type: FileType.custom,
+      allowedExtensions: acceptedVideoExtensions,
       withData: true,
     );
 
@@ -80,10 +125,19 @@ class ImageService {
     final bytes = file.bytes;
     if (bytes == null) return null;
 
+    final extension = (file.extension ?? '').toLowerCase();
+    if (!acceptedVideoExtensions.contains(extension)) {
+      throw UnsupportedMediaFormatException(
+        kind: MediaKind.video,
+        actualExtension: extension,
+        acceptedExtensions: acceptedVideoExtensions,
+      );
+    }
+
     return PickedMediaFile(
       bytes: bytes,
       fileName: file.name,
-      contentType: _resolveVideoContentType(file.extension),
+      contentType: _resolveVideoContentType(extension),
     );
   }
 
@@ -271,4 +325,32 @@ class PickedMediaFile {
     required this.fileName,
     required this.contentType,
   });
+}
+
+// Tipo de media al que apunta una excepcion de formato no soportado. Se usa
+// para que la UI pueda construir un mensaje de error especifico del tipo de
+// archivo que el usuario intento adjuntar sin acoplar el servicio a textos
+// concretos.
+enum MediaKind { image, audio, video }
+
+// Excepcion lanzada cuando el usuario selecciona un archivo cuya extension
+// NO esta en la lista blanca aceptada por el servicio (y por las reglas de
+// Firebase Storage). Es defensa en profundidad frente a casos en los que el
+// selector del sistema no filtra correctamente la lista de extensiones (bug
+// conocido en algunos navegadores web o en escritorio) y permite que llegue
+// un archivo invalido a Dart.
+class UnsupportedMediaFormatException implements Exception {
+  final MediaKind kind;
+  final String actualExtension;
+  final List<String> acceptedExtensions;
+
+  const UnsupportedMediaFormatException({
+    required this.kind,
+    required this.actualExtension,
+    required this.acceptedExtensions,
+  });
+
+  @override
+  String toString() =>
+      'UnsupportedMediaFormatException: $kind "$actualExtension" not in $acceptedExtensions';
 }

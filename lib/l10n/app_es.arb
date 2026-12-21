@@ -178,7 +178,7 @@
   "errorInvalidNameChar": "Solo se admiten letras, espacios, guiones y apóstrofes.",
   "errorInvalidTemplateNameChar": "Solo se admiten letras, números, espacios, guiones y guiones bajos.",
   "errorInvalidAgeChar": "Solo se admiten números y guiones para indicar el rango.",
-  "errorInvalidAgeFormat": "Introduce una edad (p. ej. 5) o un rango (p. ej. 5-8).",
+  "errorInvalidAgeFormat": "Introduzca una edad válida (comprendida entre 0 y 99 años) o un rango permitido (p. ej. 5-8). No se admiten más de 2 dígitos por cifra antes y después del guion.",
   "recommendedAgeHint": "Ej.: 5-8",
   "deletePatient": "Eliminar Paciente",
   "deleteTemplate": "Eliminar Plantilla",
@@ -413,6 +413,236 @@
         "type": "String",
         "example": "17:30"
       }
+    }
+  },
+
+  "customPreviewTitle": "Previsualización de Plantilla",
+  "customPreviewGeneralSection": "Datos Generales",
+  "customPreviewContentSection": "Contenido",
+  "customPreviewSettingsSection": "Ajustes Finales",
+  "customPreviewItemsCount": "{count, plural, =0{Sin items} =1{1 item} other{{count} items}}",
+  "@customPreviewItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customPreviewFieldName": "Nombre",
+  "customPreviewFieldObjective": "Objetivo",
+  "customPreviewFieldAge": "Edad",
+  "customPreviewFieldLevel": "Nivel",
+  "customPreviewFieldObservations": "Observaciones",
+  "customPreviewFieldRepetitions": "Repeticiones",
+  "customPreviewFieldTimeLimit": "Tiempo límite",
+  "customPreviewFieldGuidedMode": "Modo guiado",
+  "customPreviewFieldSounds": "Sonidos",
+  "customPreviewFieldFeedback": "Retroalimentación",
+  "customPreviewFieldPositiveReinforcement": "Refuerzo positivo",
+  "customPreviewMinutes": "{count, plural, =1{1 minuto} other{{count} minutos}}",
+  "@customPreviewMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customPreviewYes": "Sí",
+  "customPreviewNo": "No",
+  "customPreviewItemNumber": "Item {number}",
+  "@customPreviewItemNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "customPreviewItemNoMedia": "Sin multimedia",
+  "customPreviewObservationsEmpty": "Sin observaciones",
+  "customPreviewSaveButton": "Guardar Plantilla",
+  "customPreviewSaving": "Guardando plantilla…",
+  "customPreviewSavingUploading": "Subiendo archivos ({current} de {total})…",
+  "@customPreviewSavingUploading": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "customPreviewSavingFinalizing": "Finalizando guardado…",
+  "customPreviewSuccess": "Plantilla guardada correctamente.",
+  "customPreviewErrorTitle": "Error al guardar",
+  "customPreviewErrorUploadMessage": "No se pudo subir uno de los archivos de la plantilla. Comprueba tu conexión e inténtalo de nuevo.",
+  "customPreviewErrorFirestoreMessage": "La plantilla no se pudo guardar en la base de datos. Comprueba tu conexión e inténtalo de nuevo.",
+  "customPreviewErrorRetry": "Reintentar",
+  "customPreviewErrorCancel": "Cancelar",
+
+  "customPreviewUploadingLabel": "Subiendo archivos ({current} de {total})",
+  "@customPreviewUploadingLabel": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "customPreviewUploadingFileLine": "{typeLabel} ({sizeLabel}) — {percent}%",
+  "@customPreviewUploadingFileLine": {
+    "placeholders": {
+      "typeLabel": { "type": "String", "example": "Vídeo" },
+      "sizeLabel": { "type": "String", "example": "142 MB" },
+      "percent": { "type": "int" }
+    }
+  },
+  "customPreviewTimeBothLine": "Restante: {remaining} · Transcurrido: {elapsed}",
+  "@customPreviewTimeBothLine": {
+    "placeholders": {
+      "remaining": { "type": "String", "example": "2 min 10 seg" },
+      "elapsed": { "type": "String", "example": "1 min 45 seg" }
+    }
+  },
+  "customPreviewTimeElapsedOnlyLine": "Transcurrido: {elapsed}",
+  "@customPreviewTimeElapsedOnlyLine": {
+    "placeholders": {
+      "elapsed": { "type": "String", "example": "15 seg" }
+    }
+  },
+  "customPreviewMediaImage": "Imagen",
+  "customPreviewMediaAudio": "Audio",
+  "customPreviewMediaVideo": "Vídeo",
+
+  "durationSecondsShort": "{count, plural, =1{1 seg} other{{count} seg}}",
+  "@durationSecondsShort": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "durationMinutesSecondsShort": "{minutes} min {seconds} seg",
+  "@durationMinutesSecondsShort": {
+    "placeholders": {
+      "minutes": { "type": "int" },
+      "seconds": { "type": "int" }
+    }
+  },
+  "durationHoursMinutesShort": "{hours} h {minutes} min",
+  "@durationHoursMinutesShort": {
+    "placeholders": {
+      "hours": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+
+  "fileSizeBytes": "{count} B",
+  "@fileSizeBytes": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "fileSizeKilobytes": "{count} KB",
+  "@fileSizeKilobytes": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "fileSizeMegabytes": "{count} MB",
+  "@fileSizeMegabytes": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "fileSizeGigabytes": "{count} GB",
+  "@fileSizeGigabytes": {
+    "placeholders": {
+      "count": { "type": "String", "example": "1,5" }
+    }
+  },
+
+  "heavyFileDialogTitle": "Archivo pesado detectado",
+  "heavyFileDialogBodyImage": "La imagen que has seleccionado pesa {sizeLabel}. Esto hará que la subida tarde más y que al paciente le cueste más abrir la plantilla. Puedes usarla tal cual, pero ten en cuenta que la subida y la descarga posterior serán más lentas.",
+  "@heavyFileDialogBodyImage": {
+    "placeholders": {
+      "sizeLabel": { "type": "String", "example": "12 MB" }
+    }
+  },
+  "heavyFileDialogBodyAudio": "El audio que has seleccionado pesa {sizeLabel}. Esto hará que la subida tarde más y que al paciente le cueste más abrir la plantilla. Puedes usarlo tal cual, pero ten en cuenta que la subida y la descarga posterior serán más lentas.",
+  "@heavyFileDialogBodyAudio": {
+    "placeholders": {
+      "sizeLabel": { "type": "String", "example": "18 MB" }
+    }
+  },
+  "heavyFileDialogBodyVideo": "El vídeo que has seleccionado pesa {sizeLabel}. Esto hará que la subida tarde más y que al paciente le cueste más abrir la plantilla. Puedes usarlo tal cual, pero ten en cuenta que la subida y la descarga posterior serán más lentas.",
+  "@heavyFileDialogBodyVideo": {
+    "placeholders": {
+      "sizeLabel": { "type": "String", "example": "180 MB" }
+    }
+  },
+  "heavyFileDialogRecommendationIntro": "Si la calidad máxima no es imprescindible para este recurso, y si así lo considera, puede comprimirlo (reducir su peso) con herramientas gratuitas y de alta calidad y fiabilidad como las siguientes:",
+  "heavyFileDialogRecommendationImageTools": "Para imágenes: {tool1} o {tool2}.",
+  "@heavyFileDialogRecommendationImageTools": {
+    "placeholders": {
+      "tool1": { "type": "String" },
+      "tool2": { "type": "String" }
+    }
+  },
+  "heavyFileDialogRecommendationAudioTools": "Para audios: {tool1} o {tool2}.",
+  "@heavyFileDialogRecommendationAudioTools": {
+    "placeholders": {
+      "tool1": { "type": "String" },
+      "tool2": { "type": "String" }
+    }
+  },
+  "heavyFileDialogRecommendationVideoTools": "Para vídeos: {tool1} o {tool2}.",
+  "@heavyFileDialogRecommendationVideoTools": {
+    "placeholders": {
+      "tool1": { "type": "String" },
+      "tool2": { "type": "String" }
+    }
+  },
+  "heavyFileDialogChangeFile": "Cambiar archivo",
+  "heavyFileDialogUseAnyway": "Usar igual",
+
+  "linkOpenFailed": "No se pudo abrir el enlace: {url}",
+  "@linkOpenFailed": {
+    "placeholders": {
+      "url": { "type": "String" }
+    }
+  },
+
+  "customPreviewOfflineTitle": "Sin conexión a internet",
+  "customPreviewOfflineMessage": "No se detecta conexión a internet. Para guardar la plantilla el equipo necesita estar conectado. Compruebe su WiFi o datos móviles e inténtelo de nuevo.",
+  "customPreviewStallWarning": "Sin progreso detectado (subida estancada). La red puede estar caída. Compruebe su conexión con el equipo.",
+
+  "customPreviewPauseButton": "Pausar",
+  "customPreviewResumeButton": "Reanudar",
+  "customPreviewCancelButton": "Cancelar",
+  "customPreviewPausedLabel": "Subida pausada",
+  "customPreviewCancelConfirmTitle": "¿Cancelar la subida?",
+  "customPreviewCancelConfirmMessage": "Si cancela ahora se perderán los archivos ya subidos y la plantilla no se guardará. ¿Desea continuar?",
+  "customPreviewCancelConfirmKeep": "Seguir subiendo",
+  "customPreviewCancelConfirmCancel": "Sí, cancelar",
+  "customPreviewCancelledToast": "Subida cancelada.",
+
+  "customItemAddImageSubLabel": "jpg, png, webp · máx. 20 MB",
+  "customItemAddAudioSubLabel": "mp3, wav, m4a, aac, ogg · máx. 30 MB",
+  "customItemAddVideoSubLabel": "mp4, mov, webm, avi · máx. 3 GB",
+
+  "errorUnsupportedImageFormat": "Formato de imagen no permitido. Formatos aceptados: {formats}.",
+  "@errorUnsupportedImageFormat": {
+    "placeholders": {
+      "formats": { "type": "String", "example": "jpg, png, webp" }
+    }
+  },
+  "errorUnsupportedAudioFormat": "Formato de audio no permitido. Formatos aceptados: {formats}.",
+  "@errorUnsupportedAudioFormat": {
+    "placeholders": {
+      "formats": { "type": "String", "example": "mp3, wav, m4a, aac, ogg" }
+    }
+  },
+  "errorUnsupportedVideoFormat": "Formato de vídeo no permitido. Formatos aceptados: {formats}.",
+  "@errorUnsupportedVideoFormat": {
+    "placeholders": {
+      "formats": { "type": "String", "example": "mp4, mov, webm, avi" }
     }
   }
 }

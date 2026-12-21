@@ -575,7 +575,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorInvalidAgeFormat =>
-      'Introduce una edad (p. ej. 5) o un rango (p. ej. 5-8).';
+      'Introduzca una edad válida (comprendida entre 0 y 99 años) o un rango permitido (p. ej. 5-8). No se admiten más de 2 dígitos por cifra antes y después del guion.';
 
   @override
   String get recommendedAgeHint => 'Ej.: 5-8';
@@ -1232,4 +1232,309 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get genderSheetTitle => 'Selecciona el género';
+
+  @override
+  String get customPreviewTitle => 'Previsualización de Plantilla';
+
+  @override
+  String get customPreviewGeneralSection => 'Datos Generales';
+
+  @override
+  String get customPreviewContentSection => 'Contenido';
+
+  @override
+  String get customPreviewSettingsSection => 'Ajustes Finales';
+
+  @override
+  String customPreviewItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'Sin items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customPreviewFieldName => 'Nombre';
+
+  @override
+  String get customPreviewFieldObjective => 'Objetivo';
+
+  @override
+  String get customPreviewFieldAge => 'Edad';
+
+  @override
+  String get customPreviewFieldLevel => 'Nivel';
+
+  @override
+  String get customPreviewFieldObservations => 'Observaciones';
+
+  @override
+  String get customPreviewFieldRepetitions => 'Repeticiones';
+
+  @override
+  String get customPreviewFieldTimeLimit => 'Tiempo límite';
+
+  @override
+  String get customPreviewFieldGuidedMode => 'Modo guiado';
+
+  @override
+  String get customPreviewFieldSounds => 'Sonidos';
+
+  @override
+  String get customPreviewFieldFeedback => 'Retroalimentación';
+
+  @override
+  String get customPreviewFieldPositiveReinforcement => 'Refuerzo positivo';
+
+  @override
+  String customPreviewMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutos',
+      one: '1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customPreviewYes => 'Sí';
+
+  @override
+  String get customPreviewNo => 'No';
+
+  @override
+  String customPreviewItemNumber(int number) {
+    return 'Item $number';
+  }
+
+  @override
+  String get customPreviewItemNoMedia => 'Sin multimedia';
+
+  @override
+  String get customPreviewObservationsEmpty => 'Sin observaciones';
+
+  @override
+  String get customPreviewSaveButton => 'Guardar Plantilla';
+
+  @override
+  String get customPreviewSaving => 'Guardando plantilla…';
+
+  @override
+  String customPreviewSavingUploading(int current, int total) {
+    return 'Subiendo archivos ($current de $total)…';
+  }
+
+  @override
+  String get customPreviewSavingFinalizing => 'Finalizando guardado…';
+
+  @override
+  String get customPreviewSuccess => 'Plantilla guardada correctamente.';
+
+  @override
+  String get customPreviewErrorTitle => 'Error al guardar';
+
+  @override
+  String get customPreviewErrorUploadMessage =>
+      'No se pudo subir uno de los archivos de la plantilla. Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get customPreviewErrorFirestoreMessage =>
+      'La plantilla no se pudo guardar en la base de datos. Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get customPreviewErrorRetry => 'Reintentar';
+
+  @override
+  String get customPreviewErrorCancel => 'Cancelar';
+
+  @override
+  String customPreviewUploadingLabel(int current, int total) {
+    return 'Subiendo archivos ($current de $total)';
+  }
+
+  @override
+  String customPreviewUploadingFileLine(
+    String typeLabel,
+    String sizeLabel,
+    int percent,
+  ) {
+    return '$typeLabel ($sizeLabel) — $percent%';
+  }
+
+  @override
+  String customPreviewTimeBothLine(String remaining, String elapsed) {
+    return 'Restante: $remaining · Transcurrido: $elapsed';
+  }
+
+  @override
+  String customPreviewTimeElapsedOnlyLine(String elapsed) {
+    return 'Transcurrido: $elapsed';
+  }
+
+  @override
+  String get customPreviewMediaImage => 'Imagen';
+
+  @override
+  String get customPreviewMediaAudio => 'Audio';
+
+  @override
+  String get customPreviewMediaVideo => 'Vídeo';
+
+  @override
+  String durationSecondsShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seg',
+      one: '1 seg',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationMinutesSecondsShort(int minutes, int seconds) {
+    return '$minutes min $seconds seg';
+  }
+
+  @override
+  String durationHoursMinutesShort(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String fileSizeBytes(int count) {
+    return '$count B';
+  }
+
+  @override
+  String fileSizeKilobytes(int count) {
+    return '$count KB';
+  }
+
+  @override
+  String fileSizeMegabytes(int count) {
+    return '$count MB';
+  }
+
+  @override
+  String fileSizeGigabytes(String count) {
+    return '$count GB';
+  }
+
+  @override
+  String get heavyFileDialogTitle => 'Archivo pesado detectado';
+
+  @override
+  String heavyFileDialogBodyImage(String sizeLabel) {
+    return 'La imagen que has seleccionado pesa $sizeLabel. Esto hará que la subida tarde más y que al paciente le cueste más abrir la plantilla. Puedes usarla tal cual, pero ten en cuenta que la subida y la descarga posterior serán más lentas.';
+  }
+
+  @override
+  String heavyFileDialogBodyAudio(String sizeLabel) {
+    return 'El audio que has seleccionado pesa $sizeLabel. Esto hará que la subida tarde más y que al paciente le cueste más abrir la plantilla. Puedes usarlo tal cual, pero ten en cuenta que la subida y la descarga posterior serán más lentas.';
+  }
+
+  @override
+  String heavyFileDialogBodyVideo(String sizeLabel) {
+    return 'El vídeo que has seleccionado pesa $sizeLabel. Esto hará que la subida tarde más y que al paciente le cueste más abrir la plantilla. Puedes usarlo tal cual, pero ten en cuenta que la subida y la descarga posterior serán más lentas.';
+  }
+
+  @override
+  String get heavyFileDialogRecommendationIntro =>
+      'Si la calidad máxima no es imprescindible para este recurso, y si así lo considera, puede comprimirlo (reducir su peso) con herramientas gratuitas y de alta calidad y fiabilidad como las siguientes:';
+
+  @override
+  String heavyFileDialogRecommendationImageTools(String tool1, String tool2) {
+    return 'Para imágenes: $tool1 o $tool2.';
+  }
+
+  @override
+  String heavyFileDialogRecommendationAudioTools(String tool1, String tool2) {
+    return 'Para audios: $tool1 o $tool2.';
+  }
+
+  @override
+  String heavyFileDialogRecommendationVideoTools(String tool1, String tool2) {
+    return 'Para vídeos: $tool1 o $tool2.';
+  }
+
+  @override
+  String get heavyFileDialogChangeFile => 'Cambiar archivo';
+
+  @override
+  String get heavyFileDialogUseAnyway => 'Usar igual';
+
+  @override
+  String linkOpenFailed(String url) {
+    return 'No se pudo abrir el enlace: $url';
+  }
+
+  @override
+  String get customPreviewOfflineTitle => 'Sin conexión a internet';
+
+  @override
+  String get customPreviewOfflineMessage =>
+      'No se detecta conexión a internet. Para guardar la plantilla el equipo necesita estar conectado. Compruebe su WiFi o datos móviles e inténtelo de nuevo.';
+
+  @override
+  String get customPreviewStallWarning =>
+      'Sin progreso detectado (subida estancada). La red puede estar caída. Compruebe su conexión con el equipo.';
+
+  @override
+  String get customPreviewPauseButton => 'Pausar';
+
+  @override
+  String get customPreviewResumeButton => 'Reanudar';
+
+  @override
+  String get customPreviewCancelButton => 'Cancelar';
+
+  @override
+  String get customPreviewPausedLabel => 'Subida pausada';
+
+  @override
+  String get customPreviewCancelConfirmTitle => '¿Cancelar la subida?';
+
+  @override
+  String get customPreviewCancelConfirmMessage =>
+      'Si cancela ahora se perderán los archivos ya subidos y la plantilla no se guardará. ¿Desea continuar?';
+
+  @override
+  String get customPreviewCancelConfirmKeep => 'Seguir subiendo';
+
+  @override
+  String get customPreviewCancelConfirmCancel => 'Sí, cancelar';
+
+  @override
+  String get customPreviewCancelledToast => 'Subida cancelada.';
+
+  @override
+  String get customItemAddImageSubLabel => 'jpg, png, webp · máx. 20 MB';
+
+  @override
+  String get customItemAddAudioSubLabel =>
+      'mp3, wav, m4a, aac, ogg · máx. 30 MB';
+
+  @override
+  String get customItemAddVideoSubLabel => 'mp4, mov, webm, avi · máx. 3 GB';
+
+  @override
+  String errorUnsupportedImageFormat(String formats) {
+    return 'Formato de imagen no permitido. Formatos aceptados: $formats.';
+  }
+
+  @override
+  String errorUnsupportedAudioFormat(String formats) {
+    return 'Formato de audio no permitido. Formatos aceptados: $formats.';
+  }
+
+  @override
+  String errorUnsupportedVideoFormat(String formats) {
+    return 'Formato de vídeo no permitido. Formatos aceptados: $formats.';
+  }
 }

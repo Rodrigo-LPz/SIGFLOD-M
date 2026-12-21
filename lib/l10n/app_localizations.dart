@@ -1169,7 +1169,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorInvalidAgeFormat.
   ///
   /// In es, this message translates to:
-  /// **'Introduce una edad (p. ej. 5) o un rango (p. ej. 5-8).'**
+  /// **'Introduzca una edad válida (comprendida entre 0 y 99 años) o un rango permitido (p. ej. 5-8). No se admiten más de 2 dígitos por cifra antes y después del guion.'**
   String get errorInvalidAgeFormat;
 
   /// No description provided for @recommendedAgeHint.
@@ -2353,6 +2353,460 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Selecciona el género'**
   String get genderSheetTitle;
+
+  /// No description provided for @customPreviewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Previsualización de Plantilla'**
+  String get customPreviewTitle;
+
+  /// No description provided for @customPreviewGeneralSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos Generales'**
+  String get customPreviewGeneralSection;
+
+  /// No description provided for @customPreviewContentSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Contenido'**
+  String get customPreviewContentSection;
+
+  /// No description provided for @customPreviewSettingsSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes Finales'**
+  String get customPreviewSettingsSection;
+
+  /// No description provided for @customPreviewItemsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin items} =1{1 item} other{{count} items}}'**
+  String customPreviewItemsCount(int count);
+
+  /// No description provided for @customPreviewFieldName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get customPreviewFieldName;
+
+  /// No description provided for @customPreviewFieldObjective.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo'**
+  String get customPreviewFieldObjective;
+
+  /// No description provided for @customPreviewFieldAge.
+  ///
+  /// In es, this message translates to:
+  /// **'Edad'**
+  String get customPreviewFieldAge;
+
+  /// No description provided for @customPreviewFieldLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel'**
+  String get customPreviewFieldLevel;
+
+  /// No description provided for @customPreviewFieldObservations.
+  ///
+  /// In es, this message translates to:
+  /// **'Observaciones'**
+  String get customPreviewFieldObservations;
+
+  /// No description provided for @customPreviewFieldRepetitions.
+  ///
+  /// In es, this message translates to:
+  /// **'Repeticiones'**
+  String get customPreviewFieldRepetitions;
+
+  /// No description provided for @customPreviewFieldTimeLimit.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo límite'**
+  String get customPreviewFieldTimeLimit;
+
+  /// No description provided for @customPreviewFieldGuidedMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo guiado'**
+  String get customPreviewFieldGuidedMode;
+
+  /// No description provided for @customPreviewFieldSounds.
+  ///
+  /// In es, this message translates to:
+  /// **'Sonidos'**
+  String get customPreviewFieldSounds;
+
+  /// No description provided for @customPreviewFieldFeedback.
+  ///
+  /// In es, this message translates to:
+  /// **'Retroalimentación'**
+  String get customPreviewFieldFeedback;
+
+  /// No description provided for @customPreviewFieldPositiveReinforcement.
+  ///
+  /// In es, this message translates to:
+  /// **'Refuerzo positivo'**
+  String get customPreviewFieldPositiveReinforcement;
+
+  /// No description provided for @customPreviewMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 minuto} other{{count} minutos}}'**
+  String customPreviewMinutes(int count);
+
+  /// No description provided for @customPreviewYes.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí'**
+  String get customPreviewYes;
+
+  /// No description provided for @customPreviewNo.
+  ///
+  /// In es, this message translates to:
+  /// **'No'**
+  String get customPreviewNo;
+
+  /// No description provided for @customPreviewItemNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Item {number}'**
+  String customPreviewItemNumber(int number);
+
+  /// No description provided for @customPreviewItemNoMedia.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin multimedia'**
+  String get customPreviewItemNoMedia;
+
+  /// No description provided for @customPreviewObservationsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin observaciones'**
+  String get customPreviewObservationsEmpty;
+
+  /// No description provided for @customPreviewSaveButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar Plantilla'**
+  String get customPreviewSaveButton;
+
+  /// No description provided for @customPreviewSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando plantilla…'**
+  String get customPreviewSaving;
+
+  /// No description provided for @customPreviewSavingUploading.
+  ///
+  /// In es, this message translates to:
+  /// **'Subiendo archivos ({current} de {total})…'**
+  String customPreviewSavingUploading(int current, int total);
+
+  /// No description provided for @customPreviewSavingFinalizing.
+  ///
+  /// In es, this message translates to:
+  /// **'Finalizando guardado…'**
+  String get customPreviewSavingFinalizing;
+
+  /// No description provided for @customPreviewSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla guardada correctamente.'**
+  String get customPreviewSuccess;
+
+  /// No description provided for @customPreviewErrorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar'**
+  String get customPreviewErrorTitle;
+
+  /// No description provided for @customPreviewErrorUploadMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo subir uno de los archivos de la plantilla. Comprueba tu conexión e inténtalo de nuevo.'**
+  String get customPreviewErrorUploadMessage;
+
+  /// No description provided for @customPreviewErrorFirestoreMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'La plantilla no se pudo guardar en la base de datos. Comprueba tu conexión e inténtalo de nuevo.'**
+  String get customPreviewErrorFirestoreMessage;
+
+  /// No description provided for @customPreviewErrorRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get customPreviewErrorRetry;
+
+  /// No description provided for @customPreviewErrorCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get customPreviewErrorCancel;
+
+  /// No description provided for @customPreviewUploadingLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Subiendo archivos ({current} de {total})'**
+  String customPreviewUploadingLabel(int current, int total);
+
+  /// No description provided for @customPreviewUploadingFileLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{typeLabel} ({sizeLabel}) — {percent}%'**
+  String customPreviewUploadingFileLine(
+    String typeLabel,
+    String sizeLabel,
+    int percent,
+  );
+
+  /// No description provided for @customPreviewTimeBothLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Restante: {remaining} · Transcurrido: {elapsed}'**
+  String customPreviewTimeBothLine(String remaining, String elapsed);
+
+  /// No description provided for @customPreviewTimeElapsedOnlyLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Transcurrido: {elapsed}'**
+  String customPreviewTimeElapsedOnlyLine(String elapsed);
+
+  /// No description provided for @customPreviewMediaImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen'**
+  String get customPreviewMediaImage;
+
+  /// No description provided for @customPreviewMediaAudio.
+  ///
+  /// In es, this message translates to:
+  /// **'Audio'**
+  String get customPreviewMediaAudio;
+
+  /// No description provided for @customPreviewMediaVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Vídeo'**
+  String get customPreviewMediaVideo;
+
+  /// No description provided for @durationSecondsShort.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 seg} other{{count} seg}}'**
+  String durationSecondsShort(int count);
+
+  /// No description provided for @durationMinutesSecondsShort.
+  ///
+  /// In es, this message translates to:
+  /// **'{minutes} min {seconds} seg'**
+  String durationMinutesSecondsShort(int minutes, int seconds);
+
+  /// No description provided for @durationHoursMinutesShort.
+  ///
+  /// In es, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String durationHoursMinutesShort(int hours, int minutes);
+
+  /// No description provided for @fileSizeBytes.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} B'**
+  String fileSizeBytes(int count);
+
+  /// No description provided for @fileSizeKilobytes.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} KB'**
+  String fileSizeKilobytes(int count);
+
+  /// No description provided for @fileSizeMegabytes.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} MB'**
+  String fileSizeMegabytes(int count);
+
+  /// No description provided for @fileSizeGigabytes.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} GB'**
+  String fileSizeGigabytes(String count);
+
+  /// No description provided for @heavyFileDialogTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivo pesado detectado'**
+  String get heavyFileDialogTitle;
+
+  /// No description provided for @heavyFileDialogBodyImage.
+  ///
+  /// In es, this message translates to:
+  /// **'La imagen que has seleccionado pesa {sizeLabel}. Esto hará que la subida tarde más y que al paciente le cueste más abrir la plantilla. Puedes usarla tal cual, pero ten en cuenta que la subida y la descarga posterior serán más lentas.'**
+  String heavyFileDialogBodyImage(String sizeLabel);
+
+  /// No description provided for @heavyFileDialogBodyAudio.
+  ///
+  /// In es, this message translates to:
+  /// **'El audio que has seleccionado pesa {sizeLabel}. Esto hará que la subida tarde más y que al paciente le cueste más abrir la plantilla. Puedes usarlo tal cual, pero ten en cuenta que la subida y la descarga posterior serán más lentas.'**
+  String heavyFileDialogBodyAudio(String sizeLabel);
+
+  /// No description provided for @heavyFileDialogBodyVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'El vídeo que has seleccionado pesa {sizeLabel}. Esto hará que la subida tarde más y que al paciente le cueste más abrir la plantilla. Puedes usarlo tal cual, pero ten en cuenta que la subida y la descarga posterior serán más lentas.'**
+  String heavyFileDialogBodyVideo(String sizeLabel);
+
+  /// No description provided for @heavyFileDialogRecommendationIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Si la calidad máxima no es imprescindible para este recurso, y si así lo considera, puede comprimirlo (reducir su peso) con herramientas gratuitas y de alta calidad y fiabilidad como las siguientes:'**
+  String get heavyFileDialogRecommendationIntro;
+
+  /// No description provided for @heavyFileDialogRecommendationImageTools.
+  ///
+  /// In es, this message translates to:
+  /// **'Para imágenes: {tool1} o {tool2}.'**
+  String heavyFileDialogRecommendationImageTools(String tool1, String tool2);
+
+  /// No description provided for @heavyFileDialogRecommendationAudioTools.
+  ///
+  /// In es, this message translates to:
+  /// **'Para audios: {tool1} o {tool2}.'**
+  String heavyFileDialogRecommendationAudioTools(String tool1, String tool2);
+
+  /// No description provided for @heavyFileDialogRecommendationVideoTools.
+  ///
+  /// In es, this message translates to:
+  /// **'Para vídeos: {tool1} o {tool2}.'**
+  String heavyFileDialogRecommendationVideoTools(String tool1, String tool2);
+
+  /// No description provided for @heavyFileDialogChangeFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar archivo'**
+  String get heavyFileDialogChangeFile;
+
+  /// No description provided for @heavyFileDialogUseAnyway.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar igual'**
+  String get heavyFileDialogUseAnyway;
+
+  /// No description provided for @linkOpenFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir el enlace: {url}'**
+  String linkOpenFailed(String url);
+
+  /// No description provided for @customPreviewOfflineTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin conexión a internet'**
+  String get customPreviewOfflineTitle;
+
+  /// No description provided for @customPreviewOfflineMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'No se detecta conexión a internet. Para guardar la plantilla el equipo necesita estar conectado. Compruebe su WiFi o datos móviles e inténtelo de nuevo.'**
+  String get customPreviewOfflineMessage;
+
+  /// No description provided for @customPreviewStallWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin progreso detectado (subida estancada). La red puede estar caída. Compruebe su conexión con el equipo.'**
+  String get customPreviewStallWarning;
+
+  /// No description provided for @customPreviewPauseButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausar'**
+  String get customPreviewPauseButton;
+
+  /// No description provided for @customPreviewResumeButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Reanudar'**
+  String get customPreviewResumeButton;
+
+  /// No description provided for @customPreviewCancelButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get customPreviewCancelButton;
+
+  /// No description provided for @customPreviewPausedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Subida pausada'**
+  String get customPreviewPausedLabel;
+
+  /// No description provided for @customPreviewCancelConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cancelar la subida?'**
+  String get customPreviewCancelConfirmTitle;
+
+  /// No description provided for @customPreviewCancelConfirmMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Si cancela ahora se perderán los archivos ya subidos y la plantilla no se guardará. ¿Desea continuar?'**
+  String get customPreviewCancelConfirmMessage;
+
+  /// No description provided for @customPreviewCancelConfirmKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir subiendo'**
+  String get customPreviewCancelConfirmKeep;
+
+  /// No description provided for @customPreviewCancelConfirmCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí, cancelar'**
+  String get customPreviewCancelConfirmCancel;
+
+  /// No description provided for @customPreviewCancelledToast.
+  ///
+  /// In es, this message translates to:
+  /// **'Subida cancelada.'**
+  String get customPreviewCancelledToast;
+
+  /// No description provided for @customItemAddImageSubLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'jpg, png, webp · máx. 20 MB'**
+  String get customItemAddImageSubLabel;
+
+  /// No description provided for @customItemAddAudioSubLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'mp3, wav, m4a, aac, ogg · máx. 30 MB'**
+  String get customItemAddAudioSubLabel;
+
+  /// No description provided for @customItemAddVideoSubLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'mp4, mov, webm, avi · máx. 3 GB'**
+  String get customItemAddVideoSubLabel;
+
+  /// No description provided for @errorUnsupportedImageFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'Formato de imagen no permitido. Formatos aceptados: {formats}.'**
+  String errorUnsupportedImageFormat(String formats);
+
+  /// No description provided for @errorUnsupportedAudioFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'Formato de audio no permitido. Formatos aceptados: {formats}.'**
+  String errorUnsupportedAudioFormat(String formats);
+
+  /// No description provided for @errorUnsupportedVideoFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'Formato de vídeo no permitido. Formatos aceptados: {formats}.'**
+  String errorUnsupportedVideoFormat(String formats);
 }
 
 class _AppLocalizationsDelegate
