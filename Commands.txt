@@ -31,12 +31,14 @@
 // =================================================================
 // GESTIÓN DE DEPENDENCIAS (pubspec.yaml)
 // =================================================================
-  flutter pub get                       // Descarga e instala los paquetes y dependencias listados en el "pubspec.yaml".
-  flutter pub outdated                  // Analiza las dependencias actuales para ver cuáles tienen versiones más recientes disponibles.
+  flutter pub get                                                                                       // Descarga e instala los paquetes y dependencias listados en el "pubspec.yaml".
+  flutter pub deps --style=compact                                                                      // Lista y muestra las versiones de todos los paquetes/dependencias que están en uso dentro del proyecto.
+  flutter pub deps --no-dev --style=list | Select-String -Pattern "^\s*[a-z]" | Select-Object -First 50 // Lista y muestra las versiones solo de las dependencias directas del proyecto.
+  flutter pub outdated                                                                                  // Analiza las dependencias actuales para ver cuáles tienen versiones más recientes disponibles.
 
-  flutter pub upgrade                   // Actualiza los paquetes a las versiones más altas permitidas por las restricciones del "pubspec.yaml".
-  flutter pub upgrade --major-versions  // Fuerza la actualización de los paquetes a sus últimas versiones mayores (puede romper compatibilidad).
-  flutter pub add <paquete>             // Agrega un paquete nuevo al "pubspec.yaml" automáticamente sin tener que buscar la versión en "pub.dev".
+  flutter pub upgrade                                                                                   // Actualiza los paquetes a las versiones más altas permitidas por las restricciones del "pubspec.yaml".
+  flutter pub upgrade --major-versions                                                                  // Fuerza la actualización de los paquetes a sus últimas versiones mayores (puede romper compatibilidad).
+  flutter pub add <paquete>                                                                             // Agrega un paquete nuevo al "pubspec.yaml" automáticamente sin tener que buscar la versión en "pub.dev".
 
 
 // =================================================================

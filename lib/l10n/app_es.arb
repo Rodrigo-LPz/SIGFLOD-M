@@ -644,5 +644,85 @@
     "placeholders": {
       "formats": { "type": "String", "example": "mp4, mov, webm, avi" }
     }
-  }
+  },
+
+  "assessmentsListTitle": "Evaluaciones diagnósticas",
+  "assessmentsListNewButton": "Nueva Evaluación",
+  "assessmentsListEmpty": "Este paciente no tiene evaluaciones registradas todavía.",
+  "assessmentsListLoadError": "No se han podido cargar las evaluaciones.",
+
+  "assessmentTypeInitial": "Evaluación inicial",
+  "assessmentTypeReassessmentWithNumber": "Reevaluación nº {number}",
+  "@assessmentTypeReassessmentWithNumber": {
+    "placeholders": { "number": { "type": "int" } }
+  },
+
+  "assessmentStatusDraft": "Estado: borrador",
+  "assessmentStatusInProgress": "Estado: en curso",
+  "assessmentStatusClosed": "Estado: cerrada",
+  "assessmentStatusArchived": "Estado: archivada",
+
+  "assessmentCardOpen": "Abrir",
+  "assessmentCardContinue": "Continuar",
+  "assessmentCardDiscard": "Descartar",
+
+  "assessmentDiscardConfirmTitle": "Descartar borrador",
+  "assessmentDiscardConfirmMessage": "Se eliminará esta evaluación en borrador. Esta acción no se puede deshacer.",
+  "assessmentDiscardConfirmCancel": "Cancelar",
+  "assessmentDiscardConfirmAccept": "Sí, descartar",
+  "assessmentDiscardError": "No se ha podido descartar el borrador. Inténtalo de nuevo.",
+
+  "assessmentStartTitle": "Nueva Evaluación",
+  "assessmentStartLoadError": "No se ha podido comprobar el estado de las evaluaciones del paciente.",
+  "assessmentStartRetry": "Reintentar",
+
+  "assessmentStartSummaryNone": "Este paciente todavía no tiene ninguna evaluación registrada.",
+  "assessmentStartSummaryInitialOnly": "Este paciente ya tiene su evaluación inicial creada.",
+  "assessmentStartSummaryInitialAndReassessments": "{count, plural, =1{Este paciente ya tiene su evaluación inicial y {count} reevaluación.} other{Este paciente ya tiene su evaluación inicial y {count} reevaluaciones.}}",
+  "@assessmentStartSummaryInitialAndReassessments": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "assessmentStartFirstTitle": "Primera evaluación",
+  "assessmentStartFirstDescription": "Esta es la evaluación inicial del paciente. Todos los campos arrancarán vacíos para rellenarlos desde cero.",
+  "assessmentStartFirstButton": "Crear Evaluación",
+  "assessmentStartFirstDisabledTooltip": "Este paciente ya tiene su evaluación inicial creada. Crea una reevaluación en su lugar.",
+
+  "assessmentStartReassessmentTitle": "Reevaluación",
+  "assessmentStartReassessmentDescription": "Los antecedentes familiares, de desarrollo y médicos se copian de la evaluación inicial. Podrás editarlos durante la reevaluación para reflejar el progreso del paciente.",
+  "assessmentStartReassessmentButton": "Reevaluar",
+  "assessmentStartReassessmentDisabledTooltip": "Antes de poder reevaluar hay que crear la evaluación inicial del paciente.",
+  "assessmentStartSessionError": "No hay un usuario en sesión válido. Vuelve a iniciar sesión e inténtalo de nuevo.",
+  "assessmentStartCreateError": "No se ha podido crear la evaluación. Inténtalo de nuevo.",
+  "assessmentStartCreatedConfirmation": "Evaluación creada correctamente (id: {id}).",
+  "@assessmentStartCreatedConfirmation": {
+    "placeholders": { "id": { "type": "String" } }
+  },
+
+  "assessmentWizardPlaceholder": "La pantalla de edición de la evaluación se activará en la siguiente entrega del sprint.",
+
+  "assessmentCardDraftBadge": "BORRADOR",
+  "assessmentsListSortAscendingTooltip": "Ordenar las reevaluaciones de la más antigua a la más reciente",
+  "assessmentsListSortDescendingTooltip": "Ordenar las reevaluaciones de la más reciente a la más antigua",
+
+  "patientDetailAssessmentsButton": "Evaluaciones diagnósticas",
+
+  "assessmentBlockAdministrative": "Administrativo",
+  "assessmentBlockAnamnesis": "Anamnesis",
+  "assessmentBlockExploredAreas": "Áreas exploradas",
+  "assessmentBlockAppliedTests": "Pruebas aplicadas",
+  "assessmentBlockDiagnosticPlan": "Plan diagnóstico",
+  "assessmentWizardPrevious": "Anterior",
+  "assessmentWizardNext": "Siguiente",
+  "assessmentWizardClose": "Cerrar",
+  "assessmentWizardStepProgress": "Paso {current} de {total}",
+  "@assessmentWizardStepProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "assessmentWizardBlockPlaceholder": "Este bloque todavía no está disponible. Se desarrollará en los próximos sprints."
 }

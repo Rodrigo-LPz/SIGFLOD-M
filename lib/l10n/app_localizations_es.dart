@@ -1537,4 +1537,187 @@ class AppLocalizationsEs extends AppLocalizations {
   String errorUnsupportedVideoFormat(String formats) {
     return 'Formato de vídeo no permitido. Formatos aceptados: $formats.';
   }
+
+  @override
+  String get assessmentsListTitle => 'Evaluaciones diagnósticas';
+
+  @override
+  String get assessmentsListNewButton => 'Nueva Evaluación';
+
+  @override
+  String get assessmentsListEmpty =>
+      'Este paciente no tiene evaluaciones registradas todavía.';
+
+  @override
+  String get assessmentsListLoadError =>
+      'No se han podido cargar las evaluaciones.';
+
+  @override
+  String get assessmentTypeInitial => 'Evaluación inicial';
+
+  @override
+  String assessmentTypeReassessmentWithNumber(int number) {
+    return 'Reevaluación nº $number';
+  }
+
+  @override
+  String get assessmentStatusDraft => 'Estado: borrador';
+
+  @override
+  String get assessmentStatusInProgress => 'Estado: en curso';
+
+  @override
+  String get assessmentStatusClosed => 'Estado: cerrada';
+
+  @override
+  String get assessmentStatusArchived => 'Estado: archivada';
+
+  @override
+  String get assessmentCardOpen => 'Abrir';
+
+  @override
+  String get assessmentCardContinue => 'Continuar';
+
+  @override
+  String get assessmentCardDiscard => 'Descartar';
+
+  @override
+  String get assessmentDiscardConfirmTitle => 'Descartar borrador';
+
+  @override
+  String get assessmentDiscardConfirmMessage =>
+      'Se eliminará esta evaluación en borrador. Esta acción no se puede deshacer.';
+
+  @override
+  String get assessmentDiscardConfirmCancel => 'Cancelar';
+
+  @override
+  String get assessmentDiscardConfirmAccept => 'Sí, descartar';
+
+  @override
+  String get assessmentDiscardError =>
+      'No se ha podido descartar el borrador. Inténtalo de nuevo.';
+
+  @override
+  String get assessmentStartTitle => 'Nueva Evaluación';
+
+  @override
+  String get assessmentStartLoadError =>
+      'No se ha podido comprobar el estado de las evaluaciones del paciente.';
+
+  @override
+  String get assessmentStartRetry => 'Reintentar';
+
+  @override
+  String get assessmentStartSummaryNone =>
+      'Este paciente todavía no tiene ninguna evaluación registrada.';
+
+  @override
+  String get assessmentStartSummaryInitialOnly =>
+      'Este paciente ya tiene su evaluación inicial creada.';
+
+  @override
+  String assessmentStartSummaryInitialAndReassessments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Este paciente ya tiene su evaluación inicial y $count reevaluaciones.',
+      one:
+          'Este paciente ya tiene su evaluación inicial y $count reevaluación.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get assessmentStartFirstTitle => 'Primera evaluación';
+
+  @override
+  String get assessmentStartFirstDescription =>
+      'Esta es la evaluación inicial del paciente. Todos los campos arrancarán vacíos para rellenarlos desde cero.';
+
+  @override
+  String get assessmentStartFirstButton => 'Crear Evaluación';
+
+  @override
+  String get assessmentStartFirstDisabledTooltip =>
+      'Este paciente ya tiene su evaluación inicial creada. Crea una reevaluación en su lugar.';
+
+  @override
+  String get assessmentStartReassessmentTitle => 'Reevaluación';
+
+  @override
+  String get assessmentStartReassessmentDescription =>
+      'Los antecedentes familiares, de desarrollo y médicos se copian de la evaluación inicial. Podrás editarlos durante la reevaluación para reflejar el progreso del paciente.';
+
+  @override
+  String get assessmentStartReassessmentButton => 'Reevaluar';
+
+  @override
+  String get assessmentStartReassessmentDisabledTooltip =>
+      'Antes de poder reevaluar hay que crear la evaluación inicial del paciente.';
+
+  @override
+  String get assessmentStartSessionError =>
+      'No hay un usuario en sesión válido. Vuelve a iniciar sesión e inténtalo de nuevo.';
+
+  @override
+  String get assessmentStartCreateError =>
+      'No se ha podido crear la evaluación. Inténtalo de nuevo.';
+
+  @override
+  String assessmentStartCreatedConfirmation(String id) {
+    return 'Evaluación creada correctamente (id: $id).';
+  }
+
+  @override
+  String get assessmentWizardPlaceholder =>
+      'La pantalla de edición de la evaluación se activará en la siguiente entrega del sprint.';
+
+  @override
+  String get assessmentCardDraftBadge => 'BORRADOR';
+
+  @override
+  String get assessmentsListSortAscendingTooltip =>
+      'Ordenar las reevaluaciones de la más antigua a la más reciente';
+
+  @override
+  String get assessmentsListSortDescendingTooltip =>
+      'Ordenar las reevaluaciones de la más reciente a la más antigua';
+
+  @override
+  String get patientDetailAssessmentsButton => 'Evaluaciones diagnósticas';
+
+  @override
+  String get assessmentBlockAdministrative => 'Administrativo';
+
+  @override
+  String get assessmentBlockAnamnesis => 'Anamnesis';
+
+  @override
+  String get assessmentBlockExploredAreas => 'Áreas exploradas';
+
+  @override
+  String get assessmentBlockAppliedTests => 'Pruebas aplicadas';
+
+  @override
+  String get assessmentBlockDiagnosticPlan => 'Plan diagnóstico';
+
+  @override
+  String get assessmentWizardPrevious => 'Anterior';
+
+  @override
+  String get assessmentWizardNext => 'Siguiente';
+
+  @override
+  String get assessmentWizardClose => 'Cerrar';
+
+  @override
+  String assessmentWizardStepProgress(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get assessmentWizardBlockPlaceholder =>
+      'Este bloque todavía no está disponible. Se desarrollará en los próximos sprints.';
 }

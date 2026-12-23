@@ -5,6 +5,7 @@ import 'package:printing/printing.dart';
 import '../../../../config/theme/app_spacing.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/services/image_service.dart';
+import '../../../../core/utils/input_formatters.dart';
 import '../../../../core/services/locale_service.dart';
 import '../../../../core/services/report_service.dart';
 import '../../../../core/services/session_service.dart';
@@ -16,6 +17,7 @@ import '../../../../shared/widgets/patient_avatar.dart';
 import '../../../activities/data/repositories/activity_firestore_repository.dart';
 import '../../../activities/domain/models/activity_model.dart';
 import '../../../activities/presentation/pages/create_activity_page.dart';
+import '../../../assessments/presentation/pages/assessments_list_page.dart'; // ← AÑADIR ESTA
 import '../../../invitations/data/repositories/invitation_firestore_repository.dart';
 import '../../../reports/presentation/pages/report_range_page.dart';
 import '../../data/repositories/patient_firestore_repository.dart';
@@ -96,6 +98,16 @@ class _PatientDetailPageState extends State<PatientDetailPage> {
       context,
       MaterialPageRoute(
         builder: (context) => ReportRangePage(patient: _patient),
+      ),
+    );
+  }
+
+  // Abre la pantalla con el historial de evaluaciones diagnósticas del paciente.
+  Future<void> _openAssessments() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AssessmentsListPage(patient: _patient),
       ),
     );
   }
@@ -532,6 +544,7 @@ class _PatientDetailPageState extends State<PatientDetailPage> {
                           onEdit: _editPatient,
                           onExportFull: _exportFullReport,
                           onExportRange: _exportRangeReport,
+                          onOpenAssessments: _openAssessments, // ← AÑADIR ESTA
                           onGenerateInvitation: _generateInvitationCode,
                           onDelete: _confirmDeletePatient,
                           labels: t,
@@ -541,12 +554,21 @@ class _PatientDetailPageState extends State<PatientDetailPage> {
                   if (isWide && canWrite) {
                     // Layout horizontal: datos a la izquierda, acciones a la
                     // derecha centradas verticalmente respecto a los datos.
+                    // Hueco horizontal entre la columna de informacion y la columna de
+                    // acciones. Se calcula como un 8% del ancho disponible, acotado entre
+                    // 64 y 160 px para que ni quede demasiado estrecho en pantallas al borde
+                    // del umbral de 720 px ni se dispare en monitores ultra-anchos.
+                    final columnGap = (constraints.maxWidth * 0.08).clamp(
+                      64.0,
+                      160.0,
+                    );
+
                     return IntrinsicHeight(
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Expanded(child: patientInfo),
-                          const SizedBox(width: AppSpacing.lg),
+                          SizedBox(width: columnGap),
                           Expanded(child: primaryActions),
                         ],
                       ),
@@ -728,14 +750,17 @@ class _PhoneContactsBlock extends StatelessWidget {
     AppLocalizations t,
     PhoneContact contact,
   ) {
+    final formattedNumber = SpanishMobilePhoneFormatter.formatInitialNumber(
+      contact.number,
+    );
     if (contact.owner == PhoneOwner.otherRelative) {
       final detail = contact.ownerDetail?.trim() ?? '';
       if (detail.isNotEmpty) {
-        return '${contact.number}  ·  $detail';
+        return '$formattedNumber  ·  $detail';
       }
     }
     final ownerLabel = contact.owner.localized(context);
-    return '${contact.number}  ·  $ownerLabel';
+    return '$formattedNumber  ·  $ownerLabel';
   }
 }
 
@@ -818,19 +843,22 @@ class _MultilineBlock extends StatelessWidget {
 
 // Rejilla 2x2 con las acciones primarias de la ficha del paciente (registrar
 // actividad, editar ficha, exportar informe completo, exportar informe por
-// fechas) y dos acciones adicionales debajo: generar un codigo de invitacion
-// para un familiar y eliminar al paciente. Se extrae a un widget propio
-// porque se instancia en dos layouts distintos (horizontal en pantallas
-// anchas, vertical en moviles), y asi se evita duplicar el codigo en ambas
-// ramas. Las separaciones entre el bloque 2x2 y el boton de generar codigo,
-// y entre este y el de eliminar paciente, replican las proporciones que
-// tenian en el diseno vertical anterior (xl y xxl respectivamente) para
-// mantener la misma jerarquia visual.
+// fechas) y tres acciones adicionales debajo: abrir el historial de
+// evaluaciones diagnósticas, generar un codigo de invitacion para un familiar
+// y eliminar al paciente. Se extrae a un widget propio porque se instancia
+// en dos layouts distintos (horizontal en pantallas anchas, vertical en
+// moviles), y asi se evita duplicar el codigo en ambas ramas. Las
+// separaciones entre el bloque 2x2 y el boton de evaluaciones, y entre los
+// botones apilados, replican las proporciones que tenian en el diseno
+// vertical anterior (xl para separar del bloque 2x2, sm entre acciones
+// apiladas y xxl antes del borrado destructivo) para mantener la misma
+// jerarquia visual.
 class _PrimaryActionsGrid extends StatelessWidget {
   final VoidCallback onRegisterActivity;
   final VoidCallback onEdit;
   final VoidCallback onExportFull;
   final VoidCallback onExportRange;
+  final VoidCallback onOpenAssessments;
   final VoidCallback onGenerateInvitation;
   final VoidCallback onDelete;
   final AppLocalizations labels;
@@ -840,6 +868,7 @@ class _PrimaryActionsGrid extends StatelessWidget {
     required this.onEdit,
     required this.onExportFull,
     required this.onExportRange,
+    required this.onOpenAssessments,
     required this.onGenerateInvitation,
     required this.onDelete,
     required this.labels,
@@ -904,6 +933,12 @@ class _PrimaryActionsGrid extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.xl),
+        AppButton(
+          label: labels.patientDetailAssessmentsButton,
+          onPressed: onOpenAssessments,
+          size: AppButtonSize.large,
+        ),
+        const SizedBox(height: AppSpacing.sm),
         AppButton(
           label: labels.generateInvitationCode,
           onPressed: onGenerateInvitation,

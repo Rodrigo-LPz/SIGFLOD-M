@@ -1,5 +1,5 @@
 // Representa los roles posibles dentro del sistema SIGFLOD.
-enum UserRole { logopeda, familiar, unknown }
+enum UserRole { logopeda, familiar, sigflodAdmin, unknown }
 
 // Modelo de dominio del usuario autenticado en la aplicación.
 class AppUserModel {
@@ -53,6 +53,8 @@ class AppUserModel {
         return UserRole.logopeda;
       case 'familiar':
         return UserRole.familiar;
+      case 'sigflodAdmin':
+        return UserRole.sigflodAdmin;
       default:
         return UserRole.unknown;
     }

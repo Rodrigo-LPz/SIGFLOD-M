@@ -47,7 +47,9 @@ class _PhoneContactDraft {
     String initialNumber = '',
     String initialOwnerDetail = '',
     this.owner,
-  }) : numberController = TextEditingController(text: initialNumber),
+  }) : numberController = TextEditingController(
+         text: SpanishMobilePhoneFormatter.formatInitialNumber(initialNumber),
+       ),
        ownerDetailController = TextEditingController(text: initialOwnerDetail);
 
   void dispose() {
@@ -392,7 +394,9 @@ class _CreatePatientPageState extends State<CreatePatientPage> {
     final seenNumbers = <String>{};
     bool anyPhoneError = false;
     for (final draft in _phoneDrafts) {
-      final number = draft.numberController.text.trim();
+      final number = SpanishMobilePhoneFormatter.stripSpaces(
+        draft.numberController.text.trim(),
+      );
       final ownerDetail = draft.ownerDetailController.text.trim();
       final owner = draft.owner;
 
@@ -994,7 +998,7 @@ class _CreatePatientPageState extends State<CreatePatientPage> {
               hint: t.phoneNumberHint,
               controller: draft.numberController,
               keyboardType: TextInputType.phone,
-              maxLength: 9,
+              maxLength: 12,
               // Prefijo visual fijo: bandera del pais y codigo "+34" siempre
               // visibles, incluso cuando el campo esta vacio y sin foco. Se
               // implementa como prefixIcon (widget) en lugar de prefixText

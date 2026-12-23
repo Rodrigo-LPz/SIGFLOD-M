@@ -644,5 +644,85 @@
     "placeholders": {
       "formats": { "type": "String", "example": "mp4, mov, webm, avi" }
     }
-  }
+  },
+
+  "assessmentsListTitle": "Diagnostic assessments",
+  "assessmentsListNewButton": "New Assessment",
+  "assessmentsListEmpty": "This patient has no recorded assessments yet.",
+  "assessmentsListLoadError": "Assessments could not be loaded.",
+
+  "assessmentTypeInitial": "Initial assessment",
+  "assessmentTypeReassessmentWithNumber": "Reassessment #{number}",
+  "@assessmentTypeReassessmentWithNumber": {
+    "placeholders": { "number": { "type": "int" } }
+  },
+
+  "assessmentStatusDraft": "Status: draft",
+  "assessmentStatusInProgress": "Status: in progress",
+  "assessmentStatusClosed": "Status: closed",
+  "assessmentStatusArchived": "Status: archived",
+
+  "assessmentCardOpen": "Open",
+  "assessmentCardContinue": "Continue",
+  "assessmentCardDiscard": "Discard",
+
+  "assessmentDiscardConfirmTitle": "Discard draft",
+  "assessmentDiscardConfirmMessage": "This draft assessment will be deleted. This action cannot be undone.",
+  "assessmentDiscardConfirmCancel": "Cancel",
+  "assessmentDiscardConfirmAccept": "Yes, discard",
+  "assessmentDiscardError": "The draft could not be discarded. Please try again.",
+
+  "assessmentStartTitle": "New Assessment",
+  "assessmentStartLoadError": "The patient's assessment status could not be checked.",
+  "assessmentStartRetry": "Retry",
+
+  "assessmentStartSummaryNone": "This patient has no assessments registered yet.",
+  "assessmentStartSummaryInitialOnly": "This patient already has their initial assessment created.",
+  "assessmentStartSummaryInitialAndReassessments": "{count, plural, =1{This patient already has their initial assessment and {count} reassessment.} other{This patient already has their initial assessment and {count} reassessments.}}",
+  "@assessmentStartSummaryInitialAndReassessments": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "assessmentStartFirstTitle": "First assessment",
+  "assessmentStartFirstDescription": "This is the patient's initial assessment. All fields will start empty to be filled from scratch.",
+  "assessmentStartFirstButton": "Create Assessment",
+  "assessmentStartFirstDisabledTooltip": "This patient already has their initial assessment created. Create a reassessment instead.",
+
+  "assessmentStartReassessmentTitle": "Reassessment",
+  "assessmentStartReassessmentDescription": "Family, developmental and medical history are copied from the initial assessment. You will be able to edit them during the reassessment to reflect the patient's progress.",
+  "assessmentStartReassessmentButton": "Reassess",
+  "assessmentStartReassessmentDisabledTooltip": "Before being able to reassess, the patient's initial assessment must be created first.",
+  "assessmentStartSessionError": "There is no valid user session. Please sign in again and try once more.",
+  "assessmentStartCreateError": "The assessment could not be created. Please try again.",
+  "assessmentStartCreatedConfirmation": "Assessment created successfully (id: {id}).",
+  "@assessmentStartCreatedConfirmation": {
+    "placeholders": { "id": { "type": "String" } }
+  },
+
+  "assessmentWizardPlaceholder": "The assessment edition screen will be enabled in the next sprint delivery.",
+
+  "assessmentCardDraftBadge": "DRAFT",
+  "assessmentsListSortAscendingTooltip": "Sort reassessments from oldest to most recent",
+  "assessmentsListSortDescendingTooltip": "Sort reassessments from most recent to oldest",
+
+  "patientDetailAssessmentsButton": "Diagnostic assessments",
+
+  "assessmentBlockAdministrative": "Administrative",
+  "assessmentBlockAnamnesis": "Anamnesis",
+  "assessmentBlockExploredAreas": "Explored areas",
+  "assessmentBlockAppliedTests": "Applied tests",
+  "assessmentBlockDiagnosticPlan": "Diagnostic plan",
+  "assessmentWizardPrevious": "Previous",
+  "assessmentWizardNext": "Next",
+  "assessmentWizardClose": "Close",
+  "assessmentWizardStepProgress": "Step {current} of {total}",
+  "@assessmentWizardStepProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "assessmentWizardBlockPlaceholder": "This block is not available yet. It will be developed in upcoming sprints."
 }

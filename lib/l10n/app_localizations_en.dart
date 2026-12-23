@@ -1534,4 +1534,186 @@ class AppLocalizationsEn extends AppLocalizations {
   String errorUnsupportedVideoFormat(String formats) {
     return 'Video format not allowed. Accepted formats: $formats.';
   }
+
+  @override
+  String get assessmentsListTitle => 'Diagnostic assessments';
+
+  @override
+  String get assessmentsListNewButton => 'New Assessment';
+
+  @override
+  String get assessmentsListEmpty =>
+      'This patient has no recorded assessments yet.';
+
+  @override
+  String get assessmentsListLoadError => 'Assessments could not be loaded.';
+
+  @override
+  String get assessmentTypeInitial => 'Initial assessment';
+
+  @override
+  String assessmentTypeReassessmentWithNumber(int number) {
+    return 'Reassessment #$number';
+  }
+
+  @override
+  String get assessmentStatusDraft => 'Status: draft';
+
+  @override
+  String get assessmentStatusInProgress => 'Status: in progress';
+
+  @override
+  String get assessmentStatusClosed => 'Status: closed';
+
+  @override
+  String get assessmentStatusArchived => 'Status: archived';
+
+  @override
+  String get assessmentCardOpen => 'Open';
+
+  @override
+  String get assessmentCardContinue => 'Continue';
+
+  @override
+  String get assessmentCardDiscard => 'Discard';
+
+  @override
+  String get assessmentDiscardConfirmTitle => 'Discard draft';
+
+  @override
+  String get assessmentDiscardConfirmMessage =>
+      'This draft assessment will be deleted. This action cannot be undone.';
+
+  @override
+  String get assessmentDiscardConfirmCancel => 'Cancel';
+
+  @override
+  String get assessmentDiscardConfirmAccept => 'Yes, discard';
+
+  @override
+  String get assessmentDiscardError =>
+      'The draft could not be discarded. Please try again.';
+
+  @override
+  String get assessmentStartTitle => 'New Assessment';
+
+  @override
+  String get assessmentStartLoadError =>
+      'The patient\'s assessment status could not be checked.';
+
+  @override
+  String get assessmentStartRetry => 'Retry';
+
+  @override
+  String get assessmentStartSummaryNone =>
+      'This patient has no assessments registered yet.';
+
+  @override
+  String get assessmentStartSummaryInitialOnly =>
+      'This patient already has their initial assessment created.';
+
+  @override
+  String assessmentStartSummaryInitialAndReassessments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'This patient already has their initial assessment and $count reassessments.',
+      one:
+          'This patient already has their initial assessment and $count reassessment.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get assessmentStartFirstTitle => 'First assessment';
+
+  @override
+  String get assessmentStartFirstDescription =>
+      'This is the patient\'s initial assessment. All fields will start empty to be filled from scratch.';
+
+  @override
+  String get assessmentStartFirstButton => 'Create Assessment';
+
+  @override
+  String get assessmentStartFirstDisabledTooltip =>
+      'This patient already has their initial assessment created. Create a reassessment instead.';
+
+  @override
+  String get assessmentStartReassessmentTitle => 'Reassessment';
+
+  @override
+  String get assessmentStartReassessmentDescription =>
+      'Family, developmental and medical history are copied from the initial assessment. You will be able to edit them during the reassessment to reflect the patient\'s progress.';
+
+  @override
+  String get assessmentStartReassessmentButton => 'Reassess';
+
+  @override
+  String get assessmentStartReassessmentDisabledTooltip =>
+      'Before being able to reassess, the patient\'s initial assessment must be created first.';
+
+  @override
+  String get assessmentStartSessionError =>
+      'There is no valid user session. Please sign in again and try once more.';
+
+  @override
+  String get assessmentStartCreateError =>
+      'The assessment could not be created. Please try again.';
+
+  @override
+  String assessmentStartCreatedConfirmation(String id) {
+    return 'Assessment created successfully (id: $id).';
+  }
+
+  @override
+  String get assessmentWizardPlaceholder =>
+      'The assessment edition screen will be enabled in the next sprint delivery.';
+
+  @override
+  String get assessmentCardDraftBadge => 'DRAFT';
+
+  @override
+  String get assessmentsListSortAscendingTooltip =>
+      'Sort reassessments from oldest to most recent';
+
+  @override
+  String get assessmentsListSortDescendingTooltip =>
+      'Sort reassessments from most recent to oldest';
+
+  @override
+  String get patientDetailAssessmentsButton => 'Diagnostic assessments';
+
+  @override
+  String get assessmentBlockAdministrative => 'Administrative';
+
+  @override
+  String get assessmentBlockAnamnesis => 'Anamnesis';
+
+  @override
+  String get assessmentBlockExploredAreas => 'Explored areas';
+
+  @override
+  String get assessmentBlockAppliedTests => 'Applied tests';
+
+  @override
+  String get assessmentBlockDiagnosticPlan => 'Diagnostic plan';
+
+  @override
+  String get assessmentWizardPrevious => 'Previous';
+
+  @override
+  String get assessmentWizardNext => 'Next';
+
+  @override
+  String get assessmentWizardClose => 'Close';
+
+  @override
+  String assessmentWizardStepProgress(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get assessmentWizardBlockPlaceholder =>
+      'This block is not available yet. It will be developed in upcoming sprints.';
 }

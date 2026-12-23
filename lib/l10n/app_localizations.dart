@@ -2807,6 +2807,306 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Formato de vídeo no permitido. Formatos aceptados: {formats}.'**
   String errorUnsupportedVideoFormat(String formats);
+
+  /// No description provided for @assessmentsListTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Evaluaciones diagnósticas'**
+  String get assessmentsListTitle;
+
+  /// No description provided for @assessmentsListNewButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva Evaluación'**
+  String get assessmentsListNewButton;
+
+  /// No description provided for @assessmentsListEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Este paciente no tiene evaluaciones registradas todavía.'**
+  String get assessmentsListEmpty;
+
+  /// No description provided for @assessmentsListLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se han podido cargar las evaluaciones.'**
+  String get assessmentsListLoadError;
+
+  /// No description provided for @assessmentTypeInitial.
+  ///
+  /// In es, this message translates to:
+  /// **'Evaluación inicial'**
+  String get assessmentTypeInitial;
+
+  /// No description provided for @assessmentTypeReassessmentWithNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Reevaluación nº {number}'**
+  String assessmentTypeReassessmentWithNumber(int number);
+
+  /// No description provided for @assessmentStatusDraft.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado: borrador'**
+  String get assessmentStatusDraft;
+
+  /// No description provided for @assessmentStatusInProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado: en curso'**
+  String get assessmentStatusInProgress;
+
+  /// No description provided for @assessmentStatusClosed.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado: cerrada'**
+  String get assessmentStatusClosed;
+
+  /// No description provided for @assessmentStatusArchived.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado: archivada'**
+  String get assessmentStatusArchived;
+
+  /// No description provided for @assessmentCardOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir'**
+  String get assessmentCardOpen;
+
+  /// No description provided for @assessmentCardContinue.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar'**
+  String get assessmentCardContinue;
+
+  /// No description provided for @assessmentCardDiscard.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar'**
+  String get assessmentCardDiscard;
+
+  /// No description provided for @assessmentDiscardConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar borrador'**
+  String get assessmentDiscardConfirmTitle;
+
+  /// No description provided for @assessmentDiscardConfirmMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará esta evaluación en borrador. Esta acción no se puede deshacer.'**
+  String get assessmentDiscardConfirmMessage;
+
+  /// No description provided for @assessmentDiscardConfirmCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get assessmentDiscardConfirmCancel;
+
+  /// No description provided for @assessmentDiscardConfirmAccept.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí, descartar'**
+  String get assessmentDiscardConfirmAccept;
+
+  /// No description provided for @assessmentDiscardError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha podido descartar el borrador. Inténtalo de nuevo.'**
+  String get assessmentDiscardError;
+
+  /// No description provided for @assessmentStartTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva Evaluación'**
+  String get assessmentStartTitle;
+
+  /// No description provided for @assessmentStartLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha podido comprobar el estado de las evaluaciones del paciente.'**
+  String get assessmentStartLoadError;
+
+  /// No description provided for @assessmentStartRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get assessmentStartRetry;
+
+  /// No description provided for @assessmentStartSummaryNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Este paciente todavía no tiene ninguna evaluación registrada.'**
+  String get assessmentStartSummaryNone;
+
+  /// No description provided for @assessmentStartSummaryInitialOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Este paciente ya tiene su evaluación inicial creada.'**
+  String get assessmentStartSummaryInitialOnly;
+
+  /// No description provided for @assessmentStartSummaryInitialAndReassessments.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Este paciente ya tiene su evaluación inicial y {count} reevaluación.} other{Este paciente ya tiene su evaluación inicial y {count} reevaluaciones.}}'**
+  String assessmentStartSummaryInitialAndReassessments(int count);
+
+  /// No description provided for @assessmentStartFirstTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Primera evaluación'**
+  String get assessmentStartFirstTitle;
+
+  /// No description provided for @assessmentStartFirstDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta es la evaluación inicial del paciente. Todos los campos arrancarán vacíos para rellenarlos desde cero.'**
+  String get assessmentStartFirstDescription;
+
+  /// No description provided for @assessmentStartFirstButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear Evaluación'**
+  String get assessmentStartFirstButton;
+
+  /// No description provided for @assessmentStartFirstDisabledTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Este paciente ya tiene su evaluación inicial creada. Crea una reevaluación en su lugar.'**
+  String get assessmentStartFirstDisabledTooltip;
+
+  /// No description provided for @assessmentStartReassessmentTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Reevaluación'**
+  String get assessmentStartReassessmentTitle;
+
+  /// No description provided for @assessmentStartReassessmentDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Los antecedentes familiares, de desarrollo y médicos se copian de la evaluación inicial. Podrás editarlos durante la reevaluación para reflejar el progreso del paciente.'**
+  String get assessmentStartReassessmentDescription;
+
+  /// No description provided for @assessmentStartReassessmentButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Reevaluar'**
+  String get assessmentStartReassessmentButton;
+
+  /// No description provided for @assessmentStartReassessmentDisabledTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Antes de poder reevaluar hay que crear la evaluación inicial del paciente.'**
+  String get assessmentStartReassessmentDisabledTooltip;
+
+  /// No description provided for @assessmentStartSessionError.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay un usuario en sesión válido. Vuelve a iniciar sesión e inténtalo de nuevo.'**
+  String get assessmentStartSessionError;
+
+  /// No description provided for @assessmentStartCreateError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha podido crear la evaluación. Inténtalo de nuevo.'**
+  String get assessmentStartCreateError;
+
+  /// No description provided for @assessmentStartCreatedConfirmation.
+  ///
+  /// In es, this message translates to:
+  /// **'Evaluación creada correctamente (id: {id}).'**
+  String assessmentStartCreatedConfirmation(String id);
+
+  /// No description provided for @assessmentWizardPlaceholder.
+  ///
+  /// In es, this message translates to:
+  /// **'La pantalla de edición de la evaluación se activará en la siguiente entrega del sprint.'**
+  String get assessmentWizardPlaceholder;
+
+  /// No description provided for @assessmentCardDraftBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'BORRADOR'**
+  String get assessmentCardDraftBadge;
+
+  /// No description provided for @assessmentsListSortAscendingTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordenar las reevaluaciones de la más antigua a la más reciente'**
+  String get assessmentsListSortAscendingTooltip;
+
+  /// No description provided for @assessmentsListSortDescendingTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordenar las reevaluaciones de la más reciente a la más antigua'**
+  String get assessmentsListSortDescendingTooltip;
+
+  /// No description provided for @patientDetailAssessmentsButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Evaluaciones diagnósticas'**
+  String get patientDetailAssessmentsButton;
+
+  /// No description provided for @assessmentBlockAdministrative.
+  ///
+  /// In es, this message translates to:
+  /// **'Administrativo'**
+  String get assessmentBlockAdministrative;
+
+  /// No description provided for @assessmentBlockAnamnesis.
+  ///
+  /// In es, this message translates to:
+  /// **'Anamnesis'**
+  String get assessmentBlockAnamnesis;
+
+  /// No description provided for @assessmentBlockExploredAreas.
+  ///
+  /// In es, this message translates to:
+  /// **'Áreas exploradas'**
+  String get assessmentBlockExploredAreas;
+
+  /// No description provided for @assessmentBlockAppliedTests.
+  ///
+  /// In es, this message translates to:
+  /// **'Pruebas aplicadas'**
+  String get assessmentBlockAppliedTests;
+
+  /// No description provided for @assessmentBlockDiagnosticPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan diagnóstico'**
+  String get assessmentBlockDiagnosticPlan;
+
+  /// No description provided for @assessmentWizardPrevious.
+  ///
+  /// In es, this message translates to:
+  /// **'Anterior'**
+  String get assessmentWizardPrevious;
+
+  /// No description provided for @assessmentWizardNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get assessmentWizardNext;
+
+  /// No description provided for @assessmentWizardClose.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get assessmentWizardClose;
+
+  /// No description provided for @assessmentWizardStepProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso {current} de {total}'**
+  String assessmentWizardStepProgress(int current, int total);
+
+  /// No description provided for @assessmentWizardBlockPlaceholder.
+  ///
+  /// In es, this message translates to:
+  /// **'Este bloque todavía no está disponible. Se desarrollará en los próximos sprints.'**
+  String get assessmentWizardBlockPlaceholder;
 }
 
 class _AppLocalizationsDelegate

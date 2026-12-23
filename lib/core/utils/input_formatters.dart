@@ -315,7 +315,11 @@ class NotifyingFormatter extends TextInputFormatter {
   }
 }
 
-// Formatter especifico del campo de telefono movil espanol.
+// Formatter especifico del campo de telefono movil espanol. Mantiene internamente el valor
+// sin espacios (p. ej. "600123456") para que las busquedas y la deduplicacion sean fiables,
+// pero en el campo el usuario ve el patron tipografico "XXX XX XX XX" (p. ej. "600 12 34 56").
+// La conversion es bidireccional: al teclear se insertan los espacios automaticamente, y al
+// leer el valor para persistirlo se quitan de nuevo mediante stripSpaces.
 class SpanishMobilePhoneFormatter extends TextInputFormatter {
   final BuildContext context;
   final String invalidCharMessage;
@@ -342,7 +346,10 @@ class SpanishMobilePhoneFormatter extends TextInputFormatter {
     final rawText = newValue.text;
 
     final onlyDigits = rawText.replaceAll(RegExp(r'[^0-9]'), '');
-    final hadInvalidChar = onlyDigits.length < rawText.length;
+    final rawDigitsAndSpaces = rawText
+        .replaceAll(RegExp(r'[^0-9 ]'), '')
+        .length;
+    final hadInvalidChar = rawDigitsAndSpaces < rawText.length;
 
     var sanitized = onlyDigits;
     var hadInvalidPrefix = false;
@@ -357,24 +364,58 @@ class SpanishMobilePhoneFormatter extends TextInputFormatter {
       truncated = true;
     }
 
-    if (sanitized == rawText) {
+    final formatted = formatWithSpaces(sanitized);
+
+    if (formatted == rawText) {
       return newValue;
     }
 
-    String message;
-    if (hadInvalidPrefix) {
-      message = invalidPrefixMessage;
-    } else if (truncated && !hadInvalidChar) {
-      message = maxLengthMessage;
-    } else {
-      message = invalidCharMessage;
+    if (hadInvalidChar || hadInvalidPrefix || truncated) {
+      String message;
+      if (hadInvalidPrefix) {
+        message = invalidPrefixMessage;
+      } else if (truncated && !hadInvalidChar) {
+        message = maxLengthMessage;
+      } else {
+        message = invalidCharMessage;
+      }
+      _notifyOnce(message);
     }
-    _notifyOnce(message);
 
     return TextEditingValue(
-      text: sanitized,
-      selection: TextSelection.collapsed(offset: sanitized.length),
+      text: formatted,
+      selection: TextSelection.collapsed(offset: formatted.length),
     );
+  }
+
+  // Convierte una cadena de hasta 9 digitos en el patron tipografico "XXX XX XX XX", anadiendo
+  // los espacios solo cuando el usuario ya ha tecleado suficientes digitos como para que el
+  // siguiente grupo empiece a mostrarse.
+  static String formatWithSpaces(String digits) {
+    if (digits.isEmpty) return '';
+    final buffer = StringBuffer();
+    for (int i = 0; i < digits.length; i++) {
+      if (i == 3 || i == 5 || i == 7) {
+        buffer.write(' ');
+      }
+      buffer.write(digits[i]);
+    }
+    return buffer.toString();
+  }
+
+  // Formatea un numero que ya viene guardado sin espacios (p. ej. leido de Firestore) para
+  // mostrarlo con el patron tipografico "XXX XX XX XX" en el campo. Reutiliza formatWithSpaces
+  // tras limpiar cualquier espacio o caracter no numerico de seguridad.
+  static String formatInitialNumber(String stored) {
+    final digits = stored.replaceAll(RegExp(r'[^0-9]'), '');
+    return formatWithSpaces(digits);
+  }
+
+  // Devuelve el numero sin espacios, listo para persistir o para comparar. Cualquier parte del
+  // codigo que necesite leer el valor "limpio" del campo (p. ej. al guardar en Firestore o al
+  // validar duplicados) debe usar este helper en lugar del texto bruto del controller.
+  static String stripSpaces(String formatted) {
+    return formatted.replaceAll(' ', '');
   }
 
   void _notifyOnce(String message) {
