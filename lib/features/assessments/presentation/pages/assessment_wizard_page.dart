@@ -4,7 +4,9 @@ import '../../../../config/theme/app_spacing.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/app_button.dart';
+import '../../../../shared/widgets/save_status_indicator.dart';
 import '../../../patients/domain/models/patient_model.dart';
+import '../../data/services/assessment_auto_save_service.dart';
 import '../../domain/models/assessment_enums.dart';
 import '../../domain/models/assessment_model.dart';
 import 'blocks/administrative_block_page.dart';
@@ -25,8 +27,8 @@ enum AssessmentBlock {
 
 // Shell del wizard de evaluacion diagnostica. Agrupa los 5 bloques en un PageView controlado
 // por un stepper horizontal clickable y unos botones Anterior/Siguiente/Cerrar en la parte
-// inferior. No persiste cambios por si mismo: cada bloque sera responsable de su propia
-// logica y de delegar el auto-guardado en el Sprint 2.
+// inferior. Mantiene un AssessmentAutoSaveService compartido por todos los bloques para que
+// las paginas internas solo tengan que llamar a schedule con el modelo actualizado.
 class AssessmentWizardPage extends StatefulWidget {
   final PatientModel patient;
   final AssessmentModel assessment;
@@ -45,9 +47,25 @@ class _AssessmentWizardPageState extends State<AssessmentWizardPage> {
   final PageController _pageController = PageController();
   int _currentIndex = 0;
 
+  // Servicio de auto-guardado compartido entre todos los bloques. Se crea al abrir el wizard
+  // y se destruye al salir, asegurando el flush final de los cambios pendientes.
+  late final AssessmentAutoSaveService _autoSave;
+
+  // Copia local del modelo de evaluacion que los bloques van actualizando. Comenzamos con el
+  // snapshot que trajo el widget y cada bloque lo actualiza llamando a _onAssessmentChanged.
+  late AssessmentModel _assessment;
+
+  @override
+  void initState() {
+    super.initState();
+    _assessment = widget.assessment;
+    _autoSave = AssessmentAutoSaveService();
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
+    _autoSave.dispose();
     super.dispose();
   }
 
@@ -57,7 +75,25 @@ class _AssessmentWizardPageState extends State<AssessmentWizardPage> {
     final blocks = AssessmentBlock.values;
 
     return Scaffold(
-      appBar: AppBar(title: Text(_wizardTitle(t))),
+      appBar: AppBar(
+        title: Text(_wizardTitle(t)),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            child: Center(
+              child: ValueListenableBuilder<SaveStatus>(
+                valueListenable: _autoSave.statusNotifier,
+                builder: (context, status, _) {
+                  return SaveStatusIndicator(
+                    status: status,
+                    onRetry: _autoSave.retry,
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -90,43 +126,54 @@ class _AssessmentWizardPageState extends State<AssessmentWizardPage> {
 
   // Construye el titulo del AppBar segun el tipo de evaluacion (inicial o reevaluacion).
   String _wizardTitle(AppLocalizations t) {
-    if (widget.assessment.type == AssessmentType.reassessment) {
-      final n = widget.assessment.reassessmentNumber ?? 0;
+    if (_assessment.type == AssessmentType.reassessment) {
+      final n = _assessment.reassessmentNumber ?? 0;
       return t.assessmentTypeReassessmentWithNumber(n);
     }
     return t.assessmentTypeInitial;
   }
 
-  // Devuelve la pagina correspondiente al bloque. Cada bloque es independiente y se desarrollara
-  // en los Sprints 2 y 3; por ahora todas son placeholders.
+  // Devuelve la pagina correspondiente al bloque. Cada bloque recibe la ultima version del
+  // modelo y el callback para notificar cambios al wizard, que a su vez delega en el servicio
+  // de auto-guardado.
   Widget _buildBlockPage(AssessmentBlock block) {
     switch (block) {
       case AssessmentBlock.administrative:
         return AdministrativeBlockPage(
           patient: widget.patient,
-          assessment: widget.assessment,
+          assessment: _assessment,
         );
       case AssessmentBlock.anamnesis:
         return AnamnesisBlockPage(
           patient: widget.patient,
-          assessment: widget.assessment,
+          assessment: _assessment,
+          onAssessmentChanged: _onAssessmentChanged,
         );
       case AssessmentBlock.exploredAreas:
         return ExploredAreasBlockPage(
           patient: widget.patient,
-          assessment: widget.assessment,
+          assessment: _assessment,
+          onAssessmentChanged: _onAssessmentChanged,
         );
       case AssessmentBlock.appliedTests:
         return AppliedTestsBlockPage(
           patient: widget.patient,
-          assessment: widget.assessment,
+          assessment: _assessment,
         );
       case AssessmentBlock.diagnosticPlan:
         return DiagnosticPlanBlockPage(
           patient: widget.patient,
-          assessment: widget.assessment,
+          assessment: _assessment,
         );
     }
+  }
+
+  // Recibe el modelo actualizado desde un bloque hijo y programa su guardado via debounce. La
+  // copia local se actualiza sin setState porque el bloque ya esta gestionando su propio
+  // redibujado y no queremos forzar un rebuild del PageView en cada pulsacion de tecla.
+  void _onAssessmentChanged(AssessmentModel updated) {
+    _assessment = updated;
+    _autoSave.schedule(updated);
   }
 
   // Salta directamente a un bloque del stepper sin pasar por los intermedios.
@@ -144,8 +191,14 @@ class _AssessmentWizardPageState extends State<AssessmentWizardPage> {
   // Retrocede al bloque anterior con animacion.
   void _goToPrevious() => _goToIndex(_currentIndex - 1);
 
-  // Cierra el wizard. En el Sprint 2 se comprobara si hay cambios sin guardar antes de cerrar.
-  void _closeWizard() => Navigator.pop(context);
+  // Cierra el wizard tras forzar un flush final del servicio de auto-guardado. Asi, si el
+  // logopeda escribe en un campo y cierra sin esperar al debounce, los cambios se persisten
+  // igualmente antes de salir.
+  Future<void> _closeWizard() async {
+    await _autoSave.flushNow();
+    if (!mounted) return;
+    Navigator.pop(context);
+  }
 }
 
 // Stepper horizontal que muestra los 5 bloques como circulos numerados con su etiqueta

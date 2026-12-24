@@ -1167,7 +1167,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'El campo debe empezar por una letra o un número.';
 
   @override
-  String get examineButton => 'Examinar';
+  String get examineButton => 'Examinar paciente';
 
   @override
   String get examineComingSoon =>
@@ -1720,4 +1720,599 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get assessmentWizardBlockPlaceholder =>
       'Este bloque todavía no está disponible. Se desarrollará en los próximos sprints.';
+
+  @override
+  String get saveStatusSaving => 'Guardando…';
+
+  @override
+  String get saveStatusSaved => 'Guardado';
+
+  @override
+  String get saveStatusError => 'Error al guardar';
+
+  @override
+  String get saveStatusRetry => 'Reintentar';
+
+  @override
+  String get anamnesisBlockCommon => 'Datos comunes';
+
+  @override
+  String get anamnesisBlockCommonSubtitle =>
+      'Motivo de consulta, antecedentes y datos generales';
+
+  @override
+  String get anamnesisBlockChild => 'Bloque infantil';
+
+  @override
+  String get anamnesisBlockChildSubtitle =>
+      'Historia perinatal, desarrollo e hitos del lenguaje';
+
+  @override
+  String get anamnesisBlockAdult => 'Bloque adulto';
+
+  @override
+  String get anamnesisBlockAdultSubtitle =>
+      'Historia educativa y laboral, antecedentes y hábitos';
+
+  @override
+  String get anamnesisFinalNotes => 'Notas finales';
+
+  @override
+  String get anamnesisFinalNotesSubtitle =>
+      'Observaciones del logopeda al cierre del bloque';
+
+  @override
+  String get anamnesisNarrative => 'Narrativa libre';
+
+  @override
+  String anamnesisSummaryAgeYears(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years años',
+      one: '1 año',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anamnesisSummaryAgeUnknown => 'edad no registrada';
+
+  @override
+  String get anamnesisSummaryActiveBlocks => 'Bloques activos';
+
+  @override
+  String get anamnesisToggleChildBlock => 'Activar bloque infantil';
+
+  @override
+  String get anamnesisToggleAdultBlock => 'Activar bloque adulto';
+
+  @override
+  String get anamnesisDropdownUnspecified => 'Sin especificar';
+
+  @override
+  String get anamnesisValueUnknown => 'Se desconoce';
+
+  @override
+  String get anamnesisCommonReason => 'Motivo de consulta';
+
+  @override
+  String get anamnesisCommonReferringProfessional => 'Profesional derivante';
+
+  @override
+  String get anamnesisCommonMedicalDiagnoses => 'Diagnósticos médicos';
+
+  @override
+  String get anamnesisCommonCurrentMedications => 'Medicación actual';
+
+  @override
+  String get anamnesisCommonFamilyHistory => 'Antecedentes familiares';
+
+  @override
+  String get anamnesisCommonMotherTongue => 'Lengua materna';
+
+  @override
+  String get anamnesisCommonLaterality => 'Lateralidad';
+
+  @override
+  String get anamnesisCommonPreviousTherapy => 'Terapia logopédica previa';
+
+  @override
+  String get anamnesisCommonPreviousAssessments => 'Evaluaciones previas';
+
+  @override
+  String get anamnesisCommonAdditionalInfo => 'Información adicional relevante';
+
+  @override
+  String get anamnesisChildPregnancyWeeks => 'Semanas de gestación al nacer';
+
+  @override
+  String get anamnesisChildDeliveryType => 'Tipo de parto';
+
+  @override
+  String get anamnesisChildPerinatalComplications =>
+      'Complicaciones perinatales';
+
+  @override
+  String get anamnesisChildBirthWeight => 'Peso al nacer (gramos)';
+
+  @override
+  String get anamnesisChildBreastfeeding => 'Duración de la lactancia';
+
+  @override
+  String get anamnesisChildFeedingDifficulties =>
+      'Dificultades de alimentación';
+
+  @override
+  String get anamnesisChildFirstWordsMonths => 'Primeras palabras (meses)';
+
+  @override
+  String get anamnesisChildFirstSentencesMonths => 'Primeras frases (meses)';
+
+  @override
+  String get anamnesisChildMotorMilestones => 'Hitos motores';
+
+  @override
+  String get anamnesisChildLanguageMilestones => 'Hitos del lenguaje';
+
+  @override
+  String get anamnesisChildSocialDevelopment => 'Desarrollo social';
+
+  @override
+  String get anamnesisChildSleepPatterns => 'Patrones de sueño';
+
+  @override
+  String get anamnesisChildCurrentSchooling => 'Escolarización actual';
+
+  @override
+  String get anamnesisChildSchoolSupport => 'Apoyo escolar';
+
+  @override
+  String get anamnesisChildAcademicPerformance => 'Rendimiento académico';
+
+  @override
+  String get anamnesisChildBehavioralConcerns => 'Preocupaciones conductuales';
+
+  @override
+  String get anamnesisChildPediatricConditions => 'Condiciones pediátricas';
+
+  @override
+  String get anamnesisChildEarInfections => 'Infecciones de oído previas';
+
+  @override
+  String get anamnesisAdultEducationLevel => 'Nivel educativo';
+
+  @override
+  String get anamnesisAdultCurrentOccupation => 'Ocupación actual';
+
+  @override
+  String get anamnesisAdultVocalDemands => 'Demandas vocales en el trabajo';
+
+  @override
+  String get anamnesisAdultLivingArrangement => 'Situación de convivencia';
+
+  @override
+  String get anamnesisAdultSocialSupport => 'Apoyo social';
+
+  @override
+  String get anamnesisAdultNeurologicalHistory => 'Antecedentes neurológicos';
+
+  @override
+  String get anamnesisAdultStrokeTbi => 'Historia de ictus o TCE';
+
+  @override
+  String get anamnesisAdultCognitiveComplaints => 'Quejas cognitivas';
+
+  @override
+  String get anamnesisAdultVoiceHistory => 'Historia de voz';
+
+  @override
+  String get anamnesisAdultSwallowingHistory => 'Historia de deglución';
+
+  @override
+  String get anamnesisAdultHearingHistory => 'Historia auditiva';
+
+  @override
+  String get anamnesisAdultSmokingHabits => 'Hábitos de tabaco';
+
+  @override
+  String get anamnesisAdultAlcoholHabits => 'Hábitos de alcohol';
+
+  @override
+  String get anamnesisAdultHydrationHabits => 'Hábitos de hidratación';
+
+  @override
+  String get anamnesisAdultSleepPatterns => 'Patrones de sueño';
+
+  @override
+  String get anamnesisAdultPreviousSurgeries => 'Cirugías previas';
+
+  @override
+  String get anamnesisAdultOccupationalExposures => 'Exposiciones laborales';
+
+  @override
+  String get anamnesisDeliveryVaginal => 'Vaginal';
+
+  @override
+  String get anamnesisDeliveryCesarean => 'Cesárea';
+
+  @override
+  String get anamnesisDeliveryInstrumental => 'Instrumental';
+
+  @override
+  String get anamnesisEducationNone => 'Sin estudios';
+
+  @override
+  String get anamnesisEducationPrimary => 'Primaria';
+
+  @override
+  String get anamnesisEducationSecondary => 'Secundaria';
+
+  @override
+  String get anamnesisEducationHighSchool => 'Bachillerato';
+
+  @override
+  String get anamnesisEducationVocational => 'Formación profesional';
+
+  @override
+  String get anamnesisEducationBachelor => 'Grado universitario';
+
+  @override
+  String get anamnesisEducationMaster => 'Máster';
+
+  @override
+  String get anamnesisEducationDoctorate => 'Doctorado';
+
+  @override
+  String get anamnesisLivingWithParents => 'Con padres o familia de origen';
+
+  @override
+  String get anamnesisLivingWithPartner => 'Con pareja';
+
+  @override
+  String get anamnesisLivingWithPartnerAndChildren => 'Con pareja e hijos';
+
+  @override
+  String get anamnesisLivingWithChildren => 'Con hijos';
+
+  @override
+  String get anamnesisLivingAlone => 'Solo/a';
+
+  @override
+  String get anamnesisLivingResidence => 'En residencia o centro';
+
+  @override
+  String get anamnesisLivingOther => 'Otra';
+
+  @override
+  String get anamnesisLateralityRight => 'Diestro';
+
+  @override
+  String get anamnesisLateralityLeft => 'Zurdo';
+
+  @override
+  String get anamnesisLateralityAmbidextrous => 'Ambidiestro';
+
+  @override
+  String get anamnesisMotherTongueSpanish => 'Español';
+
+  @override
+  String get anamnesisMotherTongueEnglish => 'Inglés';
+
+  @override
+  String get anamnesisMotherTongueCatalan => 'Catalán';
+
+  @override
+  String get anamnesisMotherTongueGalician => 'Gallego';
+
+  @override
+  String get anamnesisMotherTongueBasque => 'Euskera';
+
+  @override
+  String get anamnesisMotherTongueOther => 'Otra';
+
+  @override
+  String get severitySelectorUnspecified => 'Sin especificar';
+
+  @override
+  String get severityNormal => 'Normal';
+
+  @override
+  String get severityMild => 'Leve';
+
+  @override
+  String get severityModerate => 'Moderada';
+
+  @override
+  String get severitySevere => 'Grave';
+
+  @override
+  String get severityProfound => 'Muy grave';
+
+  @override
+  String get exploredAreaStatusActive => 'Activa';
+
+  @override
+  String get exploredAreaStatusNotAssessed => 'No evaluada';
+
+  @override
+  String get exploredAreaSpeech => 'Habla';
+
+  @override
+  String get exploredAreaLanguageComprehension => 'Lenguaje comprensivo';
+
+  @override
+  String get exploredAreaLanguageExpression => 'Lenguaje expresivo';
+
+  @override
+  String get exploredAreaReadingWriting => 'Lectoescritura';
+
+  @override
+  String get exploredAreaVoice => 'Voz';
+
+  @override
+  String get exploredAreaSwallowing => 'Deglución';
+
+  @override
+  String get exploredAreaHearing => 'Audición';
+
+  @override
+  String get exploredAreaPragmatics => 'Pragmática';
+
+  @override
+  String exploredAreasSummary(int active, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      active,
+      locale: localeName,
+      other: '$active áreas activas de $total',
+      one: '1 área activa de $total',
+      zero: 'Ninguna área activa de $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exploredAreaDetailCancel => 'Cancelar';
+
+  @override
+  String get exploredAreaDetailSave => 'Guardar';
+
+  @override
+  String get exploredAreaDetailEnabledLabel => 'Área activa';
+
+  @override
+  String get exploredAreaDetailEnabledSubtitle =>
+      'Marca esta área como evaluada en esta sesión';
+
+  @override
+  String get exploredAreaDetailSeverityLabel => 'Severidad clínica';
+
+  @override
+  String get exploredAreaDetailStructuredFindings => 'Hallazgos estructurados';
+
+  @override
+  String get exploredAreaDetailNarrative => 'Narrativa libre';
+
+  @override
+  String get exploredAreaDetailFollowUp => 'Seguimiento';
+
+  @override
+  String get exploredAreaDetailRequiresFollowUp =>
+      'Requiere derivación especializada';
+
+  @override
+  String get exploredAreaDetailFollowUpNotes => 'Notas de derivación';
+
+  @override
+  String get exploredAreaDetailEvidence => 'Evidencias multimedia';
+
+  @override
+  String get exploredAreaDetailEvidencePlaceholder =>
+      'La subida de evidencias se implementará en el Sprint 3.';
+
+  @override
+  String get exploredAreaDetailNotAssessedReasonLabel =>
+      'Motivo de no evaluación';
+
+  @override
+  String get exploredAreaDetailNotAssessedReasonUnspecified =>
+      'Sin especificar';
+
+  @override
+  String get exploredAreaDetailNotAssessedDetails => 'Detalles adicionales';
+
+  @override
+  String get notAssessedPatientRefused => 'El paciente no quiso o no colaboró';
+
+  @override
+  String get notAssessedTimeConstraints => 'Falta de tiempo en la sesión';
+
+  @override
+  String get notAssessedNotApplicable => 'No aplica al caso';
+
+  @override
+  String get notAssessedRequiresEquipment =>
+      'Requiere equipamiento no disponible';
+
+  @override
+  String get notAssessedOther => 'Otro motivo';
+
+  @override
+  String get speechImpairedPhonemes =>
+      'Fonemas alterados (separados por comas)';
+
+  @override
+  String get speechPhonologicalProcesses =>
+      'Procesos fonológicos (separados por comas)';
+
+  @override
+  String get speechDisfluencyTypes =>
+      'Tipos de disfluencia (separados por comas)';
+
+  @override
+  String get speechIntelligibilityPercent => 'Inteligibilidad estimada (%)';
+
+  @override
+  String get langComprehensionVocabulary => 'Comprensión de vocabulario';
+
+  @override
+  String get langComprehensionSimpleInstructions =>
+      'Comprensión de órdenes simples';
+
+  @override
+  String get langComprehensionComplexInstructions =>
+      'Comprensión de órdenes complejas';
+
+  @override
+  String get langComprehensionDiscourse => 'Comprensión de discurso';
+
+  @override
+  String get langExpressionVocabulary => 'Vocabulario expresivo';
+
+  @override
+  String get langExpressionMorphosyntax => 'Morfosintaxis';
+
+  @override
+  String get langExpressionSentences => 'Construcción de frases';
+
+  @override
+  String get langExpressionNarrative => 'Discurso narrativo';
+
+  @override
+  String get langExpressionWordRetrieval => 'Dificultades de acceso léxico';
+
+  @override
+  String get readingWritingDecoding => 'Decodificación';
+
+  @override
+  String get readingWritingComprehension => 'Comprensión lectora';
+
+  @override
+  String get readingWritingSpontaneous => 'Escritura espontánea';
+
+  @override
+  String get readingWritingDictation => 'Escritura al dictado';
+
+  @override
+  String get readingWritingDifficulties => 'Dificultades detectadas';
+
+  @override
+  String get voiceQuality => 'Calidad vocal';
+
+  @override
+  String get voicePitch => 'Tono';
+
+  @override
+  String get voiceLoudness => 'Intensidad';
+
+  @override
+  String get voiceResonance => 'Resonancia';
+
+  @override
+  String get voiceBreathing => 'Patrón respiratorio';
+
+  @override
+  String get voiceHygiene => 'Hábitos de higiene vocal';
+
+  @override
+  String get swallowingOralPhase => 'Fase oral';
+
+  @override
+  String get swallowingPharyngealPhase => 'Fase faríngea';
+
+  @override
+  String get swallowingEsophagealPhase => 'Fase esofágica';
+
+  @override
+  String get swallowingAspirationSigns => 'Signos de aspiración';
+
+  @override
+  String get swallowingProblematicConsistencies =>
+      'Consistencias problemáticas (separadas por comas)';
+
+  @override
+  String get hearingScreening => 'Resultado del screening';
+
+  @override
+  String get hearingAidUse => 'Uso de audífonos o implantes';
+
+  @override
+  String get hearingAudiometry => 'Antecedentes de audiometría';
+
+  @override
+  String get hearingOtolaryngology => 'Antecedentes ORL';
+
+  @override
+  String get pragmaticsTurnTaking => 'Turnos conversacionales';
+
+  @override
+  String get pragmaticsEyeContact => 'Contacto ocular';
+
+  @override
+  String get pragmaticsTopicMaintenance => 'Mantenimiento del tema';
+
+  @override
+  String get pragmaticsNonLiteral => 'Lenguaje no literal';
+
+  @override
+  String get pragmaticsContextAdjustment => 'Adecuación al contexto';
+
+  @override
+  String get exploredAreaDetailDiscard => 'Descartar cambios';
+
+  @override
+  String get exploredAreaDetailUnsavedChanges => 'Tienes cambios sin guardar';
+
+  @override
+  String get exploredAreaDetailDiscardConfirmTitle => 'Descartar cambios';
+
+  @override
+  String get exploredAreaDetailDiscardConfirmMessage =>
+      'Vas a perder los cambios que hiciste en esta área. ¿Quieres continuar?';
+
+  @override
+  String get exploredAreaDetailDiscardConfirmCancel => 'Seguir editando';
+
+  @override
+  String get exploredAreaDetailDiscardConfirmAccept => 'Descartar';
+
+  @override
+  String get exploredAreaDetailClearTooltip =>
+      'Borrar todos los datos de esta área';
+
+  @override
+  String get exploredAreaDetailClearConfirmTitle => 'Borrar datos del área';
+
+  @override
+  String get exploredAreaDetailClearConfirmMessage =>
+      'Vas a borrar todos los datos clínicos registrados en esta área. Esta acción no se puede deshacer.';
+
+  @override
+  String get exploredAreaDetailClearConfirmCancel => 'Cancelar';
+
+  @override
+  String get exploredAreaDetailClearConfirmAccept => 'Borrar';
+
+  @override
+  String get numericFieldOnlyDigits => 'Este campo solo acepta números';
+
+  @override
+  String get exploredAreaDetailDiscardTooltip =>
+      'Descartar todos los cambios hechos en esta área';
+
+  @override
+  String get exploredAreaDetailDiscardNothingTooltip => 'Cerrar esta pantalla';
+
+  @override
+  String get exploredAreaDetailSaveTooltip =>
+      'Guardar los cambios en esta área';
+
+  @override
+  String get exploredAreaDetailSaveDisabledTooltip =>
+      'Haz algún cambio para poder guardar';
+
+  @override
+  String numericFieldMaxValue(int max) {
+    return 'El valor máximo permitido es $max';
+  }
 }

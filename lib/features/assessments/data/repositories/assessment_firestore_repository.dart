@@ -119,6 +119,17 @@ class AssessmentFirestoreRepository {
     await _assessmentsOf(patientId).doc(assessmentId).delete();
   }
 
+  // Persiste una version completa del documento de evaluacion en Firestore. Se usa desde el
+  // servicio de auto-guardado del wizard cada vez que el logopeda modifica un campo. Escribe
+  // el documento entero (toMap) con merge true para que un documento ya cerrado por otro
+  // dispositivo no se sobrescriba parcialmente. El servicio llama a este metodo con el
+  // AssessmentModel ya actualizado y con updatedAt refrescado.
+  Future<void> updateAssessment(AssessmentModel assessment) async {
+    await _assessmentsOf(
+      assessment.patientId,
+    ).doc(assessment.id).set(assessment.toMap(), SetOptions(merge: true));
+  }
+
   // Devuelve el conteo actual de evaluaciones del paciente desglosado por tipo. Lo usa la
   // pantalla de arranque de nueva evaluacion para decidir que boton habilitar: si no hay
   // ninguna inicial, solo se puede crear la inicial; si ya existe, solo se puede reevaluar.

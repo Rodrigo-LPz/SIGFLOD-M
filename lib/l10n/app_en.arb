@@ -378,7 +378,7 @@
   "errorInvalidFreeTextChar": "Character not allowed in this field.",
   "errorSchoolCustomTypeRequired": "You must specify the school type.",
   "errorFieldMustStartWithLetterOrDigit": "The field must start with a letter or a digit.",
-  "examineButton": "Examine",
+  "examineButton": "Examine patient",
   "examineComingSoon": "The diagnostic examination will be available soon.",
   "importDiagnosisButton": "Attach evaluation report",
   "importObservationsButton": "Attach follow-up report",
@@ -415,7 +415,6 @@
       }
     }
   },
-
   "customPreviewTitle": "Template Preview",
   "customPreviewGeneralSection": "General Data",
   "customPreviewContentSection": "Content",
@@ -479,7 +478,6 @@
   "customPreviewErrorFirestoreMessage": "The template could not be saved to the database. Check your connection and try again.",
   "customPreviewErrorRetry": "Retry",
   "customPreviewErrorCancel": "Cancel",
-
   "customPreviewUploadingLabel": "Uploading files ({current} of {total})",
   "@customPreviewUploadingLabel": {
     "placeholders": {
@@ -511,7 +509,6 @@
   "customPreviewMediaImage": "Image",
   "customPreviewMediaAudio": "Audio",
   "customPreviewMediaVideo": "Video",
-
   "durationSecondsShort": "{count, plural, =1{1 sec} other{{count} sec}}",
   "@durationSecondsShort": {
     "placeholders": {
@@ -532,7 +529,6 @@
       "minutes": { "type": "int" }
     }
   },
-
   "fileSizeBytes": "{count} B",
   "@fileSizeBytes": {
     "placeholders": {
@@ -557,7 +553,6 @@
       "count": { "type": "String", "example": "1.5" }
     }
   },
-
   "heavyFileDialogTitle": "Large file detected",
   "heavyFileDialogBodyImage": "The image you selected weighs {sizeLabel}. This will make the upload slower and make it harder for the patient to open the template. You can use it as-is, but keep in mind that the upload and later download will be slower.",
   "@heavyFileDialogBodyImage": {
@@ -601,18 +596,15 @@
   },
   "heavyFileDialogChangeFile": "Change file",
   "heavyFileDialogUseAnyway": "Use anyway",
-
   "linkOpenFailed": "Could not open link: {url}",
   "@linkOpenFailed": {
     "placeholders": {
       "url": { "type": "String" }
     }
   },
-
   "customPreviewOfflineTitle": "No internet connection",
   "customPreviewOfflineMessage": "No internet connection detected. To save the template the device needs to be connected. Please check your WiFi or mobile data and try again.",
   "customPreviewStallWarning": "No progress detected (upload stalled). The network may be down. Please check your device's connection.",
-
   "customPreviewPauseButton": "Pause",
   "customPreviewResumeButton": "Resume",
   "customPreviewCancelButton": "Cancel",
@@ -622,11 +614,9 @@
   "customPreviewCancelConfirmKeep": "Keep uploading",
   "customPreviewCancelConfirmCancel": "Yes, cancel",
   "customPreviewCancelledToast": "Upload cancelled.",
-
   "customItemAddImageSubLabel": "jpg, png, webp · max. 20 MB",
   "customItemAddAudioSubLabel": "mp3, wav, m4a, aac, ogg · max. 30 MB",
   "customItemAddVideoSubLabel": "mp4, mov, webm, avi · max. 3 GB",
-
   "errorUnsupportedImageFormat": "Image format not allowed. Accepted formats: {formats}.",
   "@errorUnsupportedImageFormat": {
     "placeholders": {
@@ -645,37 +635,30 @@
       "formats": { "type": "String", "example": "mp4, mov, webm, avi" }
     }
   },
-
   "assessmentsListTitle": "Diagnostic assessments",
   "assessmentsListNewButton": "New Assessment",
   "assessmentsListEmpty": "This patient has no recorded assessments yet.",
   "assessmentsListLoadError": "Assessments could not be loaded.",
-
   "assessmentTypeInitial": "Initial assessment",
   "assessmentTypeReassessmentWithNumber": "Reassessment #{number}",
   "@assessmentTypeReassessmentWithNumber": {
     "placeholders": { "number": { "type": "int" } }
   },
-
   "assessmentStatusDraft": "Status: draft",
   "assessmentStatusInProgress": "Status: in progress",
   "assessmentStatusClosed": "Status: closed",
   "assessmentStatusArchived": "Status: archived",
-
   "assessmentCardOpen": "Open",
   "assessmentCardContinue": "Continue",
   "assessmentCardDiscard": "Discard",
-
   "assessmentDiscardConfirmTitle": "Discard draft",
   "assessmentDiscardConfirmMessage": "This draft assessment will be deleted. This action cannot be undone.",
   "assessmentDiscardConfirmCancel": "Cancel",
   "assessmentDiscardConfirmAccept": "Yes, discard",
   "assessmentDiscardError": "The draft could not be discarded. Please try again.",
-
   "assessmentStartTitle": "New Assessment",
   "assessmentStartLoadError": "The patient's assessment status could not be checked.",
   "assessmentStartRetry": "Retry",
-
   "assessmentStartSummaryNone": "This patient has no assessments registered yet.",
   "assessmentStartSummaryInitialOnly": "This patient already has their initial assessment created.",
   "assessmentStartSummaryInitialAndReassessments": "{count, plural, =1{This patient already has their initial assessment and {count} reassessment.} other{This patient already has their initial assessment and {count} reassessments.}}",
@@ -684,12 +667,10 @@
       "count": { "type": "int" }
     }
   },
-
   "assessmentStartFirstTitle": "First assessment",
   "assessmentStartFirstDescription": "This is the patient's initial assessment. All fields will start empty to be filled from scratch.",
   "assessmentStartFirstButton": "Create Assessment",
   "assessmentStartFirstDisabledTooltip": "This patient already has their initial assessment created. Create a reassessment instead.",
-
   "assessmentStartReassessmentTitle": "Reassessment",
   "assessmentStartReassessmentDescription": "Family, developmental and medical history are copied from the initial assessment. You will be able to edit them during the reassessment to reflect the patient's progress.",
   "assessmentStartReassessmentButton": "Reassess",
@@ -700,15 +681,11 @@
   "@assessmentStartCreatedConfirmation": {
     "placeholders": { "id": { "type": "String" } }
   },
-
   "assessmentWizardPlaceholder": "The assessment edition screen will be enabled in the next sprint delivery.",
-
   "assessmentCardDraftBadge": "DRAFT",
   "assessmentsListSortAscendingTooltip": "Sort reassessments from oldest to most recent",
   "assessmentsListSortDescendingTooltip": "Sort reassessments from most recent to oldest",
-
   "patientDetailAssessmentsButton": "Diagnostic assessments",
-
   "assessmentBlockAdministrative": "Administrative",
   "assessmentBlockAnamnesis": "Anamnesis",
   "assessmentBlockExploredAreas": "Explored areas",
@@ -724,5 +701,203 @@
       "total": { "type": "int" }
     }
   },
-  "assessmentWizardBlockPlaceholder": "This block is not available yet. It will be developed in upcoming sprints."
+  "assessmentWizardBlockPlaceholder": "This block is not available yet. It will be developed in upcoming sprints.",
+  "saveStatusSaving": "Saving…",
+  "saveStatusSaved": "Saved",
+  "saveStatusError": "Save failed",
+  "saveStatusRetry": "Retry",
+  "anamnesisBlockCommon": "Common data",
+  "anamnesisBlockCommonSubtitle": "Reason for consultation, history and general data",
+  "anamnesisBlockChild": "Child block",
+  "anamnesisBlockChildSubtitle": "Perinatal history, development and language milestones",
+  "anamnesisBlockAdult": "Adult block",
+  "anamnesisBlockAdultSubtitle": "Educational and occupational history, history and habits",
+  "anamnesisFinalNotes": "Final notes",
+  "anamnesisFinalNotesSubtitle": "Clinician observations at the end of the block",
+  "anamnesisNarrative": "Free narrative",
+  "anamnesisSummaryAgeYears": "{years, plural, =1{1 year} other{{years} years}}",
+  "@anamnesisSummaryAgeYears": {
+    "placeholders": { "years": { "type": "int" } }
+  },
+  "anamnesisSummaryAgeUnknown": "age not recorded",
+  "anamnesisSummaryActiveBlocks": "Active blocks",
+  "anamnesisToggleChildBlock": "Enable child block",
+  "anamnesisToggleAdultBlock": "Enable adult block",
+  "anamnesisDropdownUnspecified": "Unspecified",
+  "anamnesisValueUnknown": "Unknown",
+  "anamnesisCommonReason": "Reason for consultation",
+  "anamnesisCommonReferringProfessional": "Referring professional",
+  "anamnesisCommonMedicalDiagnoses": "Medical diagnoses",
+  "anamnesisCommonCurrentMedications": "Current medications",
+  "anamnesisCommonFamilyHistory": "Family history",
+  "anamnesisCommonMotherTongue": "Mother tongue",
+  "anamnesisCommonLaterality": "Handedness",
+  "anamnesisCommonPreviousTherapy": "Previous speech therapy",
+  "anamnesisCommonPreviousAssessments": "Previous assessments",
+  "anamnesisCommonAdditionalInfo": "Additional relevant information",
+  "anamnesisChildPregnancyWeeks": "Weeks of pregnancy at birth",
+  "anamnesisChildDeliveryType": "Delivery type",
+  "anamnesisChildPerinatalComplications": "Perinatal complications",
+  "anamnesisChildBirthWeight": "Birth weight (grams)",
+  "anamnesisChildBreastfeeding": "Breastfeeding duration",
+  "anamnesisChildFeedingDifficulties": "Feeding difficulties",
+  "anamnesisChildFirstWordsMonths": "First words (months)",
+  "anamnesisChildFirstSentencesMonths": "First sentences (months)",
+  "anamnesisChildMotorMilestones": "Motor milestones",
+  "anamnesisChildLanguageMilestones": "Language milestones",
+  "anamnesisChildSocialDevelopment": "Social development",
+  "anamnesisChildSleepPatterns": "Sleep patterns",
+  "anamnesisChildCurrentSchooling": "Current schooling",
+  "anamnesisChildSchoolSupport": "School support",
+  "anamnesisChildAcademicPerformance": "Academic performance",
+  "anamnesisChildBehavioralConcerns": "Behavioral concerns",
+  "anamnesisChildPediatricConditions": "Pediatric conditions",
+  "anamnesisChildEarInfections": "Previous ear infections",
+  "anamnesisAdultEducationLevel": "Education level",
+  "anamnesisAdultCurrentOccupation": "Current occupation",
+  "anamnesisAdultVocalDemands": "Vocal demands at work",
+  "anamnesisAdultLivingArrangement": "Living arrangement",
+  "anamnesisAdultSocialSupport": "Social support",
+  "anamnesisAdultNeurologicalHistory": "Neurological history",
+  "anamnesisAdultStrokeTbi": "Stroke or TBI history",
+  "anamnesisAdultCognitiveComplaints": "Cognitive complaints",
+  "anamnesisAdultVoiceHistory": "Voice history",
+  "anamnesisAdultSwallowingHistory": "Swallowing history",
+  "anamnesisAdultHearingHistory": "Hearing history",
+  "anamnesisAdultSmokingHabits": "Smoking habits",
+  "anamnesisAdultAlcoholHabits": "Alcohol habits",
+  "anamnesisAdultHydrationHabits": "Hydration habits",
+  "anamnesisAdultSleepPatterns": "Sleep patterns",
+  "anamnesisAdultPreviousSurgeries": "Previous surgeries",
+  "anamnesisAdultOccupationalExposures": "Occupational exposures",
+  "anamnesisDeliveryVaginal": "Vaginal",
+  "anamnesisDeliveryCesarean": "Cesarean",
+  "anamnesisDeliveryInstrumental": "Instrumental",
+  "anamnesisEducationNone": "No formal education",
+  "anamnesisEducationPrimary": "Primary",
+  "anamnesisEducationSecondary": "Secondary",
+  "anamnesisEducationHighSchool": "High school",
+  "anamnesisEducationVocational": "Vocational training",
+  "anamnesisEducationBachelor": "Bachelor's degree",
+  "anamnesisEducationMaster": "Master's degree",
+  "anamnesisEducationDoctorate": "Doctorate",
+  "anamnesisLivingWithParents": "With parents or family of origin",
+  "anamnesisLivingWithPartner": "With partner",
+  "anamnesisLivingWithPartnerAndChildren": "With partner and children",
+  "anamnesisLivingWithChildren": "With children",
+  "anamnesisLivingAlone": "Alone",
+  "anamnesisLivingResidence": "In residence or care centre",
+  "anamnesisLivingOther": "Other",
+  "anamnesisLateralityRight": "Right-handed",
+  "anamnesisLateralityLeft": "Left-handed",
+  "anamnesisLateralityAmbidextrous": "Ambidextrous",
+  "anamnesisMotherTongueSpanish": "Spanish",
+  "anamnesisMotherTongueEnglish": "English",
+  "anamnesisMotherTongueCatalan": "Catalan",
+  "anamnesisMotherTongueGalician": "Galician",
+  "anamnesisMotherTongueBasque": "Basque",
+  "anamnesisMotherTongueOther": "Other",
+  "severitySelectorUnspecified": "Unspecified",
+  "severityNormal": "Normal",
+  "severityMild": "Mild",
+  "severityModerate": "Moderate",
+  "severitySevere": "Severe",
+  "severityProfound": "Profound",
+  "exploredAreaStatusActive": "Active",
+  "exploredAreaStatusNotAssessed": "Not assessed",
+  "exploredAreaSpeech": "Speech",
+  "exploredAreaLanguageComprehension": "Receptive language",
+  "exploredAreaLanguageExpression": "Expressive language",
+  "exploredAreaReadingWriting": "Reading and writing",
+  "exploredAreaVoice": "Voice",
+  "exploredAreaSwallowing": "Swallowing",
+  "exploredAreaHearing": "Hearing",
+  "exploredAreaPragmatics": "Pragmatics",
+  "exploredAreasSummary": "{active, plural, =0{No active areas out of {total}} =1{1 active area out of {total}} other{{active} active areas out of {total}}}",
+  "@exploredAreasSummary": {
+    "placeholders": {
+      "active": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "exploredAreaDetailCancel": "Cancel",
+  "exploredAreaDetailSave": "Save",
+  "exploredAreaDetailEnabledLabel": "Area active",
+  "exploredAreaDetailEnabledSubtitle": "Mark this area as assessed in this session",
+  "exploredAreaDetailSeverityLabel": "Clinical severity",
+  "exploredAreaDetailStructuredFindings": "Structured findings",
+  "exploredAreaDetailNarrative": "Free narrative",
+  "exploredAreaDetailFollowUp": "Follow-up",
+  "exploredAreaDetailRequiresFollowUp": "Requires specialized referral",
+  "exploredAreaDetailFollowUpNotes": "Referral notes",
+  "exploredAreaDetailEvidence": "Multimedia evidence",
+  "exploredAreaDetailEvidencePlaceholder": "Evidence uploads will be implemented in Sprint 3.",
+  "exploredAreaDetailNotAssessedReasonLabel": "Reason for not assessing",
+  "exploredAreaDetailNotAssessedReasonUnspecified": "Unspecified",
+  "exploredAreaDetailNotAssessedDetails": "Additional details",
+  "notAssessedPatientRefused": "Patient refused or did not cooperate",
+  "notAssessedTimeConstraints": "Not enough time in the session",
+  "notAssessedNotApplicable": "Not applicable to this case",
+  "notAssessedRequiresEquipment": "Requires unavailable equipment",
+  "notAssessedOther": "Other reason",
+  "speechImpairedPhonemes": "Impaired phonemes (comma-separated)",
+  "speechPhonologicalProcesses": "Phonological processes (comma-separated)",
+  "speechDisfluencyTypes": "Disfluency types (comma-separated)",
+  "speechIntelligibilityPercent": "Estimated intelligibility (%)",
+  "langComprehensionVocabulary": "Vocabulary comprehension",
+  "langComprehensionSimpleInstructions": "Simple instruction comprehension",
+  "langComprehensionComplexInstructions": "Complex instruction comprehension",
+  "langComprehensionDiscourse": "Discourse comprehension",
+  "langExpressionVocabulary": "Expressive vocabulary",
+  "langExpressionMorphosyntax": "Morphosyntax",
+  "langExpressionSentences": "Sentence construction",
+  "langExpressionNarrative": "Narrative discourse",
+  "langExpressionWordRetrieval": "Word-retrieval difficulties",
+  "readingWritingDecoding": "Decoding skills",
+  "readingWritingComprehension": "Reading comprehension",
+  "readingWritingSpontaneous": "Spontaneous writing",
+  "readingWritingDictation": "Dictation writing",
+  "readingWritingDifficulties": "Detected difficulties",
+  "voiceQuality": "Vocal quality",
+  "voicePitch": "Pitch",
+  "voiceLoudness": "Loudness",
+  "voiceResonance": "Resonance",
+  "voiceBreathing": "Breathing pattern",
+  "voiceHygiene": "Vocal hygiene habits",
+  "swallowingOralPhase": "Oral phase",
+  "swallowingPharyngealPhase": "Pharyngeal phase",
+  "swallowingEsophagealPhase": "Esophageal phase",
+  "swallowingAspirationSigns": "Aspiration signs",
+  "swallowingProblematicConsistencies": "Problematic consistencies (comma-separated)",
+  "hearingScreening": "Screening result",
+  "hearingAidUse": "Hearing aids or implants use",
+  "hearingAudiometry": "Audiometry history",
+  "hearingOtolaryngology": "ENT history",
+  "pragmaticsTurnTaking": "Conversational turn-taking",
+  "pragmaticsEyeContact": "Eye contact",
+  "pragmaticsTopicMaintenance": "Topic maintenance",
+  "pragmaticsNonLiteral": "Non-literal language",
+  "pragmaticsContextAdjustment": "Context adjustment",
+  "exploredAreaDetailDiscard": "Discard changes",
+  "exploredAreaDetailUnsavedChanges": "You have unsaved changes",
+  "exploredAreaDetailDiscardConfirmTitle": "Discard changes",
+  "exploredAreaDetailDiscardConfirmMessage": "You are about to lose the changes you made in this area. Do you want to continue?",
+  "exploredAreaDetailDiscardConfirmCancel": "Keep editing",
+  "exploredAreaDetailDiscardConfirmAccept": "Discard",
+  "exploredAreaDetailClearTooltip": "Clear all data for this area",
+  "exploredAreaDetailClearConfirmTitle": "Clear area data",
+  "exploredAreaDetailClearConfirmMessage": "You are about to clear all clinical data registered in this area. This action cannot be undone.",
+  "exploredAreaDetailClearConfirmCancel": "Cancel",
+  "exploredAreaDetailClearConfirmAccept": "Clear",
+  "numericFieldOnlyDigits": "This field only accepts numbers",
+  "exploredAreaDetailDiscardTooltip": "Discard all changes made to this area",
+  "exploredAreaDetailDiscardNothingTooltip": "Close this screen",
+  "exploredAreaDetailSaveTooltip": "Save the changes to this area",
+  "exploredAreaDetailSaveDisabledTooltip": "Make a change to enable saving",
+  "numericFieldMaxValue": "The maximum allowed value is {max}",
+  "@numericFieldMaxValue": {
+    "placeholders": {
+      "max": { "type": "int" }
+    }
+  }
 }

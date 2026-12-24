@@ -1,6 +1,7 @@
+import 'anamnesis_data.dart';
 import 'assessment_enums.dart';
-
 import 'diagnostic_plan.dart';
+import 'explored_areas_data.dart';
 
 // Representa una evaluacion diagnostica logopedica asociada a un paciente concreto. Es el
 // modelo central del feature de evaluaciones; agrupa los metadatos, los bloques de anamnesis y
@@ -31,6 +32,15 @@ class AssessmentModel {
   // Severidad clinica global que el logopeda asigna a esta evaluacion para triaje y resumenes.
   final AssessmentSeverity? globalSeverity;
 
+  // Datos completos de la anamnesis (bloque comun siempre visible + bloques infantil y adulto
+  // condicionales + notas finales). Se inicializa con un AnamnesisData vacio para que nunca
+  // sea null y la UI pueda leer sus campos sin comprobaciones defensivas.
+  final AnamnesisData anamnesis;
+
+  // Datos completos de las 8 areas exploradas. Se inicializa con un ExploredAreasData vacio
+  // (todas las areas con enabled=false) para que la UI pueda leer sus campos sin defensivas.
+  final ExploredAreasData exploredAreas;
+
   // Plan diagnostico derivado de la evaluacion (impresion clinica, objetivos, derivaciones).
   // Es null hasta que el logopeda empieza a rellenar el bloque 5.
   final DiagnosticPlan? diagnosticPlan;
@@ -57,6 +67,8 @@ class AssessmentModel {
     this.sessionsUsed = 1,
     this.assessmentContext,
     this.globalSeverity,
+    this.anamnesis = const AnamnesisData(),
+    this.exploredAreas = const ExploredAreasData(),
     this.diagnosticPlan,
     this.clinicalReportPdfUrl,
     this.familyReportPdfUrl,
@@ -83,6 +95,8 @@ class AssessmentModel {
     int? sessionsUsed,
     AssessmentContext? assessmentContext,
     AssessmentSeverity? globalSeverity,
+    AnamnesisData? anamnesis,
+    ExploredAreasData? exploredAreas,
     DiagnosticPlan? diagnosticPlan,
     String? clinicalReportPdfUrl,
     String? familyReportPdfUrl,
@@ -102,6 +116,8 @@ class AssessmentModel {
       sessionsUsed: sessionsUsed ?? this.sessionsUsed,
       assessmentContext: assessmentContext ?? this.assessmentContext,
       globalSeverity: globalSeverity ?? this.globalSeverity,
+      anamnesis: anamnesis ?? this.anamnesis,
+      exploredAreas: exploredAreas ?? this.exploredAreas,
       diagnosticPlan: diagnosticPlan ?? this.diagnosticPlan,
       clinicalReportPdfUrl: clinicalReportPdfUrl ?? this.clinicalReportPdfUrl,
       familyReportPdfUrl: familyReportPdfUrl ?? this.familyReportPdfUrl,
@@ -129,6 +145,8 @@ class AssessmentModel {
       'globalSeverity': globalSeverity == null
           ? null
           : AssessmentSeverityMapper.code(globalSeverity!),
+      'anamnesis': anamnesis.toMap(),
+      'exploredAreas': exploredAreas.toMap(),
       'diagnosticPlan': diagnosticPlan?.toMap(),
       'clinicalReportPdfUrl': clinicalReportPdfUrl,
       'familyReportPdfUrl': familyReportPdfUrl,
@@ -141,8 +159,12 @@ class AssessmentModel {
     };
   }
 
-  // Reconstruye el modelo desde un mapa leido de Firestore.
+  // Reconstruye el modelo desde un mapa leido de Firestore. La anamnesis y las areas exploradas
+  // se inicializan vacias cuando no estan presentes en el documento (evaluaciones creadas antes
+  // del Sprint 2).
   factory AssessmentModel.fromMap(String id, Map<String, dynamic> map) {
+    final anamnesisMap = map['anamnesis'];
+    final exploredMap = map['exploredAreas'];
     final planMap = map['diagnosticPlan'];
     final createdMs = (map['createdAt'] ?? 0) as int;
     final updatedMs = (map['updatedAt'] ?? createdMs) as int;
@@ -167,6 +189,12 @@ class AssessmentModel {
       globalSeverity: AssessmentSeverityMapper.fromCode(
         map['globalSeverity'] as String?,
       ),
+      anamnesis: anamnesisMap is Map<String, dynamic>
+          ? AnamnesisData.fromMap(anamnesisMap)
+          : const AnamnesisData(),
+      exploredAreas: exploredMap is Map<String, dynamic>
+          ? ExploredAreasData.fromMap(exploredMap)
+          : const ExploredAreasData(),
       diagnosticPlan: planMap is Map<String, dynamic>
           ? DiagnosticPlan.fromMap(planMap)
           : null,

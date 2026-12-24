@@ -2267,7 +2267,7 @@ abstract class AppLocalizations {
   /// No description provided for @examineButton.
   ///
   /// In es, this message translates to:
-  /// **'Examinar'**
+  /// **'Examinar paciente'**
   String get examineButton;
 
   /// No description provided for @examineComingSoon.
@@ -3107,6 +3107,1110 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Este bloque todavía no está disponible. Se desarrollará en los próximos sprints.'**
   String get assessmentWizardBlockPlaceholder;
+
+  /// No description provided for @saveStatusSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando…'**
+  String get saveStatusSaving;
+
+  /// No description provided for @saveStatusSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardado'**
+  String get saveStatusSaved;
+
+  /// No description provided for @saveStatusError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar'**
+  String get saveStatusError;
+
+  /// No description provided for @saveStatusRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get saveStatusRetry;
+
+  /// No description provided for @anamnesisBlockCommon.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos comunes'**
+  String get anamnesisBlockCommon;
+
+  /// No description provided for @anamnesisBlockCommonSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo de consulta, antecedentes y datos generales'**
+  String get anamnesisBlockCommonSubtitle;
+
+  /// No description provided for @anamnesisBlockChild.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloque infantil'**
+  String get anamnesisBlockChild;
+
+  /// No description provided for @anamnesisBlockChildSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Historia perinatal, desarrollo e hitos del lenguaje'**
+  String get anamnesisBlockChildSubtitle;
+
+  /// No description provided for @anamnesisBlockAdult.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloque adulto'**
+  String get anamnesisBlockAdult;
+
+  /// No description provided for @anamnesisBlockAdultSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Historia educativa y laboral, antecedentes y hábitos'**
+  String get anamnesisBlockAdultSubtitle;
+
+  /// No description provided for @anamnesisFinalNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas finales'**
+  String get anamnesisFinalNotes;
+
+  /// No description provided for @anamnesisFinalNotesSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Observaciones del logopeda al cierre del bloque'**
+  String get anamnesisFinalNotesSubtitle;
+
+  /// No description provided for @anamnesisNarrative.
+  ///
+  /// In es, this message translates to:
+  /// **'Narrativa libre'**
+  String get anamnesisNarrative;
+
+  /// No description provided for @anamnesisSummaryAgeYears.
+  ///
+  /// In es, this message translates to:
+  /// **'{years, plural, =1{1 año} other{{years} años}}'**
+  String anamnesisSummaryAgeYears(int years);
+
+  /// No description provided for @anamnesisSummaryAgeUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'edad no registrada'**
+  String get anamnesisSummaryAgeUnknown;
+
+  /// No description provided for @anamnesisSummaryActiveBlocks.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloques activos'**
+  String get anamnesisSummaryActiveBlocks;
+
+  /// No description provided for @anamnesisToggleChildBlock.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar bloque infantil'**
+  String get anamnesisToggleChildBlock;
+
+  /// No description provided for @anamnesisToggleAdultBlock.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar bloque adulto'**
+  String get anamnesisToggleAdultBlock;
+
+  /// No description provided for @anamnesisDropdownUnspecified.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin especificar'**
+  String get anamnesisDropdownUnspecified;
+
+  /// No description provided for @anamnesisValueUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'Se desconoce'**
+  String get anamnesisValueUnknown;
+
+  /// No description provided for @anamnesisCommonReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo de consulta'**
+  String get anamnesisCommonReason;
+
+  /// No description provided for @anamnesisCommonReferringProfessional.
+  ///
+  /// In es, this message translates to:
+  /// **'Profesional derivante'**
+  String get anamnesisCommonReferringProfessional;
+
+  /// No description provided for @anamnesisCommonMedicalDiagnoses.
+  ///
+  /// In es, this message translates to:
+  /// **'Diagnósticos médicos'**
+  String get anamnesisCommonMedicalDiagnoses;
+
+  /// No description provided for @anamnesisCommonCurrentMedications.
+  ///
+  /// In es, this message translates to:
+  /// **'Medicación actual'**
+  String get anamnesisCommonCurrentMedications;
+
+  /// No description provided for @anamnesisCommonFamilyHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Antecedentes familiares'**
+  String get anamnesisCommonFamilyHistory;
+
+  /// No description provided for @anamnesisCommonMotherTongue.
+  ///
+  /// In es, this message translates to:
+  /// **'Lengua materna'**
+  String get anamnesisCommonMotherTongue;
+
+  /// No description provided for @anamnesisCommonLaterality.
+  ///
+  /// In es, this message translates to:
+  /// **'Lateralidad'**
+  String get anamnesisCommonLaterality;
+
+  /// No description provided for @anamnesisCommonPreviousTherapy.
+  ///
+  /// In es, this message translates to:
+  /// **'Terapia logopédica previa'**
+  String get anamnesisCommonPreviousTherapy;
+
+  /// No description provided for @anamnesisCommonPreviousAssessments.
+  ///
+  /// In es, this message translates to:
+  /// **'Evaluaciones previas'**
+  String get anamnesisCommonPreviousAssessments;
+
+  /// No description provided for @anamnesisCommonAdditionalInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'Información adicional relevante'**
+  String get anamnesisCommonAdditionalInfo;
+
+  /// No description provided for @anamnesisChildPregnancyWeeks.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas de gestación al nacer'**
+  String get anamnesisChildPregnancyWeeks;
+
+  /// No description provided for @anamnesisChildDeliveryType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de parto'**
+  String get anamnesisChildDeliveryType;
+
+  /// No description provided for @anamnesisChildPerinatalComplications.
+  ///
+  /// In es, this message translates to:
+  /// **'Complicaciones perinatales'**
+  String get anamnesisChildPerinatalComplications;
+
+  /// No description provided for @anamnesisChildBirthWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso al nacer (gramos)'**
+  String get anamnesisChildBirthWeight;
+
+  /// No description provided for @anamnesisChildBreastfeeding.
+  ///
+  /// In es, this message translates to:
+  /// **'Duración de la lactancia'**
+  String get anamnesisChildBreastfeeding;
+
+  /// No description provided for @anamnesisChildFeedingDifficulties.
+  ///
+  /// In es, this message translates to:
+  /// **'Dificultades de alimentación'**
+  String get anamnesisChildFeedingDifficulties;
+
+  /// No description provided for @anamnesisChildFirstWordsMonths.
+  ///
+  /// In es, this message translates to:
+  /// **'Primeras palabras (meses)'**
+  String get anamnesisChildFirstWordsMonths;
+
+  /// No description provided for @anamnesisChildFirstSentencesMonths.
+  ///
+  /// In es, this message translates to:
+  /// **'Primeras frases (meses)'**
+  String get anamnesisChildFirstSentencesMonths;
+
+  /// No description provided for @anamnesisChildMotorMilestones.
+  ///
+  /// In es, this message translates to:
+  /// **'Hitos motores'**
+  String get anamnesisChildMotorMilestones;
+
+  /// No description provided for @anamnesisChildLanguageMilestones.
+  ///
+  /// In es, this message translates to:
+  /// **'Hitos del lenguaje'**
+  String get anamnesisChildLanguageMilestones;
+
+  /// No description provided for @anamnesisChildSocialDevelopment.
+  ///
+  /// In es, this message translates to:
+  /// **'Desarrollo social'**
+  String get anamnesisChildSocialDevelopment;
+
+  /// No description provided for @anamnesisChildSleepPatterns.
+  ///
+  /// In es, this message translates to:
+  /// **'Patrones de sueño'**
+  String get anamnesisChildSleepPatterns;
+
+  /// No description provided for @anamnesisChildCurrentSchooling.
+  ///
+  /// In es, this message translates to:
+  /// **'Escolarización actual'**
+  String get anamnesisChildCurrentSchooling;
+
+  /// No description provided for @anamnesisChildSchoolSupport.
+  ///
+  /// In es, this message translates to:
+  /// **'Apoyo escolar'**
+  String get anamnesisChildSchoolSupport;
+
+  /// No description provided for @anamnesisChildAcademicPerformance.
+  ///
+  /// In es, this message translates to:
+  /// **'Rendimiento académico'**
+  String get anamnesisChildAcademicPerformance;
+
+  /// No description provided for @anamnesisChildBehavioralConcerns.
+  ///
+  /// In es, this message translates to:
+  /// **'Preocupaciones conductuales'**
+  String get anamnesisChildBehavioralConcerns;
+
+  /// No description provided for @anamnesisChildPediatricConditions.
+  ///
+  /// In es, this message translates to:
+  /// **'Condiciones pediátricas'**
+  String get anamnesisChildPediatricConditions;
+
+  /// No description provided for @anamnesisChildEarInfections.
+  ///
+  /// In es, this message translates to:
+  /// **'Infecciones de oído previas'**
+  String get anamnesisChildEarInfections;
+
+  /// No description provided for @anamnesisAdultEducationLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel educativo'**
+  String get anamnesisAdultEducationLevel;
+
+  /// No description provided for @anamnesisAdultCurrentOccupation.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocupación actual'**
+  String get anamnesisAdultCurrentOccupation;
+
+  /// No description provided for @anamnesisAdultVocalDemands.
+  ///
+  /// In es, this message translates to:
+  /// **'Demandas vocales en el trabajo'**
+  String get anamnesisAdultVocalDemands;
+
+  /// No description provided for @anamnesisAdultLivingArrangement.
+  ///
+  /// In es, this message translates to:
+  /// **'Situación de convivencia'**
+  String get anamnesisAdultLivingArrangement;
+
+  /// No description provided for @anamnesisAdultSocialSupport.
+  ///
+  /// In es, this message translates to:
+  /// **'Apoyo social'**
+  String get anamnesisAdultSocialSupport;
+
+  /// No description provided for @anamnesisAdultNeurologicalHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Antecedentes neurológicos'**
+  String get anamnesisAdultNeurologicalHistory;
+
+  /// No description provided for @anamnesisAdultStrokeTbi.
+  ///
+  /// In es, this message translates to:
+  /// **'Historia de ictus o TCE'**
+  String get anamnesisAdultStrokeTbi;
+
+  /// No description provided for @anamnesisAdultCognitiveComplaints.
+  ///
+  /// In es, this message translates to:
+  /// **'Quejas cognitivas'**
+  String get anamnesisAdultCognitiveComplaints;
+
+  /// No description provided for @anamnesisAdultVoiceHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historia de voz'**
+  String get anamnesisAdultVoiceHistory;
+
+  /// No description provided for @anamnesisAdultSwallowingHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historia de deglución'**
+  String get anamnesisAdultSwallowingHistory;
+
+  /// No description provided for @anamnesisAdultHearingHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historia auditiva'**
+  String get anamnesisAdultHearingHistory;
+
+  /// No description provided for @anamnesisAdultSmokingHabits.
+  ///
+  /// In es, this message translates to:
+  /// **'Hábitos de tabaco'**
+  String get anamnesisAdultSmokingHabits;
+
+  /// No description provided for @anamnesisAdultAlcoholHabits.
+  ///
+  /// In es, this message translates to:
+  /// **'Hábitos de alcohol'**
+  String get anamnesisAdultAlcoholHabits;
+
+  /// No description provided for @anamnesisAdultHydrationHabits.
+  ///
+  /// In es, this message translates to:
+  /// **'Hábitos de hidratación'**
+  String get anamnesisAdultHydrationHabits;
+
+  /// No description provided for @anamnesisAdultSleepPatterns.
+  ///
+  /// In es, this message translates to:
+  /// **'Patrones de sueño'**
+  String get anamnesisAdultSleepPatterns;
+
+  /// No description provided for @anamnesisAdultPreviousSurgeries.
+  ///
+  /// In es, this message translates to:
+  /// **'Cirugías previas'**
+  String get anamnesisAdultPreviousSurgeries;
+
+  /// No description provided for @anamnesisAdultOccupationalExposures.
+  ///
+  /// In es, this message translates to:
+  /// **'Exposiciones laborales'**
+  String get anamnesisAdultOccupationalExposures;
+
+  /// No description provided for @anamnesisDeliveryVaginal.
+  ///
+  /// In es, this message translates to:
+  /// **'Vaginal'**
+  String get anamnesisDeliveryVaginal;
+
+  /// No description provided for @anamnesisDeliveryCesarean.
+  ///
+  /// In es, this message translates to:
+  /// **'Cesárea'**
+  String get anamnesisDeliveryCesarean;
+
+  /// No description provided for @anamnesisDeliveryInstrumental.
+  ///
+  /// In es, this message translates to:
+  /// **'Instrumental'**
+  String get anamnesisDeliveryInstrumental;
+
+  /// No description provided for @anamnesisEducationNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin estudios'**
+  String get anamnesisEducationNone;
+
+  /// No description provided for @anamnesisEducationPrimary.
+  ///
+  /// In es, this message translates to:
+  /// **'Primaria'**
+  String get anamnesisEducationPrimary;
+
+  /// No description provided for @anamnesisEducationSecondary.
+  ///
+  /// In es, this message translates to:
+  /// **'Secundaria'**
+  String get anamnesisEducationSecondary;
+
+  /// No description provided for @anamnesisEducationHighSchool.
+  ///
+  /// In es, this message translates to:
+  /// **'Bachillerato'**
+  String get anamnesisEducationHighSchool;
+
+  /// No description provided for @anamnesisEducationVocational.
+  ///
+  /// In es, this message translates to:
+  /// **'Formación profesional'**
+  String get anamnesisEducationVocational;
+
+  /// No description provided for @anamnesisEducationBachelor.
+  ///
+  /// In es, this message translates to:
+  /// **'Grado universitario'**
+  String get anamnesisEducationBachelor;
+
+  /// No description provided for @anamnesisEducationMaster.
+  ///
+  /// In es, this message translates to:
+  /// **'Máster'**
+  String get anamnesisEducationMaster;
+
+  /// No description provided for @anamnesisEducationDoctorate.
+  ///
+  /// In es, this message translates to:
+  /// **'Doctorado'**
+  String get anamnesisEducationDoctorate;
+
+  /// No description provided for @anamnesisLivingWithParents.
+  ///
+  /// In es, this message translates to:
+  /// **'Con padres o familia de origen'**
+  String get anamnesisLivingWithParents;
+
+  /// No description provided for @anamnesisLivingWithPartner.
+  ///
+  /// In es, this message translates to:
+  /// **'Con pareja'**
+  String get anamnesisLivingWithPartner;
+
+  /// No description provided for @anamnesisLivingWithPartnerAndChildren.
+  ///
+  /// In es, this message translates to:
+  /// **'Con pareja e hijos'**
+  String get anamnesisLivingWithPartnerAndChildren;
+
+  /// No description provided for @anamnesisLivingWithChildren.
+  ///
+  /// In es, this message translates to:
+  /// **'Con hijos'**
+  String get anamnesisLivingWithChildren;
+
+  /// No description provided for @anamnesisLivingAlone.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo/a'**
+  String get anamnesisLivingAlone;
+
+  /// No description provided for @anamnesisLivingResidence.
+  ///
+  /// In es, this message translates to:
+  /// **'En residencia o centro'**
+  String get anamnesisLivingResidence;
+
+  /// No description provided for @anamnesisLivingOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra'**
+  String get anamnesisLivingOther;
+
+  /// No description provided for @anamnesisLateralityRight.
+  ///
+  /// In es, this message translates to:
+  /// **'Diestro'**
+  String get anamnesisLateralityRight;
+
+  /// No description provided for @anamnesisLateralityLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Zurdo'**
+  String get anamnesisLateralityLeft;
+
+  /// No description provided for @anamnesisLateralityAmbidextrous.
+  ///
+  /// In es, this message translates to:
+  /// **'Ambidiestro'**
+  String get anamnesisLateralityAmbidextrous;
+
+  /// No description provided for @anamnesisMotherTongueSpanish.
+  ///
+  /// In es, this message translates to:
+  /// **'Español'**
+  String get anamnesisMotherTongueSpanish;
+
+  /// No description provided for @anamnesisMotherTongueEnglish.
+  ///
+  /// In es, this message translates to:
+  /// **'Inglés'**
+  String get anamnesisMotherTongueEnglish;
+
+  /// No description provided for @anamnesisMotherTongueCatalan.
+  ///
+  /// In es, this message translates to:
+  /// **'Catalán'**
+  String get anamnesisMotherTongueCatalan;
+
+  /// No description provided for @anamnesisMotherTongueGalician.
+  ///
+  /// In es, this message translates to:
+  /// **'Gallego'**
+  String get anamnesisMotherTongueGalician;
+
+  /// No description provided for @anamnesisMotherTongueBasque.
+  ///
+  /// In es, this message translates to:
+  /// **'Euskera'**
+  String get anamnesisMotherTongueBasque;
+
+  /// No description provided for @anamnesisMotherTongueOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra'**
+  String get anamnesisMotherTongueOther;
+
+  /// No description provided for @severitySelectorUnspecified.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin especificar'**
+  String get severitySelectorUnspecified;
+
+  /// No description provided for @severityNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get severityNormal;
+
+  /// No description provided for @severityMild.
+  ///
+  /// In es, this message translates to:
+  /// **'Leve'**
+  String get severityMild;
+
+  /// No description provided for @severityModerate.
+  ///
+  /// In es, this message translates to:
+  /// **'Moderada'**
+  String get severityModerate;
+
+  /// No description provided for @severitySevere.
+  ///
+  /// In es, this message translates to:
+  /// **'Grave'**
+  String get severitySevere;
+
+  /// No description provided for @severityProfound.
+  ///
+  /// In es, this message translates to:
+  /// **'Muy grave'**
+  String get severityProfound;
+
+  /// No description provided for @exploredAreaStatusActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa'**
+  String get exploredAreaStatusActive;
+
+  /// No description provided for @exploredAreaStatusNotAssessed.
+  ///
+  /// In es, this message translates to:
+  /// **'No evaluada'**
+  String get exploredAreaStatusNotAssessed;
+
+  /// No description provided for @exploredAreaSpeech.
+  ///
+  /// In es, this message translates to:
+  /// **'Habla'**
+  String get exploredAreaSpeech;
+
+  /// No description provided for @exploredAreaLanguageComprehension.
+  ///
+  /// In es, this message translates to:
+  /// **'Lenguaje comprensivo'**
+  String get exploredAreaLanguageComprehension;
+
+  /// No description provided for @exploredAreaLanguageExpression.
+  ///
+  /// In es, this message translates to:
+  /// **'Lenguaje expresivo'**
+  String get exploredAreaLanguageExpression;
+
+  /// No description provided for @exploredAreaReadingWriting.
+  ///
+  /// In es, this message translates to:
+  /// **'Lectoescritura'**
+  String get exploredAreaReadingWriting;
+
+  /// No description provided for @exploredAreaVoice.
+  ///
+  /// In es, this message translates to:
+  /// **'Voz'**
+  String get exploredAreaVoice;
+
+  /// No description provided for @exploredAreaSwallowing.
+  ///
+  /// In es, this message translates to:
+  /// **'Deglución'**
+  String get exploredAreaSwallowing;
+
+  /// No description provided for @exploredAreaHearing.
+  ///
+  /// In es, this message translates to:
+  /// **'Audición'**
+  String get exploredAreaHearing;
+
+  /// No description provided for @exploredAreaPragmatics.
+  ///
+  /// In es, this message translates to:
+  /// **'Pragmática'**
+  String get exploredAreaPragmatics;
+
+  /// No description provided for @exploredAreasSummary.
+  ///
+  /// In es, this message translates to:
+  /// **'{active, plural, =0{Ninguna área activa de {total}} =1{1 área activa de {total}} other{{active} áreas activas de {total}}}'**
+  String exploredAreasSummary(int active, int total);
+
+  /// No description provided for @exploredAreaDetailCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get exploredAreaDetailCancel;
+
+  /// No description provided for @exploredAreaDetailSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get exploredAreaDetailSave;
+
+  /// No description provided for @exploredAreaDetailEnabledLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Área activa'**
+  String get exploredAreaDetailEnabledLabel;
+
+  /// No description provided for @exploredAreaDetailEnabledSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca esta área como evaluada en esta sesión'**
+  String get exploredAreaDetailEnabledSubtitle;
+
+  /// No description provided for @exploredAreaDetailSeverityLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Severidad clínica'**
+  String get exploredAreaDetailSeverityLabel;
+
+  /// No description provided for @exploredAreaDetailStructuredFindings.
+  ///
+  /// In es, this message translates to:
+  /// **'Hallazgos estructurados'**
+  String get exploredAreaDetailStructuredFindings;
+
+  /// No description provided for @exploredAreaDetailNarrative.
+  ///
+  /// In es, this message translates to:
+  /// **'Narrativa libre'**
+  String get exploredAreaDetailNarrative;
+
+  /// No description provided for @exploredAreaDetailFollowUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguimiento'**
+  String get exploredAreaDetailFollowUp;
+
+  /// No description provided for @exploredAreaDetailRequiresFollowUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Requiere derivación especializada'**
+  String get exploredAreaDetailRequiresFollowUp;
+
+  /// No description provided for @exploredAreaDetailFollowUpNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas de derivación'**
+  String get exploredAreaDetailFollowUpNotes;
+
+  /// No description provided for @exploredAreaDetailEvidence.
+  ///
+  /// In es, this message translates to:
+  /// **'Evidencias multimedia'**
+  String get exploredAreaDetailEvidence;
+
+  /// No description provided for @exploredAreaDetailEvidencePlaceholder.
+  ///
+  /// In es, this message translates to:
+  /// **'La subida de evidencias se implementará en el Sprint 3.'**
+  String get exploredAreaDetailEvidencePlaceholder;
+
+  /// No description provided for @exploredAreaDetailNotAssessedReasonLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo de no evaluación'**
+  String get exploredAreaDetailNotAssessedReasonLabel;
+
+  /// No description provided for @exploredAreaDetailNotAssessedReasonUnspecified.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin especificar'**
+  String get exploredAreaDetailNotAssessedReasonUnspecified;
+
+  /// No description provided for @exploredAreaDetailNotAssessedDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalles adicionales'**
+  String get exploredAreaDetailNotAssessedDetails;
+
+  /// No description provided for @notAssessedPatientRefused.
+  ///
+  /// In es, this message translates to:
+  /// **'El paciente no quiso o no colaboró'**
+  String get notAssessedPatientRefused;
+
+  /// No description provided for @notAssessedTimeConstraints.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta de tiempo en la sesión'**
+  String get notAssessedTimeConstraints;
+
+  /// No description provided for @notAssessedNotApplicable.
+  ///
+  /// In es, this message translates to:
+  /// **'No aplica al caso'**
+  String get notAssessedNotApplicable;
+
+  /// No description provided for @notAssessedRequiresEquipment.
+  ///
+  /// In es, this message translates to:
+  /// **'Requiere equipamiento no disponible'**
+  String get notAssessedRequiresEquipment;
+
+  /// No description provided for @notAssessedOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro motivo'**
+  String get notAssessedOther;
+
+  /// No description provided for @speechImpairedPhonemes.
+  ///
+  /// In es, this message translates to:
+  /// **'Fonemas alterados (separados por comas)'**
+  String get speechImpairedPhonemes;
+
+  /// No description provided for @speechPhonologicalProcesses.
+  ///
+  /// In es, this message translates to:
+  /// **'Procesos fonológicos (separados por comas)'**
+  String get speechPhonologicalProcesses;
+
+  /// No description provided for @speechDisfluencyTypes.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipos de disfluencia (separados por comas)'**
+  String get speechDisfluencyTypes;
+
+  /// No description provided for @speechIntelligibilityPercent.
+  ///
+  /// In es, this message translates to:
+  /// **'Inteligibilidad estimada (%)'**
+  String get speechIntelligibilityPercent;
+
+  /// No description provided for @langComprehensionVocabulary.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprensión de vocabulario'**
+  String get langComprehensionVocabulary;
+
+  /// No description provided for @langComprehensionSimpleInstructions.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprensión de órdenes simples'**
+  String get langComprehensionSimpleInstructions;
+
+  /// No description provided for @langComprehensionComplexInstructions.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprensión de órdenes complejas'**
+  String get langComprehensionComplexInstructions;
+
+  /// No description provided for @langComprehensionDiscourse.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprensión de discurso'**
+  String get langComprehensionDiscourse;
+
+  /// No description provided for @langExpressionVocabulary.
+  ///
+  /// In es, this message translates to:
+  /// **'Vocabulario expresivo'**
+  String get langExpressionVocabulary;
+
+  /// No description provided for @langExpressionMorphosyntax.
+  ///
+  /// In es, this message translates to:
+  /// **'Morfosintaxis'**
+  String get langExpressionMorphosyntax;
+
+  /// No description provided for @langExpressionSentences.
+  ///
+  /// In es, this message translates to:
+  /// **'Construcción de frases'**
+  String get langExpressionSentences;
+
+  /// No description provided for @langExpressionNarrative.
+  ///
+  /// In es, this message translates to:
+  /// **'Discurso narrativo'**
+  String get langExpressionNarrative;
+
+  /// No description provided for @langExpressionWordRetrieval.
+  ///
+  /// In es, this message translates to:
+  /// **'Dificultades de acceso léxico'**
+  String get langExpressionWordRetrieval;
+
+  /// No description provided for @readingWritingDecoding.
+  ///
+  /// In es, this message translates to:
+  /// **'Decodificación'**
+  String get readingWritingDecoding;
+
+  /// No description provided for @readingWritingComprehension.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprensión lectora'**
+  String get readingWritingComprehension;
+
+  /// No description provided for @readingWritingSpontaneous.
+  ///
+  /// In es, this message translates to:
+  /// **'Escritura espontánea'**
+  String get readingWritingSpontaneous;
+
+  /// No description provided for @readingWritingDictation.
+  ///
+  /// In es, this message translates to:
+  /// **'Escritura al dictado'**
+  String get readingWritingDictation;
+
+  /// No description provided for @readingWritingDifficulties.
+  ///
+  /// In es, this message translates to:
+  /// **'Dificultades detectadas'**
+  String get readingWritingDifficulties;
+
+  /// No description provided for @voiceQuality.
+  ///
+  /// In es, this message translates to:
+  /// **'Calidad vocal'**
+  String get voiceQuality;
+
+  /// No description provided for @voicePitch.
+  ///
+  /// In es, this message translates to:
+  /// **'Tono'**
+  String get voicePitch;
+
+  /// No description provided for @voiceLoudness.
+  ///
+  /// In es, this message translates to:
+  /// **'Intensidad'**
+  String get voiceLoudness;
+
+  /// No description provided for @voiceResonance.
+  ///
+  /// In es, this message translates to:
+  /// **'Resonancia'**
+  String get voiceResonance;
+
+  /// No description provided for @voiceBreathing.
+  ///
+  /// In es, this message translates to:
+  /// **'Patrón respiratorio'**
+  String get voiceBreathing;
+
+  /// No description provided for @voiceHygiene.
+  ///
+  /// In es, this message translates to:
+  /// **'Hábitos de higiene vocal'**
+  String get voiceHygiene;
+
+  /// No description provided for @swallowingOralPhase.
+  ///
+  /// In es, this message translates to:
+  /// **'Fase oral'**
+  String get swallowingOralPhase;
+
+  /// No description provided for @swallowingPharyngealPhase.
+  ///
+  /// In es, this message translates to:
+  /// **'Fase faríngea'**
+  String get swallowingPharyngealPhase;
+
+  /// No description provided for @swallowingEsophagealPhase.
+  ///
+  /// In es, this message translates to:
+  /// **'Fase esofágica'**
+  String get swallowingEsophagealPhase;
+
+  /// No description provided for @swallowingAspirationSigns.
+  ///
+  /// In es, this message translates to:
+  /// **'Signos de aspiración'**
+  String get swallowingAspirationSigns;
+
+  /// No description provided for @swallowingProblematicConsistencies.
+  ///
+  /// In es, this message translates to:
+  /// **'Consistencias problemáticas (separadas por comas)'**
+  String get swallowingProblematicConsistencies;
+
+  /// No description provided for @hearingScreening.
+  ///
+  /// In es, this message translates to:
+  /// **'Resultado del screening'**
+  String get hearingScreening;
+
+  /// No description provided for @hearingAidUse.
+  ///
+  /// In es, this message translates to:
+  /// **'Uso de audífonos o implantes'**
+  String get hearingAidUse;
+
+  /// No description provided for @hearingAudiometry.
+  ///
+  /// In es, this message translates to:
+  /// **'Antecedentes de audiometría'**
+  String get hearingAudiometry;
+
+  /// No description provided for @hearingOtolaryngology.
+  ///
+  /// In es, this message translates to:
+  /// **'Antecedentes ORL'**
+  String get hearingOtolaryngology;
+
+  /// No description provided for @pragmaticsTurnTaking.
+  ///
+  /// In es, this message translates to:
+  /// **'Turnos conversacionales'**
+  String get pragmaticsTurnTaking;
+
+  /// No description provided for @pragmaticsEyeContact.
+  ///
+  /// In es, this message translates to:
+  /// **'Contacto ocular'**
+  String get pragmaticsEyeContact;
+
+  /// No description provided for @pragmaticsTopicMaintenance.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantenimiento del tema'**
+  String get pragmaticsTopicMaintenance;
+
+  /// No description provided for @pragmaticsNonLiteral.
+  ///
+  /// In es, this message translates to:
+  /// **'Lenguaje no literal'**
+  String get pragmaticsNonLiteral;
+
+  /// No description provided for @pragmaticsContextAdjustment.
+  ///
+  /// In es, this message translates to:
+  /// **'Adecuación al contexto'**
+  String get pragmaticsContextAdjustment;
+
+  /// No description provided for @exploredAreaDetailDiscard.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar cambios'**
+  String get exploredAreaDetailDiscard;
+
+  /// No description provided for @exploredAreaDetailUnsavedChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes cambios sin guardar'**
+  String get exploredAreaDetailUnsavedChanges;
+
+  /// No description provided for @exploredAreaDetailDiscardConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar cambios'**
+  String get exploredAreaDetailDiscardConfirmTitle;
+
+  /// No description provided for @exploredAreaDetailDiscardConfirmMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Vas a perder los cambios que hiciste en esta área. ¿Quieres continuar?'**
+  String get exploredAreaDetailDiscardConfirmMessage;
+
+  /// No description provided for @exploredAreaDetailDiscardConfirmCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir editando'**
+  String get exploredAreaDetailDiscardConfirmCancel;
+
+  /// No description provided for @exploredAreaDetailDiscardConfirmAccept.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar'**
+  String get exploredAreaDetailDiscardConfirmAccept;
+
+  /// No description provided for @exploredAreaDetailClearTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar todos los datos de esta área'**
+  String get exploredAreaDetailClearTooltip;
+
+  /// No description provided for @exploredAreaDetailClearConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar datos del área'**
+  String get exploredAreaDetailClearConfirmTitle;
+
+  /// No description provided for @exploredAreaDetailClearConfirmMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Vas a borrar todos los datos clínicos registrados en esta área. Esta acción no se puede deshacer.'**
+  String get exploredAreaDetailClearConfirmMessage;
+
+  /// No description provided for @exploredAreaDetailClearConfirmCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get exploredAreaDetailClearConfirmCancel;
+
+  /// No description provided for @exploredAreaDetailClearConfirmAccept.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get exploredAreaDetailClearConfirmAccept;
+
+  /// No description provided for @numericFieldOnlyDigits.
+  ///
+  /// In es, this message translates to:
+  /// **'Este campo solo acepta números'**
+  String get numericFieldOnlyDigits;
+
+  /// No description provided for @exploredAreaDetailDiscardTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar todos los cambios hechos en esta área'**
+  String get exploredAreaDetailDiscardTooltip;
+
+  /// No description provided for @exploredAreaDetailDiscardNothingTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar esta pantalla'**
+  String get exploredAreaDetailDiscardNothingTooltip;
+
+  /// No description provided for @exploredAreaDetailSaveTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar los cambios en esta área'**
+  String get exploredAreaDetailSaveTooltip;
+
+  /// No description provided for @exploredAreaDetailSaveDisabledTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Haz algún cambio para poder guardar'**
+  String get exploredAreaDetailSaveDisabledTooltip;
+
+  /// No description provided for @numericFieldMaxValue.
+  ///
+  /// In es, this message translates to:
+  /// **'El valor máximo permitido es {max}'**
+  String numericFieldMaxValue(int max);
 }
 
 class _AppLocalizationsDelegate
